@@ -17,7 +17,7 @@
 <meta name="description" content="Bedroom Mebel — yotoqxona mebellari: karavot, shkaf, tumba, trilyaj va partalar. O‘z ustaxonamizda yasaymiz. Mebelni 3D xonada ko‘ring, rang va o‘lchamni tanlang, Telegram orqali buyurtma bering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prata&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout: a bright showroom. Pale sage-white page, white working surfaces, deep brand green for every action; the live 3D room is the hero. */
 :root{
@@ -499,25 +499,49 @@ dialog[open]{animation:dlg .4s cubic-bezier(.2,.8,.2,1)}
 .okbox h3{font-size:24px}
 .okbox p{color:var(--muted)}
 
+/* ---------- PLAIN WORKSHOP LOOK ----------
+   One sturdy sans for everything, flat brand green, squared corners, and the shop's own photos in the hero
+   instead of the rendered emblem. Layout idea: real furniture first, decoration last. */
+:root{--f-display:var(--f-body);--r:8px}
+h1,h2,h3{font-weight:700;letter-spacing:-.022em}
+.eyebrow{font:600 15px/1.3 var(--f-body);letter-spacing:0;text-transform:none;color:var(--muted)}
+.btn{border-radius:10px;font-weight:600}
+.btn:hover{transform:none}
+.nav-desk>a,.ddbtn,.nav-mob a,.chip,.lang,.lang button,.filters button,.wk-chips a,.seg button,.cline a,.cline button,.vtotal,.vtotal button,.wk-3d{border-radius:8px}
+.brand b{font:800 22px/1 var(--f-body);letter-spacing:-.03em}
+.brand small{letter-spacing:.3em}
+.heroband{background:var(--deep)}
+.heroband .eyebrow{color:rgba(244,239,228,.72)}
+.intro{padding-block:clamp(28px,4.4vw,60px);gap:26px 48px}
+.intro h1{font-size:clamp(32px,4.3vw,58px);line-height:1.04;margin-top:10px;font-weight:800;letter-spacing:-.03em}
+@media (min-width:980px){.intro{grid-template-columns:1.05fr .95fr}}
+.hero-photos{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:5/4;width:100%;max-width:620px;justify-self:end;text-decoration:none}
+.hero-photos img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block;background:#24563F}
+.hero-photos img:first-child{grid-row:1/3}
+@media (max-width:979px){.hero-photos{justify-self:stretch;max-width:none;aspect-ratio:16/11}}
+.shead h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.028em;max-width:20ch}
+.feats h3,.steps h3{font-size:20px;line-height:1.2;letter-spacing:-.015em}
+.card,.studio{border-radius:10px}
+.card h3{font-size:21px;line-height:1.15;letter-spacing:-.015em}
+.card .kind{letter-spacing:0;text-transform:none;font-weight:600;color:var(--muted);font-size:14px}
+.card .badge{border-radius:4px;letter-spacing:0;text-transform:none;font-size:13px}
+.card:hover{transform:none}
+.steps .free{letter-spacing:0;text-transform:none;font-size:14px;border-radius:4px}
+@media (max-width:760px){.shead h2{font-size:clamp(26px,7vw,32px)}.intro h1{font-size:clamp(30px,8.4vw,38px)}}
+
 /* ---------- WINTER (seasonal layer) ----------
    Everything below applies only while <html> carries class="winter". Take that class off and the site
    returns to its regular look; no content, section or 3D code depends on it. */
 html.winter{
-  --bg:#EEF4F8; --surface2:#E0EBF2; --line:#CDDBE4; --line2:#ACBFCC; --green-soft:#DCE9E7;
-  --cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 8C0 3 5 0 12 1c10-2 22-1 34 0 14-1 28-2 42 0 7-1 11 3 10 7-3 3-6 1-8-1-4 4-9 3-13 0-6 4-12 2-17-1-5 5-12 4-18 0-6 4-13 3-18-1-5 4-10 4-14 0-3 3-7 3-9 3z'/%3E%3C/svg%3E");
-  --pines:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 120'%3E%3Cg fill='%231D4E43'%3E%3Cpath d='M50 14 28 54h44zM50 38 20 84h60zM50 64 14 118h72zM215 30l-18 34h36zM215 50l-25 40h50zM215 72l-30 46h60z'/%3E%3C/g%3E%3Cpath fill='%23275E50' d='M140 46l-15 28h30zM140 62l-21 34h42zM140 80l-25 38h50z'/%3E%3Cg fill='%23fff' fill-opacity='.86'%3E%3Cpath d='M50 14l-9 16 5-3 4 4 4-4 5 3zM215 30l-7 13 4-2 3 3 3-3 4 2zM140 46l-6 11 3-2 3 3 3-3 3 2zM50 38l-8 12 5-2 3 3 3-3 5 2zM215 50l-6 10 3-2 3 3 3-3 3 2zM50 64l-8 12 5-2 3 3 3-3 5 2z'/%3E%3C/g%3E%3C/svg%3E");
-  --flakes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%239DB6C8' stroke-opacity='.42' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M40 28v24M29.6 34l20.8 12M29.6 46l20.8-12M150 118v32M136 126l28 16M136 142l28-16M96 170v14M90 173.500l12 7M90 180.500l12-7M172 20v12M166.800 23l10.400 6M166.800 29l10.400-6'/%3E%3C/svg%3E");
+  --bg:#F6F8F9; --surface2:#EDF1F3; --line:#DCE2E5; --line2:#BCC6CB;
   --drift:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V58c90-18 190-30 320-26 170 5 260 44 430 42 150-2 230-46 390-50 120-3 220 14 300 30v46z'/%3E%3C/svg%3E");
   --flake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M12 6.2 9.6 3.8M12 6.2l2.4-2.4M12 17.8l-2.4 2.4M12 17.8l2.4 2.4M7 9.1 3.7 10M7 9.1 6.1 5.8M17 14.9l3.3-.9M17 14.9l.9 3.3M7 14.9l-3.3-.9M7 14.9l-.9 3.3M17 9.1l3.3.9M17 9.1l.9-3.3'/%3E%3C/svg%3E");
 }
 html.winter .top{background:rgba(248,251,252,.94)}
 /* hero: evergreen at night, snow falling, a drift where the band meets the page */
-html.winter .heroband{background:var(--pines) left bottom clamp(10px,1.6vw,22px)/auto clamp(74px,11vw,132px) repeat-x,radial-gradient(110% 130% at 78% 26%,#2B6453 0%,#143A30 46%,#0C2531 100%);padding-bottom:clamp(64px,9vw,120px)}
+html.winter .heroband{padding-bottom:clamp(30px,5vw,70px)}
 html.winter .heroband>.wrap{position:relative;z-index:2}
-html.winter .heroband::before,html.winter .heroband::after{content:"";position:absolute;inset:auto 0 -1px 0;height:clamp(30px,5.2vw,76px);background:var(--bg);opacity:1;z-index:1;pointer-events:none;-webkit-mask:var(--drift) center bottom/100% 100% no-repeat;mask:var(--drift) center bottom/100% 100% no-repeat}
-html.winter .heroband::before{background:#fff;opacity:.3;height:clamp(42px,7.4vw,108px);transform:scaleX(-1)}
-html.winter .eyebrow::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:.6em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--flake) center/contain no-repeat;mask:var(--flake) center/contain no-repeat}
-html.winter .hero-lotus{filter:drop-shadow(0 18px 40px rgba(0,0,0,.35)) drop-shadow(0 0 38px rgba(196,228,255,.2))}
+html.winter .heroband::after{content:"";position:absolute;inset:auto 0 -1px 0;height:clamp(30px,5.2vw,76px);background:var(--bg);opacity:1;z-index:1;pointer-events:none;-webkit-mask:var(--drift) center bottom/100% 100% no-repeat;mask:var(--drift) center bottom/100% 100% no-repeat}
 /* cooler, frost-white surfaces behind the furniture */
 html.winter .viewport{background:linear-gradient(180deg,#EDF1F3,#DDE5E8)}
 html.winter .card .img{background:radial-gradient(90% 80% at 50% 40%,#FFFFFF 0%,#E6ECEF 100%)}
@@ -526,11 +550,6 @@ html.winter footer{position:relative;border-top:0}
 html.winter footer::before,html.winter footer::after{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(14px,2.2vw,24px);pointer-events:none;-webkit-mask:var(--drift) center bottom/100% 100% no-repeat;mask:var(--drift) center bottom/100% 100% no-repeat}
 html.winter footer::before{background:#fff;transform:translateY(-4px)}
 html.winter footer::after{background:var(--deep)}
-/* more winter: snow on the green and gold buttons, a faint snowflake pattern on the tinted sections */
-html.winter .btn-green,html.winter .btn-gold{position:relative}
-html.winter .btn-green::before,html.winter .btn-gold::before{content:"";position:absolute;left:9%;right:9%;top:-4px;height:10px;background:#fff;pointer-events:none;-webkit-mask:var(--cap) center/100% 100% no-repeat;mask:var(--cap) center/100% 100% no-repeat}
-html.winter .top .btn::before{display:none}
-html.winter .alt{background:var(--flakes) 0 0/200px 200px,var(--surface2)}
 html.winter .top{border-bottom-color:#C3D5E1}
 /* page-wide snowfall and the round button that switches it off and on */
 html.winter .snowfx{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
@@ -571,7 +590,7 @@ html.winter .snowbtn[aria-pressed="false"]::after{content:"";position:absolute;w
             <a class="btn btn-ghost-light" href="#catalog" data-go="catalog" data-i="hero_cta2"></a>
           </div>
         </div>
-        <img class="hero-lotus" src="img/lotus.webp" alt="Bedroom Mebel" width="620" height="512" fetchpriority="high">
+        <a class="hero-photos" href="#photos" data-go="photos" aria-label="Bedroom Mebel"><img src="img/thumb/w3.webp" alt="" width="600" height="800" fetchpriority="high"><img src="img/thumb/d1.webp" alt="" width="600" height="800"><img src="img/thumb/t1.webp" alt="" width="600" height="800"></a>
       </div>
     </div></div>
     <div class="wrap">
@@ -2066,9 +2085,9 @@ if(HAS3D){
   let saved=null;try{saved=localStorage.getItem('bm-snow');}catch(e){}
   let on=saved?saved==='1':!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   let W=0,H=0,flakes=[],raf=0,prev=0;
-  const mk=anyY=>{const z=Math.random();return{x:Math.random()*W,y:anyY?Math.random()*H:-8,r:.8+z*z*2.8,v:16+z*50,a:.35+z*.6,p:Math.random()*6.28,s:.4+Math.random()*.9};};
+  const mk=anyY=>{const z=Math.random();return{x:Math.random()*W,y:anyY?Math.random()*H:-8,r:.7+z*z*2.1,v:16+z*50,a:.35+z*.6,p:Math.random()*6.28,s:.4+Math.random()*.9};};
   function label(){const l=L[root.lang]||L.uz,s=l[on?0:1];btn.setAttribute('aria-pressed',on);btn.title=s;btn.setAttribute('aria-label',s);}
-  function draw(dt){g.clearRect(0,0,W,H);if(room&&!room.hidden)return;for(const f of flakes){f.p+=dt*f.s;f.y+=f.v*dt;f.x+=(Math.sin(f.p)*f.r*6+5)*dt;if(f.y>H+8)Object.assign(f,mk(false));if(f.x>W+8)f.x=-8;g.globalAlpha=f.a*.55;g.fillStyle='#7F9DB5';g.beginPath();g.arc(f.x,f.y,f.r+1,0,6.2832);g.fill();g.globalAlpha=f.a;g.fillStyle='#fff';g.beginPath();g.arc(f.x,f.y,f.r,0,6.2832);g.fill();}g.globalAlpha=1;}
+  function draw(dt){g.clearRect(0,0,W,H);if(room&&!room.hidden)return;g.fillStyle='#C9D8E3';for(const f of flakes){f.p+=dt*f.s;f.y+=f.v*dt;f.x+=(Math.sin(f.p)*f.r*6+5)*dt;if(f.y>H+8)Object.assign(f,mk(false));if(f.x>W+8)f.x=-8;g.globalAlpha=f.a;g.beginPath();g.arc(f.x,f.y,f.r,0,6.2832);g.fill();}g.globalAlpha=1;}
   function fit(){const w=innerWidth,h=innerHeight;if(!w||!h)return;const d=Math.min(window.devicePixelRatio||1,2);W=w;H=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);g.setTransform(d,0,0,d,0,0);flakes=Array.from({length:Math.max(40,Math.min(150,Math.round(w*h/7000)))},()=>mk(true));}
   function tick(now){raf=0;const dt=Math.min(.05,Math.max(0,(now-prev)/1000));prev=now;draw(dt);run();}
   function run(){if(!raf&&on&&!document.hidden){prev=performance.now();raf=requestAnimationFrame(tick);}}
