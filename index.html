@@ -17,7 +17,7 @@
 <meta name="description" content="Bedroom Mebel — yotoqxona mebellari: karavot, shkaf, tumba, trilyaj va partalar. O‘z ustaxonamizda yasaymiz. Mebelni 3D xonada ko‘ring, rang va o‘lchamni tanlang, Telegram orqali buyurtma bering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* Layout: a bright showroom. Pale sage-white page, white working surfaces, deep brand green for every action; the live 3D room is the hero. */
 :root{
@@ -499,34 +499,53 @@ dialog[open]{animation:dlg .4s cubic-bezier(.2,.8,.2,1)}
 .okbox h3{font-size:24px}
 .okbox p{color:var(--muted)}
 
-/* ---------- PLAIN WORKSHOP LOOK ----------
-   One sturdy sans for everything, flat brand green, squared corners, and the shop's own photos in the hero
-   instead of the rendered emblem. Layout idea: real furniture first, decoration last. */
-:root{--f-display:var(--f-body);--r:8px}
+/* ---------- MEASURED-DRAWING LOOK ----------
+   The shop makes furniture to the customer's measurements, so the site is drawn like a fitter's sheet:
+   squared paper, dimension lines with end ticks, sizes in a drafting (monospace) face, and a measured
+   elevation of a real set (wardrobe 200x250, bed 160, nightstands 50) as the hero. One sans for reading. */
+:root{--f-display:var(--f-body);--f-mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;--r:3px;
+  --sq:28px;--rule:rgba(18,48,31,.045)}
+body{background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/100% var(--sq),linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/var(--sq) 100%,var(--bg)}
 h1,h2,h3{font-weight:700;letter-spacing:-.022em}
-.eyebrow{font:600 15px/1.3 var(--f-body);letter-spacing:0;text-transform:none;color:var(--muted)}
-.btn{border-radius:10px;font-weight:600}
+.eyebrow{font:500 13px/1.3 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--gold-ink)}
+.btn{border-radius:3px;font-weight:600}
 .btn:hover{transform:none}
-.nav-desk>a,.ddbtn,.nav-mob a,.chip,.lang,.lang button,.filters button,.wk-chips a,.seg button,.cline a,.cline button,.vtotal,.vtotal button,.wk-3d{border-radius:8px}
+.nav-desk>a,.ddbtn,.nav-mob a,.chip,.lang,.lang button,.filters button,.wk-chips a,.seg button,.cline a,.cline button,.vtotal,.vtotal button,.wk-3d{border-radius:3px}
 .brand b{font:800 22px/1 var(--f-body);letter-spacing:-.03em}
-.brand small{letter-spacing:.3em}
-.heroband{background:var(--deep)}
-.heroband .eyebrow{color:rgba(244,239,228,.72)}
+.brand small{font-family:var(--f-mono);font-weight:500;letter-spacing:.3em}
+.heroband{background:linear-gradient(rgba(244,239,228,.05) 1px,transparent 1px) 0 0/100% var(--sq),linear-gradient(90deg,rgba(244,239,228,.05) 1px,transparent 1px) 0 0/var(--sq) 100%,var(--deep)}
+.heroband .eyebrow{color:var(--gold)}
 .intro{padding-block:clamp(28px,4.4vw,60px);gap:26px 48px}
-.intro h1{font-size:clamp(32px,4.3vw,58px);line-height:1.04;margin-top:10px;font-weight:800;letter-spacing:-.03em}
-@media (min-width:980px){.intro{grid-template-columns:1.05fr .95fr}}
-.hero-photos{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:5/4;width:100%;max-width:620px;justify-self:end;text-decoration:none}
-.hero-photos img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block;background:#24563F}
-.hero-photos img:first-child{grid-row:1/3}
-@media (max-width:979px){.hero-photos{justify-self:stretch;max-width:none;aspect-ratio:16/11}}
+.intro h1{font-size:clamp(32px,4.3vw,58px);line-height:1.04;margin-top:12px;font-weight:800;letter-spacing:-.03em}
+@media (min-width:980px){.intro{grid-template-columns:.85fr 1.15fr}}
+.hero-plan{display:block;width:100%;max-width:640px;justify-self:end;text-decoration:none;color:rgba(244,239,228,.7)}
+.hero-plan svg{display:block;width:100%;height:auto;overflow:visible}
+.hero-plan text{font-family:var(--f-mono);font-weight:500}
+.hero-plan span{display:block;margin-top:6px;font:400 13px/1.45 var(--f-mono);max-width:46ch}
+@media (max-width:979px){.hero-plan{justify-self:stretch;max-width:none}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-plan path[pathLength]{stroke-dasharray:1;animation:planDraw 1.5s cubic-bezier(.3,.7,.2,1) both}
+  .hero-plan .pl-a path{animation-delay:.15s}.hero-plan .pl-c path{animation-delay:.5s}.hero-plan .pl-b path{animation-delay:.85s}
+  .hero-plan .pl-d{animation:planIn .6s 1.7s both}
+  @keyframes planDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes planIn{from{opacity:0}to{opacity:1}}
+}
+/* section headings carry a dimension line with end ticks */
 .shead h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.028em;max-width:20ch}
+.shead>div::after{content:"";display:block;width:min(100%,280px);height:11px;margin-top:16px;border-inline:1.5px solid var(--gold-ink);background:linear-gradient(var(--gold-ink),var(--gold-ink)) center/100% 1.5px no-repeat}
+.feats{border-top:1.5px solid var(--ink)}
 .feats h3,.steps h3{font-size:20px;line-height:1.2;letter-spacing:-.015em}
-.card,.studio{border-radius:10px}
+.steps li{border-top:1.5px solid var(--ink)}
+.steps li::before{font:500 13px/1 var(--f-mono);color:var(--gold-ink)}
+.steps li::after{width:1.5px;height:13px;border-radius:0;top:-7px;background:var(--ink)}
+.card,.studio{border-radius:3px}
+.card{border-color:var(--line2)}
 .card h3{font-size:21px;line-height:1.15;letter-spacing:-.015em}
-.card .kind{letter-spacing:0;text-transform:none;font-weight:600;color:var(--muted);font-size:14px}
-.card .badge{border-radius:4px;letter-spacing:0;text-transform:none;font-size:13px}
+.card .kind{font:500 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--gold-ink)}
+.card .sizes{font:400 13px/1.45 var(--f-mono);color:var(--ink2)}
+.card .badge{border-radius:2px;letter-spacing:.04em;font:500 11.5px/1 var(--f-mono)}
 .card:hover{transform:none}
-.steps .free{letter-spacing:0;text-transform:none;font-size:14px;border-radius:4px}
+.steps .free{font:500 12px/1 var(--f-mono);letter-spacing:.04em;border-radius:2px}
 @media (max-width:760px){.shead h2{font-size:clamp(26px,7vw,32px)}.intro h1{font-size:clamp(30px,8.4vw,38px)}}
 
 /* ---------- WINTER (seasonal layer) ----------
@@ -560,6 +579,7 @@ html.winter .snowbtn[aria-pressed="false"]{color:var(--muted);background:var(--s
 html.winter .snowbtn[aria-pressed="false"]::after{content:"";position:absolute;width:32px;height:2.5px;border-radius:2px;background:currentColor;transform:rotate(-45deg)}
 @media (max-width:979px){html.winter .snowbtn{bottom:calc(88px + env(safe-area-inset-bottom,0px));right:12px;width:44px;height:44px}}
 </style>
+<script>document.documentElement.classList.add('winter')</script>
 
 <header class="top" id="top">
   <div class="wrap bar">
@@ -590,7 +610,7 @@ html.winter .snowbtn[aria-pressed="false"]::after{content:"";position:absolute;w
             <a class="btn btn-ghost-light" href="#catalog" data-go="catalog" data-i="hero_cta2"></a>
           </div>
         </div>
-        <a class="hero-photos" href="#photos" data-go="photos" aria-label="Bedroom Mebel"><img src="img/thumb/w3.webp" alt="" width="600" height="800" fetchpriority="high"><img src="img/thumb/d1.webp" alt="" width="600" height="800"><img src="img/thumb/t1.webp" alt="" width="600" height="800"></a>
+        <a class="hero-plan" href="#studio-app" data-go="studio-app" aria-label="Bedroom Mebel"><svg viewBox="6 38 634 378" fill="none" stroke="#F4EFE4" stroke-width="1.7" stroke-linecap="square" role="img" aria-hidden="true"><g class="pl-floor"><path pathLength="1" d="M24 360H628"/></g><g class="pl-a"><path pathLength="1" d="M50 360V85H270V360"/><path pathLength="1" d="M50 140H270M50 352H270"/><path pathLength="1" d="M105 85V352M160 85V352M215 85V352" opacity=".55"/><path pathLength="1" stroke="#CBA265" stroke-width="2.4" d="M99 228V292M111 228V292M209 228V292M221 228V292M99 106V122M111 106V122M209 106V122M221 106V122"/></g><g class="pl-b"><path pathLength="1" d="M292 352V296H347V352ZM296 352V360M343 352V360M292 324H347"/><path pathLength="1" stroke="#CBA265" stroke-width="2.4" d="M312 310H327M312 338H327"/><path pathLength="1" d="M319.5 296V270M307 270H332L327 250H312Z" opacity=".7"/><path pathLength="1" d="M539 352V296H594V352ZM543 352V360M590 352V360M539 324H594"/><path pathLength="1" stroke="#CBA265" stroke-width="2.4" d="M559 310H574M559 338H574"/><path pathLength="1" d="M566.5 296V270M554 270H579L574 250H559Z" opacity=".7"/></g><g class="pl-c"><path pathLength="1" d="M355 316V239H531V316M355 316H531V360H355ZM361 316V298H525V316"/><path pathLength="1" d="M377 239V298M399 239V298M421 239V298M443 239V298M465 239V298M487 239V298M509 239V298" opacity=".55"/><path pathLength="1" d="M372 298V286Q372 280 378 280H430Q436 280 436 286V298M450 298V286Q450 280 456 280H508Q514 280 514 286V298"/></g><g class="pl-d" stroke="#CBA265" stroke-width="1.2"><path d="M50 62H270M50 55V69M270 55V69M28 85V360M21 85H35M21 360H35M355 386H531M355 379V393M531 379V393M292 386H347M292 379V393M347 379V393M612 239V360M605 239H619M605 360H619"/><g fill="#CBA265" stroke="none" font-size="14" text-anchor="middle"><text x="160" y="50">200</text><text x="443" y="408">160</text><text x="319.5" y="408">50</text><text transform="translate(17 222) rotate(-90)">250</text><text transform="translate(632 300) rotate(-90)">110</text></g></g></svg><span data-i="plan_note"></span></a>
       </div>
     </div></div>
     <div class="wrap">
@@ -995,6 +1015,7 @@ const T = {
  nav_contact:{uz:'Aloqa',ru:'Контакты',en:'Contact'},
  all_products:{uz:'Barcha mahsulotlar',ru:'Все товары',en:'All products'},
  order_btn:{uz:'Buyurtma berish',ru:'Заказать',en:'Order now'},
+ plan_note:{uz:'O‘lchamlar santimetrda. Har bir buyum sizning xonangiz o‘lchamiga yasaladi.',ru:'Размеры в сантиметрах. Каждый предмет делаем под размер вашей комнаты.',en:'Sizes in centimetres. Every piece is made to the size of your room.'},
  hero_eyebrow:{uz:'Yotoqxona mebellari · 3D studiya',ru:'Мебель для спальни · 3D-студия',en:'Bedroom furniture · 3D studio'},
  hero_h1:{uz:'Mebelni <em>xonangizda</em> ko‘ring, keyin buyurtma bering',ru:'Сначала посмотрите мебель <em>в комнате</em>, потом заказывайте',en:'See the furniture <em>in the room</em> before you order'},
  hero_p:{uz:'Karavot, tumbochka, shkaf, trilyaj va partani tanlang, rangini va joyini o‘zgartiring. Devor, pol, deraza va pardalarni xonangizga o‘xshatib sozlang. Yetkazib berish va o‘rnatish bepul.',ru:'Выберите кровать, тумбы, шкаф, туалетный столик и письменный стол, меняйте цвет и расстановку. Настройте стены, пол, окно и шторы как у вас дома. Доставка и сборка бесплатно.',en:'Pick a bed, nightstands, wardrobe, dressing table and desk, then change colours and arrangement. Set walls, floor, window and curtains like your own room. Delivery and assembly are free.'},
@@ -1935,6 +1956,9 @@ function tgSend(a,text,e){
   /* 1) the order goes to our server, which forwards it to the shop's Telegram through the bot; the customer stays on the page.
      2) if the server cannot be reached, the next tap opens the shop's Telegram chat with the text ready (and copied). */
   const link='https://t.me/'+BRAND.orders+'?text='+encodeURIComponent(text.slice(0,3500));
+  if(!/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){/* e.g. the Claude preview: outside requests are blocked there, so the order page on our own site sends it */
+    const by=new TextEncoder().encode(text.slice(0,1500));let bin='';by.forEach(c=>bin+=String.fromCharCode(c));
+    a.href='https://isroilovmuhammadjon.github.io/bedroom-mebel/b/'+LANG+'/'+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');a.target='_blank';a.rel='noopener';return;}
   if(BRAND.api&&!a.dataset.manual){
     if(e)e.preventDefault();if(a.dataset.busy)return;a.dataset.busy='1';const label=a.textContent;a.textContent=t('sending');
     const ctl='AbortController'in window?new AbortController():null;const tm=setTimeout(()=>ctl&&ctl.abort(),15000);
