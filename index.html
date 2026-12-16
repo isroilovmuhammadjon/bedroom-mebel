@@ -545,6 +545,23 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
 .card .sizes{font:400 13px/1.45 var(--f-mono);color:var(--ink2)}
 .card .badge{border-radius:2px;letter-spacing:.04em;font:500 11.5px/1 var(--f-mono)}
 .card:hover{transform:none}
+/* the real photo of the same piece, tucked into the corner of its 3D drawing */
+.card .img .real{position:absolute;right:10px;bottom:10px;width:27%;aspect-ratio:3/4;border:2px solid #fff;border-radius:2px;overflow:hidden;background:var(--surface2);box-shadow:0 6px 16px -8px rgba(18,32,26,.6)}
+.card .img .real img,.card:hover .img .real img{object-fit:cover;transform:none}
+.card .img .real em{position:absolute;inset:auto 0 0 0;font:500 9.5px/1 var(--f-mono);font-style:normal;letter-spacing:.03em;text-transform:uppercase;color:#fff;background:rgba(18,48,31,.82);padding:4px 3px;text-align:center}
+.pdreal{margin:0;display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center}
+.pdreal img{width:100%;height:auto;max-height:none;aspect-ratio:3/4;object-fit:cover;border-radius:2px;display:block;background:var(--surface2)}
+.pdreal figcaption{font-size:14.5px;line-height:1.45;color:var(--muted)}
+.pdreal figcaption b{display:block;font:500 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:7px}
+/* room size: three number fields beside a small plan with its dimensions */
+.dims{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center}
+.dims svg{width:100%;height:auto;display:block}
+.dims svg rect{fill:var(--green-soft);stroke:var(--ink);stroke-width:1.5}
+.dims svg text{font:500 11px var(--f-mono);fill:var(--gold-ink)}
+.dimf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dimf label{display:grid;gap:5px;font:500 12px/1.2 var(--f-mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted);min-width:0}
+.dimf input{width:100%;min-width:0;font:600 16px/1 var(--f-mono);color:var(--ink);padding:10px 8px;border:1px solid var(--line2);border-radius:3px;background:var(--surface)}
+.dimwarn{font-size:14.5px;line-height:1.4;color:#8A2D12;background:#FBEBE4;border-left:3px solid #C2502A;padding:9px 11px;border-radius:2px}
 .steps .free{font:500 12px/1 var(--f-mono);letter-spacing:.04em;border-radius:2px}
 @media (max-width:760px){.shead h2{font-size:clamp(26px,7vw,32px)}.intro h1{font-size:clamp(30px,8.4vw,38px)}}
 
@@ -1016,6 +1033,9 @@ const T = {
  all_products:{uz:'Barcha mahsulotlar',ru:'Все товары',en:'All products'},
  order_btn:{uz:'Buyurtma berish',ru:'Заказать',en:'Order now'},
  plan_note:{uz:'O‘lchamlar santimetrda. Har bir buyum sizning xonangiz o‘lchamiga yasaladi.',ru:'Размеры в сантиметрах. Каждый предмет делаем под размер вашей комнаты.',en:'Sizes in centimetres. Every piece is made to the size of your room.'},
+ r_dims:{uz:'Xonangiz o‘lchami',ru:'Размер вашей комнаты',en:'Your room size'}, r_w:{uz:'Eni',ru:'Ширина',en:'Width'}, r_d:{uz:'Uzunligi',ru:'Длина',en:'Length'}, r_h:{uz:'Shift',ru:'Потолок',en:'Ceiling'},
+ fit_tall:{uz:'{n}: balandligi {h} sm, shiftingiz {c} sm. Sig‘maydi, past variantini so‘rang.',ru:'{n}: высота {h} см, ваш потолок {c} см. Не поместится, попросите вариант ниже.',en:'{n}: {h} cm tall, your ceiling is {c} cm. It will not fit, ask for a lower version.'},
+ real_short:{uz:'Asli',ru:'Фото',en:'Real'}, real_photo:{uz:'Haqiqiy surati',ru:'Фото вживую',en:'Real photo'}, real_cap:{uz:'Shu mebelni biz yasaganmiz. 3D chizma aynan shu asosida chizilgan.',ru:'Эту мебель сделали мы. 3D-модель нарисована именно по ней.',en:'We built this piece. The 3D model is drawn from it.'},
  hero_eyebrow:{uz:'Yotoqxona mebellari · 3D studiya',ru:'Мебель для спальни · 3D-студия',en:'Bedroom furniture · 3D studio'},
  hero_h1:{uz:'Mebelni <em>xonangizda</em> ko‘ring, keyin buyurtma bering',ru:'Сначала посмотрите мебель <em>в комнате</em>, потом заказывайте',en:'See the furniture <em>in the room</em> before you order'},
  hero_p:{uz:'Karavot, tumbochka, shkaf, trilyaj va partani tanlang, rangini va joyini o‘zgartiring. Devor, pol, deraza va pardalarni xonangizga o‘xshatib sozlang. Yetkazib berish va o‘rnatish bepul.',ru:'Выберите кровать, тумбы, шкаф, туалетный столик и письменный стол, меняйте цвет и расстановку. Настройте стены, пол, окно и шторы как у вас дома. Доставка и сборка бесплатно.',en:'Pick a bed, nightstands, wardrobe, dressing table and desk, then change colours and arrangement. Set walls, floor, window and curtains like your own room. Delivery and assembly are free.'},
@@ -1143,7 +1163,7 @@ const CM={uz:'sm',ru:'см',en:'cm'};const cm=()=>CM[LANG];
 const sizeLabel=(p,s)=> p.cat==='bed' ? `${s.w}×${s.l}` : `${s.w}×${s.d}×${s.h}`;
 
 /* ---------------- state ---------------- */
-const ROOM_DEFAULT={wall:'warm',wallType:'paint',paper:'damask',photoSize:60,accent:'slats',floor:'oak',window:'left',wsize:'wide',curtain:'sheer',ccolor:'linen',rug:'rect',rcolor:'cream',lights:'table',seat:'chair',seatFab:'emerald',plant:true,art:true,flamp:true,mood:'day'};
+const ROOM_DEFAULT={wall:'warm',wallType:'paint',paper:'damask',photoSize:60,accent:'slats',floor:'oak',window:'left',wsize:'wide',curtain:'sheer',ccolor:'linen',rug:'rect',rcolor:'cream',lights:'table',seat:'chair',seatFab:'emerald',plant:true,art:true,flamp:true,mood:'day',rw:560,rd:480,rh:280};
 function defCfg(p){return {id:p.id,size:Math.min(1,p.sizes.length-1),finish:p.finishes[0],fabric:p.fabrics&&p.fabrics[0]||null,opts:[],place:'both'};}
 const freshState=()=>({items:{bed:{...defCfg(byId.shahzoda),size:0},nightstand:{...defCfg(byId.qoraoyoq),size:0},bench:null,wardrobe:byId.antresol4?{...defCfg(byId.antresol4),size:0}:null,dresser:null,desk:null},room:{...ROOM_DEFAULT},layout:{},layoutName:'corner',layoutBase:'corner',picked:false});
 let S=freshState();
@@ -1172,12 +1192,16 @@ function tween(dur,fn,ease=easeIO,delay=0){if(reduce){fn(1);return Promise.resol
 function runTweens(now){for(let i=tweens.length-1;i>=0;i--){const w=tweens[i];let k=(now-w.t0)/w.dur;if(k<0)continue;if(k>=1){k=1;tweens.splice(i,1);w.fn(w.ease(1));w.res();}else w.fn(w.ease(k));}}
 
 let R=null;let R_setTouch=()=>{};let R_DPR=1;
-const ROOM={W:5.6,D:4.8,H:2.8,T:0.14}; const X0=-ROOM.W/2,X1=ROOM.W/2,Z0=-ROOM.D/2,Z1=ROOM.D/2;
+/* room size comes from the customer's own measurements (S.room.rw/rd/rh, centimetres); setRoomSize() re-reads them */
+const ROOM={W:5.6,D:4.8,H:2.8,T:0.14}; let X0,X1,Z0,Z1;
+const DIM={rw:[300,800],rd:[300,700],rh:[240,330]};
+function setRoomSize(){const r=S.room;Object.keys(DIM).forEach(k=>{const v=Math.round(+r[k]);r[k]=isFinite(v)&&v>0?Math.max(DIM[k][0],Math.min(DIM[k][1],v)):ROOM_DEFAULT[k];});ROOM.W=r.rw/100;ROOM.D=r.rd/100;ROOM.H=r.rh/100;X0=-ROOM.W/2;X1=ROOM.W/2;Z0=-ROOM.D/2;Z1=ROOM.D/2;}
+setRoomSize();
 /* wall frames: t = position along the wall, d = distance of an object's origin from the wall surface */
 const FR={
-  back:{ry:0,min:X0,max:X1,at:(t,d)=>({x:t,z:Z0+d}),along:p=>p.x},
-  right:{ry:-Math.PI/2,min:Z0,max:Z1,at:(t,d)=>({x:X1-d,z:t}),along:p=>p.z},
-  left:{ry:Math.PI/2,min:Z0,max:Z1,at:(t,d)=>({x:X0+d,z:t}),along:p=>p.z}
+  back:{ry:0,get min(){return X0},get max(){return X1},at:(t,d)=>({x:t,z:Z0+d}),along:p=>p.x},
+  right:{ry:-Math.PI/2,get min(){return Z0},get max(){return Z1},at:(t,d)=>({x:X1-d,z:t}),along:p=>p.z},
+  left:{ry:Math.PI/2,get min(){return Z0},get max(){return Z1},at:(t,d)=>({x:X0+d,z:t}),along:p=>p.z}
 };
 const local2world=(P,lx,lz,lry=0)=>{const c=Math.cos(P.ry),s=Math.sin(P.ry);return {x:P.x+lx*c+lz*s,z:P.z-lx*s+lz*c,ry:P.ry+lry};};
 const angDiff=(a,b)=>{let d=(a-b)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return d;};
@@ -1620,7 +1644,7 @@ function tapSlot(s){if(s==='seat'||s==='plant'||s==='flamp'){openDecor();return;
 /* ---------- room builders ---------- */
 function clear(gr){while(gr.children.length){const c=gr.children.pop();disposeObj(c);}}
 const WIN={std:{w:1.3,h:1.45,y:.85},wide:{w:1.9,h:1.55,y:.75},french:{w:1.5,h:2.3,y:.04}};
-function winSpec(){const r=S.room;if(r.window==='none')return null;let sz=r.wsize;if(r.window==='back'&&sz==='french')sz='wide';const w=WIN[sz];return r.window==='left'?{wall:'left',c:.9,...w,sz}:{wall:'back',c:-1.6,...w,w:Math.min(w.w,1.5),sz};}
+function winSpec(){const r=S.room;if(r.window==='none')return null;let sz=r.wsize;if(r.window==='back'&&sz==='french')sz='wide';const w=WIN[sz];/* keep the window inside the wall when the room is small */if(r.window==='left'){const ww=Math.min(w.w,ROOM.D-.5);return {wall:'left',...w,w:ww,c:Math.min(.9,Z1-ww/2-.2),sz};}const ww=Math.min(w.w,1.5,ROOM.W-.5);return {wall:'back',...w,w:ww,c:Math.max(-1.6,X0+ww/2+.2),sz};}
 function floorAO(len,x,z,rz,parent){const m=new THREE.Mesh(new THREE.PlaneGeometry(len,.45),MAT.aoLine);m.rotation.set(-Math.PI/2,0,rz);m.position.set(x,.0025,z);m.renderOrder=1;parent.add(m);}
 function buildCeiling(){const g=R.parts.ceil;clear(g);const c=new THREE.Mesh(new THREE.PlaneGeometry(ROOM.W+.28,ROOM.D),std({color:'#F7F6F3',roughness:.95}));c.rotation.x=Math.PI/2;c.position.set(0,ROOM.H,0);g.add(c);const d=M(cyl(.26,.26,.035,40),MAT.shade,0,ROOM.H-.018,-.2,g);d.castShadow=false;const pl=new THREE.PointLight('#FFE2B8',0,9,2);pl.position.set(0,ROOM.H-.32,-.2);pl.userData.lamp='ceiling';g.add(pl);}
 function buildWalls(){
@@ -1754,7 +1778,7 @@ function camTo(p1,t1,dur=1200){const c=R.camera,ct=R.controls.target,p0=c.positi
 function markView(k){document.querySelectorAll('#views .chip[data-v]:not([data-v="move"])').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));}
 function goView(k,dur=1200){if(!R)return;markView(k);
   if(k==='bed'){const b=R.objs.bed;if(b){const P=poseOf('bed'),u=b.userData,cp=local2world(P,u.w*.42+.45,u.front+1.55),tp=local2world(P,0,-.15);return camTo(new THREE.Vector3(clamp(cp.x,X0+.3,X1-.3),1.45,clamp(cp.z,Z0+.3,Z1+3)),new THREE.Vector3(tp.x,.6,tp.z),dur);}k='all';}
-  const v=(k==='all'&&R.vp.clientWidth<640)?VIEWS.allM:VIEWS[k];return camTo(new THREE.Vector3(...v.p),new THREE.Vector3(...v.t),dur);}
+  const v=(k==='all'&&R.vp.clientWidth<640)?VIEWS.allM:VIEWS[k];/* the preset views were set for a 5.6 x 4.8 m room: pull back or move in with the customer's room */const f=Math.max(.72,ROOM.W/5.6,ROOM.D/4.8);R.controls.maxDistance=8*Math.max(1,f);return camTo(new THREE.Vector3(v.p[0]*f,v.p[1]*f,v.p[2]*f),new THREE.Vector3(v.t[0]*f,v.t[1],v.t[2]*f),dur);}
 function focusCat(cat){if(!R)return;if(cat==='bed'){goView('bed');return;}const slot=cat==='nightstand'?(R.objs.nsR?'nsR':'nsL'):cat;const o=R.objs[slot];if(!o)return;const P=poseOf(slot),u=o.userData;const cp=local2world(P,.5,u.front+(cat==='wardrobe'?4.3:(cat==='dresser'||cat==='desk')?2.8:2.3));markView('');camTo(new THREE.Vector3(clamp(cp.x,X0+.3,X1-.3),cat==='wardrobe'?1.6:1.45,clamp(cp.z,Z0+.3,Z1+3.5)),new THREE.Vector3(P.x,Math.min(1.1,u.h*.45),P.z),1100);}
 
 function buildRoomAll(){buildCeiling();buildFloor();buildWalls();buildWindow();CATS.forEach(c=>{if(S.items[c])placeCat(c,{fresh:true});});buildDecorObjs();buildAccent();buildRug();ensureLayout();relayout(true);applyMood(false);}
@@ -1896,6 +1920,15 @@ function renderRoom(){
    if(has){try{add.querySelector('img').src=WALLPHOTO.toDataURL('image/jpeg',.6);}catch(e){}}
    add.onclick=pickWallPhoto;const g=group('','',add);g.id='g-wpadd';box.append(g);}
   const upd=(k,v,fn)=>{r[k]=v;if(R)fn();save();renderRoom();renderOrder();};
+  {/* the customer's own room: width, length, ceiling (cm). The 3D room is rebuilt to these numbers. */
+   const wrap=document.createElement('div');wrap.className='dims';
+   const pw=Math.min(1,r.rw/r.rd),pd=Math.min(1,r.rd/r.rw);
+   wrap.innerHTML=`<svg viewBox="0 0 120 96" aria-hidden="true"><rect x="${(14+(1-pw)*46).toFixed(1)}" y="${(8+(1-pd)*33).toFixed(1)}" width="${(92*pw).toFixed(1)}" height="${(66*pd).toFixed(1)}"/><text x="60" y="${(8+(1-pd)*33+66*pd+14).toFixed(1)}" text-anchor="middle">${r.rw}</text><text transform="translate(${(14+(1-pw)*46-5).toFixed(1)} 41) rotate(-90)" text-anchor="middle">${r.rd}</text></svg><div class="dimf"></div>`;
+   const f=wrap.querySelector('.dimf');[['rw','r_w'],['rd','r_d'],['rh','r_h']].forEach(([k,lab])=>{const l=document.createElement('label');l.innerHTML=`<span>${esc(t(lab))}</span><input id="dim-${k}" type="number" inputmode="numeric" min="${DIM[k][0]}" max="${DIM[k][1]}" step="5" value="${r[k]}">`;
+     l.querySelector('input').onchange=e=>{upd(k,e.target.value,()=>{});setRoomSize();if(R){buildRoomAll();goView('all',700);}save();renderRoom();renderOrder();};f.append(l);});
+   const g=group(t('r_dims'),`${r.rw} × ${r.rd} × ${r.rh} ${cm()}`,wrap);
+   CATS.forEach(c=>{const it=S.items[c],p=it&&byId[it.id],sz=p&&p.sizes[it.size|0];if(sz&&sz.h&&sz.h>r.rh){const w=document.createElement('p');w.className='dimwarn';w.textContent=t('fit_tall').replace('{n}',L(p.name)).replace('{h}',sz.h).replace('{c}',r.rh);g.append(w);}});
+   box.append(g);}
   const wsw=document.createElement('div');wsw.className='sws';Object.entries(WALLS).forEach(([k,w])=>wsw.append(sw(w.hex,L(w.n),k===r.wall,()=>upd('wall',k,()=>{buildWalls();buildAccent();}))));if(r.wallType!=='photo')box.append(group(t('r_wall'),L(WALLS[r.wall].n),wsw));
   box.append(group(t('r_walltype'),'',segBtns([['paint',t('wt_paint')],['plaster',t('wt_plaster')],['paper',t('wt_paper')],['photo',t('wt_photo')]],r.wallType,v=>{if(v==='photo'&&!WALLPHOTO){pickWallPhoto();return;}upd('wallType',v,buildWalls);})));
   if(r.wallType==='paper'){const ps=document.createElement('div');ps.className='sws';Object.keys(PAPERS).forEach(k=>{const b=sw(WALLS[r.wall].hex,t('pp_'+k),k===r.paper,()=>upd('paper',k,buildWalls));b.classList.add('pat');b.style.backgroundImage=`url(${paperPreview(k,WALLS[r.wall].hex)})`;ps.append(b);});const ad=document.createElement('button');ad.type='button';ad.className='sw pat addpat';ad.textContent='+';ad.title=t('up_add');ad.setAttribute('aria-label',t('up_add'));ad.onclick=pickWallPhoto;ps.append(ad);box.append(group(t('r_paper'),t('pp_'+r.paper),ps));}
@@ -1930,7 +1963,7 @@ function loadWallPhoto(file){
   if(!file||!/^image\//.test(file.type||'image/')){fail();return;}
   const fr=new FileReader();fr.onerror=fail;fr.onload=()=>{const im=new Image();im.onerror=fail;im.onload=()=>{const M=1024,sc=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(8,Math.round(im.width*sc));c.height=Math.max(8,Math.round(im.height*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);WALLPHOTO=c;try{ls.set('bm-wallphoto',c.toDataURL('image/jpeg',.82));}catch(e){}S.room.wallType='photo';save();if(R)buildWalls();renderRoom();renderOrder();};im.src=fr.result;};fr.readAsDataURL(file);
 }
-function roomSummary(){const r=S.room;const parts=[`${t('lay_title')}: ${S.layoutName==='custom'?t('lay_custom'):t('lay_'+S.layoutName)}`,(r.wallType==='photo'?`${t('r_walltype')}: ${t('wt_photo')}`:`${t('r_wall')}: ${L(WALLS[r.wall].n)} (${t('wt_'+r.wallType)}${r.wallType==='paper'?', '+t('pp_'+r.paper):''})`),`${t('r_accent')}: ${t('ac_'+r.accent)}`,`${t('r_floor')}: ${t('fl_'+r.floor)}`];if(r.window!=='none'){parts.push(`${t('r_window')}: ${t('w_'+r.window)}, ${t('ws_'+r.wsize)}`);if(r.curtain!=='none')parts.push(`${t('r_curtain')}: ${t('cu_'+r.curtain)}, ${L(CURTAINS[r.ccolor].n)}`);}return parts;}
+function roomSummary(){const r=S.room;const parts=[`${t('r_dims')}: ${r.rw} × ${r.rd} ${cm()}, ${t('r_h').toLowerCase()} ${r.rh} ${cm()}`,`${t('lay_title')}: ${S.layoutName==='custom'?t('lay_custom'):t('lay_'+S.layoutName)}`,(r.wallType==='photo'?`${t('r_walltype')}: ${t('wt_photo')}`:`${t('r_wall')}: ${L(WALLS[r.wall].n)} (${t('wt_'+r.wallType)}${r.wallType==='paper'?', '+t('pp_'+r.paper):''})`),`${t('r_accent')}: ${t('ac_'+r.accent)}`,`${t('r_floor')}: ${t('fl_'+r.floor)}`];if(r.window!=='none'){parts.push(`${t('r_window')}: ${t('w_'+r.window)}, ${t('ws_'+r.wsize)}`);if(r.curtain!=='none')parts.push(`${t('r_curtain')}: ${t('cu_'+r.curtain)}, ${L(CURTAINS[r.ccolor].n)}`);}return parts;}
 function itemLines(){const out=[];CATS.forEach(cat=>{const c=S.items[cat];if(!c)return;const p=byId[c.id],s=p.sizes[c.size];let d=`${sizeLabel(p,s)} ${cm()}, ${L(FINISHES[c.finish].name)}`;if(c.fabric)d+=`, ${L(FABRICS[c.fabric].name)}`;const ops=(p.options||[]).filter(o=>c.opts.includes(o.id)).map(o=>L(o.name));if(ops.length)d+=`, ${ops.join(', ')}`;if(cat==='nightstand')d+=`, ${c.place==='both'?'2 '+t('pcs'):t('p_'+c.place)}`;out.push({name:`${t('c_'+cat)} «${L(p.name)}»`,detail:d,price:itemPrice(c)});});return out;}
 function buildMessage(name,phone,note,withDesign=true){const lines=[t('msg_hi')];if(name)lines.push(`${t('name')}: ${name}`);if(phone)lines.push(`${t('phone')}: ${phone}`);if(withDesign){const it=itemLines();if(it.length){lines.push('',`${t('msg_items')}:`);it.forEach((x,i)=>lines.push(`${i+1}. ${x.name}: ${x.detail} — ${money(x.price)}`));lines.push(`${t('o_total')}: ${money(total())}`);}lines.push('',`${t('msg_room')}:`,...roomSummary().map(s=>'• '+s));}if(note)lines.push('',note);return lines.join('\n');}
 
@@ -2024,7 +2057,7 @@ function renderCatalog(){
     const st=cardFin[p.id]||(cardFin[p.id]={finish:p.finishes[0],fabric:p.fabrics&&p.fabrics[0]||null});
     const card=document.createElement('article');card.className='card';
     const sizes=p.sizes.map(s=>sizeLabel(p,s)).join(' · ')+' '+cm();
-    card.innerHTML=`<div class="img" role="button" tabindex="0" aria-label="${esc(L(p.name))}">${p.badge?`<span class="badge">${esc(L(p.badge))}</span>`:''}<img alt="${esc(L(p.name))}"></div><div class="body"><div><span class="kind">${t('c_'+p.cat)}</span><h3>${esc(L(p.name))}</h3></div><span class="sizes">${esc(sizes)}</span><span class="price">${fromPrice(p.sizes[0].price)}</span><div class="sws"></div><div class="foot"><button class="btn btn-line" type="button" data-d>${t('details')}</button><button class="btn btn-green" type="button" data-r>${t('in_room')}</button></div></div>`;
+    card.innerHTML=`<div class="img" role="button" tabindex="0" aria-label="${esc(L(p.name))}">${p.badge?`<span class="badge">${esc(L(p.badge))}</span>`:''}<img alt="${esc(L(p.name))}">${p.ref?`<span class="real"><img src="img/thumb/${p.ref}.webp" alt="" loading="lazy" width="600" height="800"><em>${esc(t('real_short'))}</em></span>`:''}</div><div class="body"><div><span class="kind">${t('c_'+p.cat)}</span><h3>${esc(L(p.name))}</h3></div><span class="sizes">${esc(sizes)}</span><span class="price">${fromPrice(p.sizes[0].price)}</span><div class="sws"></div><div class="foot"><button class="btn btn-line" type="button" data-d>${t('details')}</button><button class="btn btn-green" type="button" data-r>${t('in_room')}</button></div></div>`;
     const img=card.querySelector('img');const draw=()=>thumbFor(p,{...defCfg(p),size:0,finish:st.finish,fabric:st.fabric}).then(u=>{if(u&&img.getAttribute('src')!==u){img.style.opacity=.35;img.onload=()=>img.style.opacity=1;img.onerror=img.onload;img.src=u;}});if(lazyIO){card._draw=draw;lazyIO.observe(card);}else draw();
     const sws=card.querySelector('.sws');const list=p.fabrics&&p.fabrics.length?p.fabrics.map(f=>['fabric',f,FABRICS[f]]):p.finishes.map(f=>['finish',f,FINISHES[f]]);list.forEach(([kind,id,def])=>sws.append(sw(def.hex,L(def.name),st[kind]===id,e=>{st[kind]=id;sws.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===e.currentTarget));draw();})));
     const open=()=>openProduct(p);card.querySelector('.img').onclick=open;card.querySelector('.img').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};card.querySelector('[data-d]').onclick=open;card.querySelector('[data-r]').onclick=()=>putInRoom(p,st);
@@ -2060,7 +2093,7 @@ function openProduct(p){
   let is3d=false;const cfg=()=>({...defCfg(p),size:st.size,finish:st.finish,fabric:st.fabric,opts:[]});
   const redraw=(keep=true)=>{if(is3d){pvSetModel(p,cfg(),keep);return;}thumbFor(p,cfg()).then(u=>{if(u)img.src=u;});};
   const info=$('pdInfo');
-  const render=()=>{info.innerHTML=`<div><span class="eyebrow">${t('c_'+p.cat)}</span><h3 id="pdTitle" style="margin-top:10px">${esc(L(p.name))}</h3></div><p class="desc">${esc(L(p.desc))}</p><table><thead><tr><th>${t('sizes')}, ${cm()}</th><th>${t('price')}</th></tr></thead><tbody>${p.sizes.map((s,i)=>`<tr><td><label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="radio" name="pdsize" value="${i}" ${i===st.size?'checked':''} style="accent-color:#1E5B3E;width:18px;height:18px"> <span>${sizeLabel(p,s)}</span></label></td><td>${money(s.price)}</td></tr>`).join('')}</tbody></table>`;
+  const render=()=>{info.innerHTML=`<div><span class="eyebrow">${t('c_'+p.cat)}</span><h3 id="pdTitle" style="margin-top:10px">${esc(L(p.name))}</h3></div><p class="desc">${esc(L(p.desc))}</p>${p.ref?`<figure class="pdreal"><img src="img/thumb/${p.ref}.webp" alt="${esc(L(p.name))}" loading="lazy" width="600" height="800"><figcaption><b>${esc(t('real_photo'))}</b>${esc(t('real_cap'))}</figcaption></figure>`:''}<table><thead><tr><th>${t('sizes')}, ${cm()}</th><th>${t('price')}</th></tr></thead><tbody>${p.sizes.map((s,i)=>`<tr><td><label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="radio" name="pdsize" value="${i}" ${i===st.size?'checked':''} style="accent-color:#1E5B3E;width:18px;height:18px"> <span>${sizeLabel(p,s)}</span></label></td><td>${money(s.price)}</td></tr>`).join('')}</tbody></table>`;
     const fg=document.createElement('div');fg.className='sws';p.finishes.forEach(f=>fg.append(sw(FINISHES[f].hex,L(FINISHES[f].name),f===st.finish,()=>{st.finish=f;render();redraw();})));info.append(group(t('finish'),L(FINISHES[st.finish].name),fg));
     if(p.fabrics&&p.fabrics.length){const fb=document.createElement('div');fb.className='sws';p.fabrics.forEach(f=>fb.append(sw(FABRICS[f].hex,L(FABRICS[f].name),f===st.fabric,()=>{st.fabric=f;render();redraw();})));info.append(group(t('fabric'),L(FABRICS[st.fabric].name),fb));}
     if(p.options&&p.options.length){const ol=document.createElement('p');ol.className='desc';ol.textContent=p.options.map(o=>`${L(o.name)}: +${money(o.price)}`).join(' · ');info.append(group(t('options'),'',ol));}
