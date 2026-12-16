@@ -1,4 +1,4 @@
-<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Bedroom Mebel — yotoqxona mebellari: karavot, shkaf, tumba, trilyaj</title>
+<!doctype html><html lang="uz" class="winter"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Bedroom Mebel — yotoqxona mebellari: karavot, shkaf, tumba, trilyaj</title>
 <link rel="canonical" href="https://isroilovmuhammadjon.github.io/bedroom-mebel/">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -498,6 +498,32 @@ dialog[open]{animation:dlg .4s cubic-bezier(.2,.8,.2,1)}
 .okbox .okmark{width:60px;height:60px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:32px;margin-bottom:6px}
 .okbox h3{font-size:24px}
 .okbox p{color:var(--muted)}
+
+/* ---------- WINTER (seasonal layer) ----------
+   Everything below applies only while <html> carries class="winter". Take that class off and the site
+   returns to its regular look; no content, section or 3D code depends on it. */
+html.winter{
+  --bg:#F1F5F7; --surface2:#E6EDF0; --line:#D3DCE0; --line2:#B7C4CA; --green-soft:#DCE9E7;
+  --drift:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V58c90-18 190-30 320-26 170 5 260 44 430 42 150-2 230-46 390-50 120-3 220 14 300 30v46z'/%3E%3C/svg%3E");
+  --flake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M12 6.2 9.6 3.8M12 6.2l2.4-2.4M12 17.8l-2.4 2.4M12 17.8l2.4 2.4M7 9.1 3.7 10M7 9.1 6.1 5.8M17 14.9l3.3-.9M17 14.9l.9 3.3M7 14.9l-3.3-.9M7 14.9l-.9 3.3M17 9.1l3.3.9M17 9.1l.9-3.3'/%3E%3C/svg%3E");
+}
+html.winter .top{background:rgba(248,251,252,.94)}
+/* hero: evergreen at night, snow falling, a drift where the band meets the page */
+html.winter .heroband{background:radial-gradient(110% 130% at 78% 26%,#2B6453 0%,#143A30 46%,#0C2531 100%);padding-bottom:clamp(24px,4.4vw,60px)}
+html.winter .heroband>.wrap{position:relative;z-index:2}
+html.winter .heroband .snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+html.winter .heroband::before,html.winter .heroband::after{content:"";position:absolute;inset:auto 0 -1px 0;height:clamp(30px,5.2vw,76px);background:var(--bg);opacity:1;z-index:1;pointer-events:none;-webkit-mask:var(--drift) center bottom/100% 100% no-repeat;mask:var(--drift) center bottom/100% 100% no-repeat}
+html.winter .heroband::before{background:#fff;opacity:.3;height:clamp(42px,7.4vw,108px);transform:scaleX(-1)}
+html.winter .heroband .eyebrow::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:.6em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--flake) center/contain no-repeat;mask:var(--flake) center/contain no-repeat}
+html.winter .hero-lotus{filter:drop-shadow(0 18px 40px rgba(0,0,0,.35)) drop-shadow(0 0 38px rgba(196,228,255,.2))}
+/* cooler, frost-white surfaces behind the furniture */
+html.winter .viewport{background:linear-gradient(180deg,#EDF1F3,#DDE5E8)}
+html.winter .card .img{background:radial-gradient(90% 80% at 50% 40%,#FFFFFF 0%,#E6ECEF 100%)}
+/* footer: snow-capped hills instead of the straight gold line */
+html.winter footer{position:relative;border-top:0}
+html.winter footer::before,html.winter footer::after{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(14px,2.2vw,24px);pointer-events:none;-webkit-mask:var(--drift) center bottom/100% 100% no-repeat;mask:var(--drift) center bottom/100% 100% no-repeat}
+html.winter footer::before{background:#fff;transform:translateY(-4px)}
+html.winter footer::after{background:var(--deep)}
 </style>
 
 <header class="top" id="top">
@@ -1161,7 +1187,7 @@ function wallTexture(r,hex){
   if(r.wallType==='photo'&&WALLPHOTO){const tex=new THREE.CanvasTexture(WALLPHOTO);tex.encoding=THREE.sRGBEncoding;tex.wrapS=tex.wrapT=THREE.MirroredRepeatWrapping;tex.anisotropy=8;const tw=clamp((r.photoSize||60)/100,.15,2);return {tex,tw,th:tw*WALLPHOTO.height/WALLPHOTO.width};}
   return null;
 }
-function skyTexture(mood){return canvasTex(512,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);const c={day:['#8FB8DA','#D9E7EF','#F2EEE2'],eve:['#3D4C7A','#C9806A','#F3C08A'],night:['#070C1C','#15203A','#26304A']}[mood];g.addColorStop(0,c[0]);g.addColorStop(.6,c[1]);g.addColorStop(1,c[2]);x.fillStyle=g;x.fillRect(0,0,w,h);const r=rng(31);if(mood==='night'){for(let i=0;i<90;i++){x.fillStyle=`rgba(255,255,240,${r()*.8})`;x.fillRect(r()*w,r()*h*.6,1.2,1.2);}}const tree=mood==='day'?'#5E7A5A':mood==='eve'?'#3B3E44':'#0B1018';const bld=mood==='day'?'#A9B3B8':mood==='eve'?'#4F4C5A':'#121827';x.fillStyle=bld;for(let i=0;i<10;i++){const bw=30+r()*50,bh=40+r()*80,bx=r()*w;x.fillRect(bx,h-bh-30,bw,bh+30);if(mood!=='day'){x.fillStyle='rgba(255,210,140,.75)';for(let k=0;k<8;k++)x.fillRect(bx+4+r()*(bw-10),h-bh-20+r()*bh,4,5);x.fillStyle=bld;}}x.fillStyle=tree;for(let i=0;i<26;i++){x.beginPath();x.arc(r()*w,h-10-r()*30,18+r()*30,0,7);x.fill();}},null);}
+function skyTexture(mood){/* WN: winter view outside the window (paler sky, snow on roofs, trees and ground, falling flakes) while <html class="winter"> is on */const WN=document.documentElement.classList.contains('winter'),snow={day:'#FFFFFF',eve:'#E9E3EA',night:'#8E9BB8'}[mood];return canvasTex(512,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);const c=(WN?{day:['#AFC3D3','#DDE6EC','#F3F5F6'],eve:['#39476F','#B98592','#EDC9B4'],night:['#070C1C','#15203A','#2A3550']}:{day:['#8FB8DA','#D9E7EF','#F2EEE2'],eve:['#3D4C7A','#C9806A','#F3C08A'],night:['#070C1C','#15203A','#26304A']})[mood];g.addColorStop(0,c[0]);g.addColorStop(.6,c[1]);g.addColorStop(1,c[2]);x.fillStyle=g;x.fillRect(0,0,w,h);const r=rng(31);if(mood==='night'){for(let i=0;i<90;i++){x.fillStyle=`rgba(255,255,240,${r()*.8})`;x.fillRect(r()*w,r()*h*.6,1.2,1.2);}}const tree=mood==='day'?'#5E7A5A':mood==='eve'?'#3B3E44':'#0B1018';const bld=mood==='day'?'#A9B3B8':mood==='eve'?'#4F4C5A':'#121827';x.fillStyle=bld;for(let i=0;i<10;i++){const bw=30+r()*50,bh=40+r()*80,bx=r()*w;x.fillRect(bx,h-bh-30,bw,bh+30);if(mood!=='day'){x.fillStyle='rgba(255,210,140,.75)';for(let k=0;k<8;k++)x.fillRect(bx+4+r()*(bw-10),h-bh-20+r()*bh,4,5);x.fillStyle=bld;}if(WN){x.fillStyle=snow;x.fillRect(bx-2,h-bh-33,bw+4,5);x.fillStyle=bld;}}x.fillStyle=tree;for(let i=0;i<26;i++){const tx=r()*w,ty=h-10-r()*30,tr=18+r()*30;x.beginPath();x.arc(tx,ty,tr,0,7);x.fill();if(WN){x.fillStyle=snow;x.beginPath();x.arc(tx,ty,tr,Math.PI*1.15,Math.PI*1.85);x.fill();x.fillStyle=tree;}}if(WN){x.fillStyle=snow;x.fillRect(0,h-10,w,10);const q=rng(77);for(let i=0;i<170;i++){x.globalAlpha=.35+q()*.55;x.beginPath();x.arc(q()*w,q()*h,.6+q()*1.3,0,7);x.fill();}x.globalAlpha=1;}},null);}
 function rugTexture(kind,hex){return canvasTex(512,512,(x,w,h)=>{const r=rng(41);x.fillStyle=hex;x.fillRect(0,0,w,h);for(let i=0;i<9000;i++){x.fillStyle=r()<.5?`rgba(255,255,255,${r()*.1})`:`rgba(0,0,0,${r()*.1})`;x.fillRect(r()*w,r()*h,2,2);}const b=mix(hex,'#fff',.45),d=mix(hex,'#000',.18);if(kind==='round'){x.strokeStyle=b;x.lineWidth=10;x.beginPath();x.arc(w/2,h/2,w*.42,0,7);x.stroke();x.lineWidth=4;x.strokeStyle=d;x.beginPath();x.arc(w/2,h/2,w*.36,0,7);x.stroke();}else{x.strokeStyle=b;x.lineWidth=12;x.strokeRect(26,26,w-52,h-52);x.lineWidth=4;x.strokeStyle=d;x.strokeRect(50,50,w-100,h-100);x.strokeStyle=b;x.lineWidth=3;for(let i=0;i<5;i++){x.beginPath();x.moveTo(w/2,110+i*70);x.lineTo(w/2+60,145+i*70);x.lineTo(w/2,180+i*70);x.lineTo(w/2-60,145+i*70);x.closePath();x.stroke();}}},null);}
 function artTexture(){return canvasTex(512,360,(x,w,h)=>{x.fillStyle='#EFE9DF';x.fillRect(0,0,w,h);x.fillStyle='#C58A5C';x.beginPath();x.arc(w*.36,h*.62,h*.34,Math.PI,0);x.fill();x.fillStyle='#3F5B4C';x.fillRect(w*.52,h*.2,w*.2,h*.62);x.fillStyle='#D9C3A0';x.beginPath();x.arc(w*.72,h*.32,h*.12,0,7);x.fill();x.strokeStyle='#2B2B2B';x.lineWidth=3;x.beginPath();x.moveTo(w*.12,h*.82);x.bezierCurveTo(w*.35,h*.7,w*.6,h*.95,w*.9,h*.78);x.stroke();},null);}
 
@@ -2009,6 +2035,28 @@ if(HAS3D){
     setTimeout(()=>{$('vhint').style.opacity=0;},10000);
   }catch(err){console.error(err);fail3D();}
 }else fail3D();
+})();
+</script>
+<script>
+/* Winter: light snowfall over the green hero band. Runs only with <html class="winter">, only while the band is on
+   screen and the tab is visible; visitors who asked for reduced motion get one still frame instead of animation. */
+(function(){
+  if(!document.documentElement.classList.contains('winter'))return;
+  const band=document.querySelector('.heroband');if(!band||!window.requestAnimationFrame)return;
+  const cv=document.createElement('canvas');cv.className='snow';cv.setAttribute('aria-hidden','true');
+  const g=cv.getContext&&cv.getContext('2d');if(!g)return;band.prepend(cv);
+  const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,flakes=[],raf=0,onScreen=!('IntersectionObserver'in window),prev=0;
+  const mk=anyY=>{const z=Math.random();return{x:Math.random()*W,y:anyY?Math.random()*H:-8,r:.7+z*z*2.6,v:14+z*46,a:.28+z*.6,p:Math.random()*6.28,s:.4+Math.random()*.9};};
+  function draw(dt){g.clearRect(0,0,W,H);g.fillStyle='#fff';for(const f of flakes){f.p+=dt*f.s;f.y+=f.v*dt;f.x+=(Math.sin(f.p)*f.r*6+4)*dt;if(f.y>H+8)Object.assign(f,mk(false));if(f.x>W+8)f.x=-8;g.globalAlpha=f.a;g.beginPath();g.arc(f.x,f.y,f.r,0,6.2832);g.fill();}g.globalAlpha=1;}
+  function fit(){const w=band.clientWidth,h=band.clientHeight;if(!w||!h||(w===W&&h===H))return;const d=Math.min(window.devicePixelRatio||1,2);W=w;H=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);g.setTransform(d,0,0,d,0,0);flakes=Array.from({length:Math.max(44,Math.min(170,Math.round(w*h/4200)))},()=>mk(true));draw(0);run();}
+  function tick(now){raf=0;const dt=Math.min(.05,Math.max(0,(now-prev)/1000));prev=now;draw(dt);run();}
+  function run(){if(!raf&&onScreen&&!still&&!document.hidden&&W){prev=performance.now();raf=requestAnimationFrame(tick);}}
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+  if('ResizeObserver'in window)new ResizeObserver(fit).observe(band);else addEventListener('resize',fit);
+  if('IntersectionObserver'in window)new IntersectionObserver(es=>{onScreen=es[es.length-1].isIntersecting;onScreen?run():stop();}).observe(band);
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():run());
+  fit();
 })();
 </script>
 </body></html>
