@@ -602,7 +602,16 @@ html.winter .snowbtn{position:fixed;right:16px;bottom:calc(18px + env(safe-area-
 html.winter .snowbtn::before{content:"";width:26px;height:26px;background:currentColor;-webkit-mask:var(--flake) center/contain no-repeat;mask:var(--flake) center/contain no-repeat}
 html.winter .snowbtn[aria-pressed="false"]{color:var(--muted);background:var(--surface2)}
 html.winter .snowbtn[aria-pressed="false"]::after{content:"";position:absolute;width:32px;height:2.5px;border-radius:2px;background:currentColor;transform:rotate(-45deg)}
-@media (max-width:979px){html.winter .snowbtn{bottom:calc(88px + env(safe-area-inset-bottom,0px));right:12px;width:44px;height:44px}}
+html.winter .snowbtn{width:auto;display:flex;align-items:center;gap:7px;padding:0 15px 0 10px;border-radius:24px;font:600 15px/1 var(--f-body)}
+html.winter .snowbtn[aria-pressed="false"]::after{left:7px;top:50%;margin-top:-1px}
+@media (max-width:979px){html.winter .snowbtn{bottom:calc(88px + env(safe-area-inset-bottom,0px));right:12px;height:44px}}
+/* the three tabs of the 3D room read as numbered steps, with one line saying what to do on each */
+.tabs{counter-reset:step}
+.tabs button{counter-increment:step}
+.tabs button>span:first-child::before{content:counter(step);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:7px;border-radius:50%;font:600 12.5px/1 var(--f-mono);background:var(--surface2);color:var(--muted);vertical-align:1px}
+.tabs button[aria-selected="true"]>span:first-child::before{background:var(--green);color:#fff}
+.tabhint{flex:none;margin:0;padding:11px 18px;font-size:14.5px;line-height:1.4;color:var(--ink2);background:var(--surface2);border-bottom:1px solid var(--line)}
+@media (max-width:420px){.tabs button>span:first-child::before{width:19px;height:19px;margin-right:5px;font-size:11.5px}}
 </style>
 <script>document.documentElement.classList.add('winter')</script>
 
@@ -681,10 +690,11 @@ html.winter .snowbtn[aria-pressed="false"]::after{content:"";position:absolute;w
         <div class="editbar"><div><span data-i="total"></span><br><b id="ebTotal"></b></div><button class="btn btn-gold" type="button" id="ebOpen" data-i="edit_open"></button></div>
         <aside class="panel">
           <div class="tabs" role="tablist">
-            <button role="tab" id="t-f" aria-controls="p-f" aria-selected="true" data-tab="f"><span data-i="tab_furniture"></span></button>
             <button role="tab" id="t-r" aria-controls="p-r" aria-selected="false" data-tab="r"><span data-i="tab_room"></span></button>
+            <button role="tab" id="t-f" aria-controls="p-f" aria-selected="true" data-tab="f"><span data-i="tab_furniture"></span></button>
             <button role="tab" id="t-o" aria-controls="p-o" aria-selected="false" data-tab="o"><span data-i="tab_order"></span><span class="count" id="ocount"></span></button>
           </div>
+          <p class="tabhint" id="tabHint"></p>
           <div class="tabbody" id="p-f" role="tabpanel" aria-labelledby="t-f"></div>
           <div class="tabbody" id="p-r" role="tabpanel" aria-labelledby="t-r" hidden></div>
           <div class="tabbody" id="p-o" role="tabpanel" aria-labelledby="t-o" hidden></div>
@@ -1058,6 +1068,7 @@ const T = {
  hint_touch:{uz:'Yonga suring: xona aylanadi · mebelni ko‘chirish uchun «Ko‘chirish»ni bosing',ru:'Проведите вбок, чтобы повернуть · для перестановки нажмите «Переставить»',en:'Swipe sideways to turn the room · tap Move to rearrange furniture'},
  v_all:{uz:'Umumiy',ru:'Общий вид',en:'Overview'}, v_bed:{uz:'Karavot',ru:'Кровать',en:'Bed'}, v_door:{uz:'Eshikdan',ru:'От двери',en:'From the door'}, v_top:{uz:'Yuqoridan',ru:'Сверху',en:'Top'},
  total:{uz:'Jami',ru:'Итого',en:'Total'},
+ step_r:{uz:'1-qadam. Xonangiz o‘lchamini yozing, keyin devor va polni tanlang.',ru:'Шаг 1. Введите размер комнаты, затем выберите стены и пол.',en:'Step 1. Enter your room size, then pick walls and floor.'}, step_f:{uz:'2-qadam. Mebel tanlang, rangini o‘zgartiring, xonada sudrab joylashtiring.',ru:'Шаг 2. Выберите мебель и цвет, перетащите её на место.',en:'Step 2. Pick furniture and colour, drag it into place.'}, step_o:{uz:'3-qadam. Tanlovingizni tekshirib, bizga yuboring.',ru:'Шаг 3. Проверьте выбор и отправьте нам.',en:'Step 3. Check your choice and send it to us.'},
  tab_furniture:{uz:'Mebel',ru:'Мебель',en:'Furniture'}, tab_room:{uz:'Xona',ru:'Комната',en:'Room'}, tab_order:{uz:'Buyurtma',ru:'Заказ',en:'Order'},
  c_bed:{uz:'Karavot',ru:'Кровать',en:'Bed'}, c_nightstand:{uz:'Tumbochka',ru:'Тумба',en:'Nightstand'}, c_bench:{uz:'Skameyka',ru:'Банкетка',en:'Bench'}, c_wardrobe:{uz:'Shkaf',ru:'Шкаф',en:'Wardrobe'}, c_dresser:{uz:'Trilyaj',ru:'Туалетный столик',en:'Dressing table'},
  cp_bed:{uz:'Karavotlar',ru:'Кровати',en:'Beds'}, cp_nightstand:{uz:'Tumbochkalar',ru:'Тумбы',en:'Nightstands'}, cp_bench:{uz:'Skameykalar',ru:'Банкетки',en:'Benches'}, cp_wardrobe:{uz:'Shkaflar',ru:'Шкафы',en:'Wardrobes'}, cp_dresser:{uz:'Trilyajlar',ru:'Туалетные столики',en:'Dressing tables'},
@@ -1880,7 +1891,7 @@ function renderNav(){
   btn.onclick=e=>{e.stopPropagation();const o=dd.classList.toggle('open');btn.setAttribute('aria-expanded',o);};
   const menu=document.createElement('div');menu.className='ddmenu';menu.append(navLink('catalog',t('all_products'),'catalog','all'));FILTERS().forEach(c=>menu.append(navLink('catalog',t('cp_'+c),'catalog',c)));
   dd.append(btn,menu);d.append(dd,navLink('photos',t('nav_photos'),'photos'),navLink('how',t('nav_how'),'how'),navLink('contact',t('nav_contact'),'contact'));
-  const m=$('navMob');m.innerHTML='';m.append(navLink('home',t('nav_home'),'home'),navLink('studio',t('nav_studio'),'studio'));FILTERS().forEach(c=>m.append(navLink('catalog',t('cp_'+c),'catalog',c)));m.append(navLink('photos',t('nav_photos'),'photos'),navLink('how',t('nav_how'),'how'),navLink('contact',t('nav_contact'),'contact'));
+  const m=$('navMob');m.innerHTML='';m.append(navLink('home',t('nav_home'),'home'),navLink('studio',t('nav_studio'),'studio'),navLink('catalog',t('nav_catalog'),'catalog'));m.append(navLink('photos',t('nav_photos'),'photos'),navLink('how',t('nav_how'),'how'),navLink('contact',t('nav_contact'),'contact'));
   markNav();
 }
 const TB_ICONS={home:'<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19v-8.5Z"/>',studio:'<path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9L12 3Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',catalog:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',order:'<path d="M5 7.5h14l-1.2 12.1a1.5 1.5 0 0 1-1.5 1.4H7.7a1.5 1.5 0 0 1-1.5-1.4L5 7.5Z"/><path d="M8.5 9.5V6.5a3.5 3.5 0 0 1 7 0v3"/>',photos:'<rect x="3.5" y="6" width="17" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.4"/><path d="M8.5 6l1.3-2h4.4l1.3 2"/>',contact:'<path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/>'};
@@ -1902,9 +1913,12 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.datas
 
 function toggleMove(){if(!R)return;R.moveMode=!R.moveMode;R.controls.enableRotate=!R.moveMode;R_setTouch();const b=document.querySelector('#views [data-v="move"]');if(b)b.setAttribute('aria-pressed',R.moveMode);toast(t(R.moveMode?'move_on_t':'move_off_t'));}
 function renderViews(){const v=$('views');const cur=v.querySelector('[aria-pressed="true"]:not([data-v="move"])');const k0=cur?cur.dataset.v:'all';v.innerHTML='';[['all','v_all'],['bed','v_bed'],['door','v_door'],['top','v_top']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.v=k;b.textContent=t(l);b.setAttribute('aria-pressed',k===k0);b.onclick=()=>goView(k);v.append(b);});{const a=document.createElement('button');a.type='button';a.className='chip chip-add';a.textContent='+ '+t('up_chip');a.title=t('up_add');a.onclick=pickWallPhoto;v.prepend(a);}if(coarse&&R&&!isPhone()){const m=document.createElement('button');m.type='button';m.className='chip';m.dataset.v='move';m.textContent='✥ '+t('move');m.setAttribute('aria-pressed',!!R.moveMode);m.onclick=toggleMove;v.append(m);}}
-function setTab(k){curTab=k;['f','r','o'].forEach(x=>{$('t-'+x).setAttribute('aria-selected',x===k);$('p-'+x).hidden=x!==k;});if(isNarrow()&&roomPinned()){const tabs=$('t-f').parentElement,panel=tabs.parentElement,limit=hhTotal()+$('vp').offsetHeight;if(panel.getBoundingClientRect().top<limit-2){const y=panel.getBoundingClientRect().top+window.scrollY-limit;window.scrollTo({top:y,behavior:'auto'});}}markNav();}
+function tabHint(){const el=$('tabHint');if(el)el.textContent=t('step_'+curTab);}
+function setTab(k){curTab=k;['f','r','o'].forEach(x=>{$('t-'+x).setAttribute('aria-selected',x===k);$('p-'+x).hidden=x!==k;});tabHint();if(isNarrow()&&roomPinned()){const tabs=$('t-f').parentElement,panel=tabs.parentElement,limit=hhTotal()+$('vp').offsetHeight;if(panel.getBoundingClientRect().top<limit-2){const y=panel.getBoundingClientRect().top+window.scrollY-limit;window.scrollTo({top:y,behavior:'auto'});}}markNav();}
 document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('vOrder').onclick=()=>setTab('o');
+/* a first-time visitor starts at step 1: the size of their own room */
+if(!S.picked){curTab='r';['f','r','o'].forEach(x=>{$('t-'+x).setAttribute('aria-selected',x==='r');$('p-'+x).hidden=x!=='r';});}
 
 function sw(hex,label,pressed,onclick){const b=document.createElement('button');b.type='button';b.className='sw';b.style.setProperty('--c',hex);b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',pressed?'true':'false');b.onclick=onclick;return b;}
 function segBtns(items,cur,onpick){const d=document.createElement('div');d.className='seg';items.forEach(([v,l,dis])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',v===cur);if(dis)b.disabled=true;b.onclick=()=>onpick(v);d.append(b);});return d;}
@@ -1918,7 +1932,7 @@ function openCurtains(){setTab('r');renderRoom();flashGroup($('g-ccolor')?'g-cco
 function openDecor(){setTab('r');renderRoom();flashGroup('g-seat');}
 function changed(){save();renderOrder();}
 function renderFurniture(){
-  const box=$('p-f');const st=box.scrollTop;box.innerHTML='';
+  tabHint();const box=$('p-f');const st=box.scrollTop;box.innerHTML='';
   const layName=S.layoutName==='custom'?t('lay_custom'):'';
   const cats=document.createElement('div');cats.className='seg cats';ACTIVE_CATS().forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=t('c_'+c)+(S.items[c]?' ✓':'');b.setAttribute('aria-pressed',c===curCat);b.onclick=()=>{curCat=c;renderFurniture();focusCat(c);};cats.append(b);});
   box.append(group(t('choose_cat'),'',cats));
@@ -1957,7 +1971,7 @@ function renderRoom(){
      l.querySelector('input').onchange=e=>{upd(k,e.target.value,()=>{});setRoomSize();if(R){buildRoomAll();goView('all',700);}save();renderRoom();renderOrder();};f.append(l);});
    const g=group(t('r_dims'),`${r.rw} × ${r.rd} × ${r.rh} ${cm()}`,wrap);
    CATS.forEach(c=>{const it=S.items[c],p=it&&byId[it.id],sz=p&&p.sizes[it.size|0];if(sz&&sz.h&&sz.h>r.rh){const w=document.createElement('p');w.className='dimwarn';w.textContent=t('fit_tall').replace('{n}',L(p.name)).replace('{h}',sz.h).replace('{c}',r.rh);g.append(w);}});
-   box.append(g);}
+   box.prepend(g);}
   const wsw=document.createElement('div');wsw.className='sws';Object.entries(WALLS).forEach(([k,w])=>wsw.append(sw(w.hex,L(w.n),k===r.wall,()=>upd('wall',k,()=>{buildWalls();buildAccent();}))));if(r.wallType!=='photo')box.append(group(t('r_wall'),L(WALLS[r.wall].n),wsw));
   box.append(group(t('r_walltype'),'',segBtns([['paint',t('wt_paint')],['plaster',t('wt_plaster')],['paper',t('wt_paper')],['photo',t('wt_photo')]],r.wallType,v=>{if(v==='photo'&&!WALLPHOTO){pickWallPhoto();return;}upd('wallType',v,buildWalls);})));
   if(r.wallType==='paper'){const ps=document.createElement('div');ps.className='sws';Object.keys(PAPERS).forEach(k=>{const b=sw(WALLS[r.wall].hex,t('pp_'+k),k===r.paper,()=>upd('paper',k,buildWalls));b.classList.add('pat');b.style.backgroundImage=`url(${paperPreview(k,WALLS[r.wall].hex)})`;ps.append(b);});const ad=document.createElement('button');ad.type='button';ad.className='sw pat addpat';ad.textContent='+';ad.title=t('up_add');ad.setAttribute('aria-label',t('up_add'));ad.onclick=pickWallPhoto;ps.append(ad);box.append(group(t('r_paper'),t('pp_'+r.paper),ps));}
@@ -2175,7 +2189,8 @@ if(HAS3D){
   let on=saved?saved==='1':!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   let W=0,H=0,flakes=[],raf=0,prev=0;
   const mk=anyY=>{const z=Math.random();return{x:Math.random()*W,y:anyY?Math.random()*H:-8,r:.7+z*z*2.1,v:16+z*50,a:.35+z*.6,p:Math.random()*6.28,s:.4+Math.random()*.9};};
-  function label(){const l=L[root.lang]||L.uz,s=l[on?0:1];btn.setAttribute('aria-pressed',on);btn.title=s;btn.setAttribute('aria-label',s);}
+  const W1={uz:'Qor',ru:'Снег',en:'Snow'};
+  function label(){const l=L[root.lang]||L.uz,s=l[on?0:1];btn.setAttribute('aria-pressed',on);btn.title=s;btn.setAttribute('aria-label',s);btn.textContent=W1[root.lang]||W1.uz;}
   function draw(dt){g.clearRect(0,0,W,H);if(room&&!room.hidden)return;g.fillStyle='#C9D8E3';for(const f of flakes){f.p+=dt*f.s;f.y+=f.v*dt;f.x+=(Math.sin(f.p)*f.r*6+5)*dt;if(f.y>H+8)Object.assign(f,mk(false));if(f.x>W+8)f.x=-8;g.globalAlpha=f.a;g.beginPath();g.arc(f.x,f.y,f.r,0,6.2832);g.fill();}g.globalAlpha=1;}
   function fit(){const w=innerWidth,h=innerHeight;if(!w||!h)return;const d=Math.min(window.devicePixelRatio||1,2);W=w;H=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);g.setTransform(d,0,0,d,0,0);flakes=Array.from({length:Math.max(40,Math.min(150,Math.round(w*h/7000)))},()=>mk(true));}
   function tick(now){raf=0;const dt=Math.min(.05,Math.max(0,(now-prev)/1000));prev=now;draw(dt);run();}
