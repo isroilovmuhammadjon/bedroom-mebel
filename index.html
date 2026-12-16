@@ -3,6 +3,8 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#12301F">
+<script>/* opened inside Telegram as the bot's mini app: load Telegram's own script, and only then (a normal visitor never waits for it) */
+(function(){try{var ss=null;try{ss=sessionStorage.getItem('__telegram__initParams');}catch(e){}if(/tgWebApp/.test(location.hash||'')||window.TelegramWebviewProxy||(ss&&ss.length>4))document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>');}catch(e){}})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bedroom Mebel">
 <meta property="og:locale" content="uz_UZ">
@@ -1172,7 +1174,11 @@ const T = {
  placed:{uz:'xonaga qo‘yildi',ru:'в комнате',en:'placed in the room'},
  removed:{uz:'olib tashlandi',ru:'убрано',en:'removed'},
 };
-let LANG = (()=>{const s=ls.get('bm-lang');if(['uz','ru','en'].includes(s))return s;const n=(navigator.language||'').slice(0,2);return n==='ru'?'ru':n==='en'?'en':'uz';})();
+/* Telegram mini app: TG is Telegram's WebApp object when the site runs inside Telegram, TGU the person who opened it (name and @username, as Telegram reports them) */
+const TG=(()=>{try{const w=window.Telegram&&window.Telegram.WebApp;return w&&w.platform&&w.platform!=='unknown'?w:null;}catch(e){return null;}})();
+const TGU=(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user)||null;
+const tgName=()=>TGU?[TGU.first_name,TGU.last_name].filter(Boolean).join(' ').slice(0,80)+(TGU.username?` (@${TGU.username})`:''):'';
+let LANG = (()=>{const s=ls.get('bm-lang');if(['uz','ru','en'].includes(s))return s;if(TGU&&['uz','ru','en'].includes(TGU.language_code))return TGU.language_code;const n=(navigator.language||'').slice(0,2);return n==='ru'?'ru':n==='en'?'en':'uz';})();
 const t = k => (T[k]&&(T[k][LANG]||T[k].uz))||k;
 const L = o => o ? (o[LANG]||o.uz||'') : '';
 const CUR = {uz:'so‘m',ru:'сум',en:'UZS'};
@@ -1891,7 +1897,7 @@ function showView(v,push=true){if(!['home','room','catalog','photos','contact'].
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.dataset.view!==v);
   document.documentElement.classList.toggle('v-room',v==='room'&&isPhone());
   if(R){R.editing=v==='room'&&isPhone();R_setTouch();if(v==='room'&&R.fit)requestAnimationFrame(()=>R.fit(true));R.invalidate&&R.invalidate(20);}
-  activeSec=SEC_OF[v];markNav();closeDD();
+  activeSec=SEC_OF[v];markNav();closeDD();try{if(TG&&TG.BackButton)TG.BackButton[v==='home'?'hide':'show']();}catch(e){}
   if(changed){window.scrollTo({top:0,behavior:'auto'});if(push){try{history.pushState({v},'','#'+v);}catch(e){}}}}
 addEventListener('popstate',e=>{const v=(e.state&&e.state.v)||(location.hash||'').slice(1)||'home';showView(VIEW_OF[v]||v,false);});
 function goSection(id){const v=VIEW_OF[id]||'home';showView(v);if(id==='how'){const el=$('how');if(el)setTimeout(()=>window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-hhTotal()-8,behavior:reduce?'auto':'smooth'}),30);}}
@@ -2030,7 +2036,7 @@ function fitIssues(){const out=[],r=S.room,nm=c=>L(byId[S.items[c].id].name);
   return out;}
 function roomSummary(){const r=S.room;const parts=[`${t('r_dims')}: ${r.rw} × ${r.rd} ${cm()}, ${t('r_h').toLowerCase()} ${r.rh} ${cm()}`,`${t('lay_title')}: ${S.layoutName==='custom'?t('lay_custom'):t('lay_'+S.layoutName)}`,(r.wallType==='photo'?`${t('r_walltype')}: ${t('wt_photo')}`:`${t('r_wall')}: ${L(WALLS[r.wall].n)} (${t('wt_'+r.wallType)}${r.wallType==='paper'?', '+t('pp_'+r.paper):''})`),`${t('r_accent')}: ${t('ac_'+r.accent)}`,`${t('r_floor')}: ${t('fl_'+r.floor)}`];if(r.window!=='none'){parts.push(`${t('r_window')}: ${t('w_'+r.window)}, ${t('ws_'+r.wsize)}`);if(r.curtain!=='none')parts.push(`${t('r_curtain')}: ${t('cu_'+r.curtain)}, ${L(CURTAINS[r.ccolor].n)}`);}return parts;}
 function itemLines(){const out=[];CATS.forEach(cat=>{const c=S.items[cat];if(!c)return;const p=byId[c.id],s=p.sizes[c.size];let d=`${sizeLabel(p,s)} ${cm()}, ${L(FINISHES[c.finish].name)}`;if(c.fabric)d+=`, ${L(FABRICS[c.fabric].name)}`;const ops=(p.options||[]).filter(o=>c.opts.includes(o.id)).map(o=>L(o.name));if(ops.length)d+=`, ${ops.join(', ')}`;if(cat==='nightstand')d+=`, ${c.place==='both'?'2 '+t('pcs'):t('p_'+c.place)}`;out.push({name:`${t('c_'+cat)} «${L(p.name)}»`,detail:d,price:itemPrice(c)});});return out;}
-function buildMessage(name,phone,note,withDesign=true){const lines=[t('msg_hi')];if(name)lines.push(`${t('name')}: ${name}`);if(phone)lines.push(`${t('phone')}: ${phone}`);if(withDesign){const it=itemLines();if(it.length){lines.push('',`${t('msg_items')}:`);it.forEach((x,i)=>lines.push(`${i+1}. ${x.name}: ${x.detail} — ${money(x.price)}`));lines.push(`${t('o_total')}: ${money(total())}`);}lines.push('',`${t('msg_room')}:`,...roomSummary().map(s=>'• '+s));}if(note)lines.push('',note);return lines.join('\n');}
+function buildMessage(name,phone,note,withDesign=true){const lines=[t('msg_hi')];if(name)lines.push(`${t('name')}: ${name}`);if(phone)lines.push(`${t('phone')}: ${phone}`);if(TGU)lines.push(`Telegram: ${tgName()}`);if(withDesign){const it=itemLines();if(it.length){lines.push('',`${t('msg_items')}:`);it.forEach((x,i)=>lines.push(`${i+1}. ${x.name}: ${x.detail} — ${money(x.price)}`));lines.push(`${t('o_total')}: ${money(total())}`);}lines.push('',`${t('msg_room')}:`,...roomSummary().map(s=>'• '+s));}if(note)lines.push('',note);return lines.join('\n');}
 
 function renderOrder(){
   const it=itemLines();$('vTotal').textContent=money(total());$('ebTotal').textContent=money(total());const cnt=S.picked?it.length:0;$('ocount').textContent=cnt||'';if($('tbCount'))$('tbCount').textContent=cnt||'';
@@ -2044,13 +2050,14 @@ function renderOrder(){
   box.append(group(t('tab_order'),'',...kids));
   {const sb=document.createElement('button');sb.type='button';sb.className='btn btn-line';sb.id='shareBtn';sb.textContent=t('share_btn');const sn=document.createElement('p');sn.className='note';sn.textContent=t('share_sub');const sf=document.createElement('input');sf.readOnly=true;sf.className='sharelink';sf.hidden=true;sf.setAttribute('aria-label',t('share_btn'));
    sb.onclick=()=>{const u=shareUrl();const show=()=>{sf.hidden=false;sf.value=u;sf.focus();sf.select();};
+     if(TG&&TG.openTelegramLink){TG.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(u));return;}
      if(navigator.share&&coarse){navigator.share({title:'Bedroom Mebel',url:u}).catch(()=>{});return;}
      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>{gToast(t('share_copied'));show();},show);else show();};
    box.append(group('','',sb,sf,sn));}
   const f=document.createElement('form');f.noValidate=true;f.style.display='grid';f.style.gap='13px';
   f.innerHTML=`<label class="field" for="oName"><span>${t('name')}</span><input id="oName" autocomplete="name"></label><label class="field" for="oPhone"><span>${t('phone')}</span><input id="oPhone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label><label class="field" for="oNote"><span>${t('comment')}</span><textarea id="oNote"></textarea></label><p class="err" id="oErr" hidden></p><a class="btn btn-green" id="oSend" href="https://t.me/${BRAND.orders}" target="_blank" rel="noopener">${t('send_tg')}</a><p class="note">${t('send_note')}</p>`;
   box.append(group(t('order_btn'),'',f));
-  $('oName').value=keep.n;$('oPhone').value=keep.p;$('oNote').value=keep.c;
+  $('oName').value=keep.n||(TGU&&TGU.first_name||'');$('oPhone').value=keep.p;$('oNote').value=keep.c;
   const go=e=>{const n=$('oName').value.trim(),ph=$('oPhone').value.trim();if(!n||ph.replace(/\D/g,'').length<9){e&&e.preventDefault();$('oErr').hidden=false;$('oErr').textContent=t('err_form');(!n?$('oName'):$('oPhone')).focus();return false;}$('oErr').hidden=true;tgSend($('oSend'),buildMessage(n,ph,$('oNote').value.trim()),e);return true;};
   $('oSend').onclick=go;f.onsubmit=e=>{e.preventDefault();$('oSend').click();};
 }
@@ -2187,6 +2194,7 @@ function initContact(){$('cPhone').textContent=BRAND.phone;$('footPhone').textCo
 
 /* ---------- boot ---------- */
 initContact();
+if(TG){document.documentElement.classList.add('tg');try{TG.ready();TG.expand();if(TG.setHeaderColor)TG.setHeaderColor('#12301F');if(TG.BackButton)TG.BackButton.onClick(()=>history.back());}catch(e){}if(TGU&&TGU.first_name&&!$('cName').value)$('cName').value=TGU.first_name;}
 {const h=(location.hash||'').slice(1).toLowerCase();const map={room:'room',xona:'room',catalog:'catalog',katalog:'catalog',contact:'contact',aloqa:'contact'};curView='__';showView(SHARED?'room':(map[h]||'home'),false);try{history.replaceState({v:curView},'',(SHARED?location.pathname:'')+'#'+curView);}catch(e){}if(SHARED)setTimeout(()=>gToast(t('share_open')),900);}
 function fail3D(){R=null;TR=null;const l=$('loading');l.classList.remove('done');l.innerHTML=`<div style="max-width:36ch">${esc(t('nogl'))}</div>`;applyLang();}
 if(HAS3D){
