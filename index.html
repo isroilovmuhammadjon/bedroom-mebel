@@ -566,6 +566,8 @@ h1,h2,h3{font-weight:700;letter-spacing:-.022em}
 .dimf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .dimf label{display:grid;gap:5px;font:500 12px/1.2 var(--f-mono);letter-spacing:.03em;text-transform:uppercase;color:var(--muted);min-width:0}
 .dimf input{width:100%;min-width:0;font:600 16px/1 var(--f-mono);color:var(--ink);padding:10px 8px;border:1px solid var(--line2);border-radius:3px;background:var(--surface)}
+.sharelink{width:100%;font:400 13px/1.3 var(--f-mono);padding:10px;border:1px solid var(--line2);border-radius:3px;background:var(--surface2);color:var(--ink2)}
+#shareBtn{width:100%}
 .dimwarn{font-size:14.5px;line-height:1.4;color:#8A2D12;background:#FBEBE4;border-left:3px solid #C2502A;padding:9px 11px;border-radius:2px}
 .steps .free{font:500 12px/1 var(--f-mono);letter-spacing:.04em;border-radius:2px}
 @media (max-width:760px){.shead h2{font-size:clamp(26px,7vw,32px)}.intro h1{font-size:clamp(30px,8.4vw,38px)}}
@@ -606,7 +608,9 @@ html.winter .snowbtn{width:auto;display:flex;align-items:center;gap:7px;padding:
 html.winter .snowbtn[aria-pressed="false"]::after{left:7px;top:50%;margin-top:-1px}
 @media (max-width:979px){html.winter .snowbtn{bottom:calc(88px + env(safe-area-inset-bottom,0px));right:12px;height:44px}}
 /* the three tabs of the 3D room read as numbered steps, with one line saying what to do on each */
-.tabs{counter-reset:step}
+.tabs{counter-reset:step;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.tabs button{white-space:nowrap}
+.tabs button:last-child{padding-inline:12px}
 .tabs button{counter-increment:step}
 .tabs button>span:first-child::before{content:counter(step);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:7px;border-radius:50%;font:600 12.5px/1 var(--f-mono);background:var(--surface2);color:var(--muted);vertical-align:1px}
 .tabs button[aria-selected="true"]>span:first-child::before{background:var(--green);color:#fff}
@@ -1052,6 +1056,9 @@ const T = {
  order_btn:{uz:'Buyurtma berish',ru:'Заказать',en:'Order now'},
  plan_note:{uz:'O‘lchamlar santimetrda. Har bir buyum sizning xonangiz o‘lchamiga yasaladi.',ru:'Размеры в сантиметрах. Каждый предмет делаем под размер вашей комнаты.',en:'Sizes in centimetres. Every piece is made to the size of your room.'},
  r_dims:{uz:'Xonangiz o‘lchami',ru:'Размер вашей комнаты',en:'Your room size'}, r_w:{uz:'Eni',ru:'Ширина',en:'Width'}, r_d:{uz:'Uzunligi',ru:'Длина',en:'Length'}, r_h:{uz:'Shift',ru:'Потолок',en:'Ceiling'},
+ fit_out:{uz:'{n}: xonaga sig‘maydi. Kichikroq o‘lchamini tanlang yoki xona o‘lchamini tekshiring.',ru:'{n}: не помещается в комнату. Выберите размер меньше или проверьте размер комнаты.',en:'{n}: does not fit the room. Pick a smaller size or check the room size.'},
+ fit_hit:{uz:'{a} va {b} bir-biriga tegib qoldi: xona tor. Birini kichraytiring yoki boshqa joyga suring.',ru:'{a} и {b} мешают друг другу: комната тесная. Уменьшите один или передвиньте.',en:'{a} and {b} are in each other’s way: the room is tight. Make one smaller or move it.'},
+ share_btn:{uz:'Xonani ulashish',ru:'Поделиться комнатой',en:'Share this room'}, share_sub:{uz:'Havolani oilangizga yuboring: ular ochganda aynan shu xona chiqadi.',ru:'Отправьте ссылку семье: у них откроется эта же комната.',en:'Send the link to your family: it opens this same room.'}, share_copied:{uz:'Havola nusxalandi',ru:'Ссылка скопирована',en:'Link copied'}, share_open:{uz:'Sizga yuborilgan xona ochildi',ru:'Открыта комната, которой с вами поделились',en:'The room shared with you is open'},
  fit_tall:{uz:'{n}: balandligi {h} sm, shiftingiz {c} sm. Sig‘maydi, past variantini so‘rang.',ru:'{n}: высота {h} см, ваш потолок {c} см. Не поместится, попросите вариант ниже.',en:'{n}: {h} cm tall, your ceiling is {c} cm. It will not fit, ask for a lower version.'},
  real_zoom:{uz:'Kattalashtirish',ru:'Увеличить',en:'Enlarge'}, real_short:{uz:'Asli',ru:'Фото',en:'Real'}, real_photo:{uz:'Haqiqiy surati',ru:'Фото вживую',en:'Real photo'}, real_cap:{uz:'Shu mebelni biz yasaganmiz. 3D chizma aynan shu asosida chizilgan.',ru:'Эту мебель сделали мы. 3D-модель нарисована именно по ней.',en:'We built this piece. The 3D model is drawn from it.'},
  hero_eyebrow:{uz:'Yotoqxona mebellari · 3D studiya',ru:'Мебель для спальни · 3D-студия',en:'Bedroom furniture · 3D studio'},
@@ -1186,9 +1193,17 @@ const ROOM_DEFAULT={wall:'warm',wallType:'paint',paper:'damask',photoSize:60,acc
 function defCfg(p){return {id:p.id,size:Math.min(1,p.sizes.length-1),finish:p.finishes[0],fabric:p.fabrics&&p.fabrics[0]||null,opts:[],place:'both'};}
 const freshState=()=>({items:{bed:{...defCfg(byId.shahzoda),size:0},nightstand:{...defCfg(byId.qoraoyoq),size:0},bench:null,wardrobe:byId.antresol4?{...defCfg(byId.antresol4),size:0}:null,dresser:null,desk:null},room:{...ROOM_DEFAULT},layout:{},layoutName:'corner',layoutBase:'corner',picked:false});
 let S=freshState();
-try{const sv=JSON.parse(ls.get('bm-studio-v2')||'null');if(sv&&sv.items&&sv.room){const it={};CATS.forEach(c=>{const v=sv.items[c];it[c]=(v&&byId[v.id]&&byId[v.id].cat===c)?{...defCfg(byId[v.id]),...v,size:Math.min(v.size|0,byId[v.id].sizes.length-1)}:null;});S={items:it,room:{...ROOM_DEFAULT,...sv.room},layout:sv.layout||{},layoutName:sv.layoutName||'corner',layoutBase:sv.layoutBase||'corner',picked:!!sv.picked};}}catch(e){}
+function adopt(sv){if(!(sv&&sv.items&&sv.room))return false;const it={};CATS.forEach(c=>{const v=sv.items[c];it[c]=(v&&byId[v.id]&&byId[v.id].cat===c)?{...defCfg(byId[v.id]),...v,size:Math.min(v.size|0,byId[v.id].sizes.length-1)}:null;});S={items:it,room:{...ROOM_DEFAULT,...sv.room},layout:sv.layout||{},layoutName:sv.layoutName||'corner',layoutBase:sv.layoutBase||'corner',picked:!!sv.picked};return true;}
+try{adopt(JSON.parse(ls.get('bm-studio-v2')||'null'));}catch(e){}
+/* a shared room: ?x=<the room, packed> opens exactly what the sender arranged. Only known keys of the right type are taken from the link. */
+let SHARED=false;
+try{const x=new URLSearchParams(location.search).get('x');if(x){const d=JSON.parse(decodeURIComponent(escape(atob(x.replace(/-/g,'+').replace(/_/g,'/')))));const room={};Object.keys(ROOM_DEFAULT).forEach(k=>{if(d.r&&typeof d.r[k]===typeof ROOM_DEFAULT[k])room[k]=d.r[k];});const lay={};if(d.l&&typeof d.l==='object')Object.keys(d.l).forEach(k=>{const p=d.l[k];if(p&&typeof p==='object'&&/^[a-zA-Z]{2,10}$/.test(k))lay[k]={wall:String(p.wall||'free').slice(0,6),t:+p.t||0,x:+p.x||0,z:+p.z||0,ry:+p.ry||0};});
+  SHARED=adopt({items:d.i||{},room,layout:lay,layoutName:String(d.n||'corner').slice(0,12),layoutBase:String(d.b||'corner').slice(0,12),picked:true});}}catch(e){}
 if(['stripes','geo'].includes(S.room.wallType)){S.room.paper=S.room.wallType;S.room.wallType='paper';}
 const save=()=>ls.set('bm-studio-v2',JSON.stringify(S));
+function shareUrl(){const r={...S.room};if(r.wallType==='photo')r.wallType='paint';const d={i:S.items,r,l:S.layout,n:S.layoutName,b:S.layoutBase};const b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const base=/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?location.origin+location.pathname:'https://isroilovmuhammadjon.github.io/bedroom-mebel/';return base+'?x='+b+'#room';}
+if(SHARED)save();
 let WALLPHOTO=null; /* uploaded wallpaper, kept only in this browser */
 (()=>{const d=ls.get('bm-wallphoto');if(!d)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);WALLPHOTO=c;if(R&&S.room.wallType==='photo')buildWalls();if(curTab==='r')renderRoom();};im.src=d;})();
 function itemPrice(c){if(!c)return 0;const p=byId[c.id];let n=p.sizes[c.size].price+(p.options||[]).filter(o=>c.opts.includes(o.id)).reduce((a,o)=>a+o.price,0);if(p.cat==='nightstand'&&c.place==='both')n*=2;return n;}
@@ -1914,7 +1929,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.datas
 function toggleMove(){if(!R)return;R.moveMode=!R.moveMode;R.controls.enableRotate=!R.moveMode;R_setTouch();const b=document.querySelector('#views [data-v="move"]');if(b)b.setAttribute('aria-pressed',R.moveMode);toast(t(R.moveMode?'move_on_t':'move_off_t'));}
 function renderViews(){const v=$('views');const cur=v.querySelector('[aria-pressed="true"]:not([data-v="move"])');const k0=cur?cur.dataset.v:'all';v.innerHTML='';[['all','v_all'],['bed','v_bed'],['door','v_door'],['top','v_top']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.v=k;b.textContent=t(l);b.setAttribute('aria-pressed',k===k0);b.onclick=()=>goView(k);v.append(b);});{const a=document.createElement('button');a.type='button';a.className='chip chip-add';a.textContent='+ '+t('up_chip');a.title=t('up_add');a.onclick=pickWallPhoto;v.prepend(a);}if(coarse&&R&&!isPhone()){const m=document.createElement('button');m.type='button';m.className='chip';m.dataset.v='move';m.textContent='✥ '+t('move');m.setAttribute('aria-pressed',!!R.moveMode);m.onclick=toggleMove;v.append(m);}}
 function tabHint(){const el=$('tabHint');if(el)el.textContent=t('step_'+curTab);}
-function setTab(k){curTab=k;['f','r','o'].forEach(x=>{$('t-'+x).setAttribute('aria-selected',x===k);$('p-'+x).hidden=x!==k;});tabHint();if(isNarrow()&&roomPinned()){const tabs=$('t-f').parentElement,panel=tabs.parentElement,limit=hhTotal()+$('vp').offsetHeight;if(panel.getBoundingClientRect().top<limit-2){const y=panel.getBoundingClientRect().top+window.scrollY-limit;window.scrollTo({top:y,behavior:'auto'});}}markNav();}
+function setTab(k){curTab=k;['f','r','o'].forEach(x=>{$('t-'+x).setAttribute('aria-selected',x===k);$('p-'+x).hidden=x!==k;});tabHint();if(k==='r')renderRoom();if(isNarrow()&&roomPinned()){const tabs=$('t-f').parentElement,panel=tabs.parentElement,limit=hhTotal()+$('vp').offsetHeight;if(panel.getBoundingClientRect().top<limit-2){const y=panel.getBoundingClientRect().top+window.scrollY-limit;window.scrollTo({top:y,behavior:'auto'});}}markNav();}
 document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('vOrder').onclick=()=>setTab('o');
 /* a first-time visitor starts at step 1: the size of their own room */
@@ -1970,7 +1985,7 @@ function renderRoom(){
    const f=wrap.querySelector('.dimf');[['rw','r_w'],['rd','r_d'],['rh','r_h']].forEach(([k,lab])=>{const l=document.createElement('label');l.innerHTML=`<span>${esc(t(lab))}</span><input id="dim-${k}" type="number" inputmode="numeric" min="${DIM[k][0]}" max="${DIM[k][1]}" step="5" value="${r[k]}">`;
      l.querySelector('input').onchange=e=>{upd(k,e.target.value,()=>{});setRoomSize();if(R){buildRoomAll();goView('all',700);}save();renderRoom();renderOrder();};f.append(l);});
    const g=group(t('r_dims'),`${r.rw} × ${r.rd} × ${r.rh} ${cm()}`,wrap);
-   CATS.forEach(c=>{const it=S.items[c],p=it&&byId[it.id],sz=p&&p.sizes[it.size|0];if(sz&&sz.h&&sz.h>r.rh){const w=document.createElement('p');w.className='dimwarn';w.textContent=t('fit_tall').replace('{n}',L(p.name)).replace('{h}',sz.h).replace('{c}',r.rh);g.append(w);}});
+   fitIssues().forEach(m=>{const w=document.createElement('p');w.className='dimwarn';w.textContent=m;g.append(w);});
    box.prepend(g);}
   const wsw=document.createElement('div');wsw.className='sws';Object.entries(WALLS).forEach(([k,w])=>wsw.append(sw(w.hex,L(w.n),k===r.wall,()=>upd('wall',k,()=>{buildWalls();buildAccent();}))));if(r.wallType!=='photo')box.append(group(t('r_wall'),L(WALLS[r.wall].n),wsw));
   box.append(group(t('r_walltype'),'',segBtns([['paint',t('wt_paint')],['plaster',t('wt_plaster')],['paper',t('wt_paper')],['photo',t('wt_photo')]],r.wallType,v=>{if(v==='photo'&&!WALLPHOTO){pickWallPhoto();return;}upd('wallType',v,buildWalls);})));
@@ -2006,6 +2021,13 @@ function loadWallPhoto(file){
   if(!file||!/^image\//.test(file.type||'image/')){fail();return;}
   const fr=new FileReader();fr.onerror=fail;fr.onload=()=>{const im=new Image();im.onerror=fail;im.onload=()=>{const M=1024,sc=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(8,Math.round(im.width*sc));c.height=Math.max(8,Math.round(im.height*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);WALLPHOTO=c;try{ls.set('bm-wallphoto',c.toDataURL('image/jpeg',.82));}catch(e){}S.room.wallType='photo';save();if(R)buildWalls();renderRoom();renderOrder();};im.src=fr.result;};fr.readAsDataURL(file);
 }
+/* does the chosen furniture fit the customer's room? too tall for the ceiling, pushed through a wall, or standing in each other's place */
+function fitIssues(){const out=[],r=S.room,nm=c=>L(byId[S.items[c].id].name);
+  CATS.forEach(c=>{const it=S.items[c],p=it&&byId[it.id],sz=p&&p.sizes[it.size|0];if(sz&&sz.h&&sz.h>r.rh)out.push(t('fit_tall').replace('{n}',L(p.name)).replace('{h}',sz.h).replace('{c}',r.rh));});
+  const fp={};['bed','wardrobe','dresser','desk'].forEach(sl=>{const pose=S.items[sl]&&S.layout&&S.layout[sl];let f=null;try{f=pose&&fpEst(sl,pose);}catch(e){}if(f)fp[sl]=f;});
+  const k=Object.keys(fp);k.forEach(sl=>{const f=fp[sl];if(f.x0<X0-.05||f.x1>X1+.05||f.z0<Z0-.05||f.z1>Z1+.05)out.push(t('fit_out').replace('{n}',nm(sl)));});
+  for(let i=0;i<k.length;i++)for(let j=i+1;j<k.length;j++)if(overlap(fp[k[i]],fp[k[j]],-.06))out.push(t('fit_hit').replace('{a}',nm(k[i])).replace('{b}',nm(k[j])));
+  return out;}
 function roomSummary(){const r=S.room;const parts=[`${t('r_dims')}: ${r.rw} × ${r.rd} ${cm()}, ${t('r_h').toLowerCase()} ${r.rh} ${cm()}`,`${t('lay_title')}: ${S.layoutName==='custom'?t('lay_custom'):t('lay_'+S.layoutName)}`,(r.wallType==='photo'?`${t('r_walltype')}: ${t('wt_photo')}`:`${t('r_wall')}: ${L(WALLS[r.wall].n)} (${t('wt_'+r.wallType)}${r.wallType==='paper'?', '+t('pp_'+r.paper):''})`),`${t('r_accent')}: ${t('ac_'+r.accent)}`,`${t('r_floor')}: ${t('fl_'+r.floor)}`];if(r.window!=='none'){parts.push(`${t('r_window')}: ${t('w_'+r.window)}, ${t('ws_'+r.wsize)}`);if(r.curtain!=='none')parts.push(`${t('r_curtain')}: ${t('cu_'+r.curtain)}, ${L(CURTAINS[r.ccolor].n)}`);}return parts;}
 function itemLines(){const out=[];CATS.forEach(cat=>{const c=S.items[cat];if(!c)return;const p=byId[c.id],s=p.sizes[c.size];let d=`${sizeLabel(p,s)} ${cm()}, ${L(FINISHES[c.finish].name)}`;if(c.fabric)d+=`, ${L(FABRICS[c.fabric].name)}`;const ops=(p.options||[]).filter(o=>c.opts.includes(o.id)).map(o=>L(o.name));if(ops.length)d+=`, ${ops.join(', ')}`;if(cat==='nightstand')d+=`, ${c.place==='both'?'2 '+t('pcs'):t('p_'+c.place)}`;out.push({name:`${t('c_'+cat)} «${L(p.name)}»`,detail:d,price:itemPrice(c)});});return out;}
 function buildMessage(name,phone,note,withDesign=true){const lines=[t('msg_hi')];if(name)lines.push(`${t('name')}: ${name}`);if(phone)lines.push(`${t('phone')}: ${phone}`);if(withDesign){const it=itemLines();if(it.length){lines.push('',`${t('msg_items')}:`);it.forEach((x,i)=>lines.push(`${i+1}. ${x.name}: ${x.detail} — ${money(x.price)}`));lines.push(`${t('o_total')}: ${money(total())}`);}lines.push('',`${t('msg_room')}:`,...roomSummary().map(s=>'• '+s));}if(note)lines.push('',note);return lines.join('\n');}
@@ -2018,7 +2040,13 @@ function renderOrder(){
   const tot=document.createElement('div');tot.className='ordtotal';tot.innerHTML=`<span>${t('o_total')}</span><span class="pr">${money(total())}</span>`;
   const note=document.createElement('p');note.className='note';note.textContent=t('o_note');
   const kids=[list,tot,note];if(!S.picked){const sm=document.createElement('p');sm.className='tip';sm.textContent=t('o_sample');kids.unshift(sm);}
+  fitIssues().forEach(m=>{const w=document.createElement('p');w.className='dimwarn';w.textContent=m;kids.push(w);});
   box.append(group(t('tab_order'),'',...kids));
+  {const sb=document.createElement('button');sb.type='button';sb.className='btn btn-line';sb.id='shareBtn';sb.textContent=t('share_btn');const sn=document.createElement('p');sn.className='note';sn.textContent=t('share_sub');const sf=document.createElement('input');sf.readOnly=true;sf.className='sharelink';sf.hidden=true;sf.setAttribute('aria-label',t('share_btn'));
+   sb.onclick=()=>{const u=shareUrl();const show=()=>{sf.hidden=false;sf.value=u;sf.focus();sf.select();};
+     if(navigator.share&&coarse){navigator.share({title:'Bedroom Mebel',url:u}).catch(()=>{});return;}
+     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>{gToast(t('share_copied'));show();},show);else show();};
+   box.append(group('','',sb,sf,sn));}
   const f=document.createElement('form');f.noValidate=true;f.style.display='grid';f.style.gap='13px';
   f.innerHTML=`<label class="field" for="oName"><span>${t('name')}</span><input id="oName" autocomplete="name"></label><label class="field" for="oPhone"><span>${t('phone')}</span><input id="oPhone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label><label class="field" for="oNote"><span>${t('comment')}</span><textarea id="oNote"></textarea></label><p class="err" id="oErr" hidden></p><a class="btn btn-green" id="oSend" href="https://t.me/${BRAND.orders}" target="_blank" rel="noopener">${t('send_tg')}</a><p class="note">${t('send_note')}</p>`;
   box.append(group(t('order_btn'),'',f));
@@ -2159,7 +2187,7 @@ function initContact(){$('cPhone').textContent=BRAND.phone;$('footPhone').textCo
 
 /* ---------- boot ---------- */
 initContact();
-{const h=(location.hash||'').slice(1).toLowerCase();const map={room:'room',xona:'room',catalog:'catalog',katalog:'catalog',contact:'contact',aloqa:'contact'};curView='__';showView(map[h]||'home',false);try{history.replaceState({v:curView},'','#'+curView);}catch(e){}}
+{const h=(location.hash||'').slice(1).toLowerCase();const map={room:'room',xona:'room',catalog:'catalog',katalog:'catalog',contact:'contact',aloqa:'contact'};curView='__';showView(SHARED?'room':(map[h]||'home'),false);try{history.replaceState({v:curView},'',(SHARED?location.pathname:'')+'#'+curView);}catch(e){}if(SHARED)setTimeout(()=>gToast(t('share_open')),900);}
 function fail3D(){R=null;TR=null;const l=$('loading');l.classList.remove('done');l.innerHTML=`<div style="max-width:36ch">${esc(t('nogl'))}</div>`;applyLang();}
 if(HAS3D){
   try{
