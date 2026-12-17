@@ -630,6 +630,11 @@ html.tg .filters button{flex:none;white-space:nowrap;padding:10px 14px;font-size
 html.tg .filters button i{font:500 12px/1 var(--f-mono);font-style:normal;opacity:.6;margin-left:7px}
 html.tg .card{cursor:pointer;transition:transform .15s}
 html.tg .card:active{transform:scale(.985)}
+/* winter: small icicles hang under the header and, in Telegram, under the category bar */
+html.winter .top::after,html.winter.tg .ice::after{content:"";position:absolute;left:0;right:0;top:100%;height:27px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='18' viewBox='0 0 120 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238FB9D6'/%3E%3Cstop offset='1' stop-color='%23D3E8F4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M0 0H120V1.6L113 1.6Q109.8 6.2 108.5 13Q107.2 6.2 104 1.6L94 1.6Q91.9 3.8 91.0 7Q90.1 3.8 88 1.6L76 1.6Q72.5 7.8 71.0 17Q69.5 7.8 66 1.6L57 1.6Q54.9 4.2 54.0 8Q53.1 4.2 51 1.6L39 1.6Q35.9 5.8 34.5 12Q33.1 5.8 30 1.6L17 1.6Q14.6 4.6 13.5 9Q12.4 4.6 10 1.6L0 1.6Z'/%3E%3C/svg%3E") 0 0/180px 27px repeat-x;pointer-events:none}
+.ice{display:none}
+html.winter.tg .ice{display:block;position:sticky;top:60px;height:0;z-index:29;margin:0 calc(-1*clamp(16px,3.5vw,40px)) 20px}
+html.winter.tg .filters{margin-bottom:0}
 </style>
 <script>document.documentElement.classList.add('winter')</script>
 
@@ -729,7 +734,7 @@ html.tg .card:active{transform:scale(.985)}
         <div><p class="eyebrow" data-i="cat_eyebrow"></p><h2 data-i="cat_h2"></h2></div>
         <p data-i="cat_p"></p>
       </div>
-      <div class="filters" id="filters" role="group"></div>
+      <div class="filters" id="filters" role="group"></div><div class="ice" aria-hidden="true"></div>
       <div class="grid" id="grid"></div>
     </div>
   </section>
