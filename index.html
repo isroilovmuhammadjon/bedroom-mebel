@@ -636,14 +636,16 @@ html.winter .top::after,html.winter.tg .ice::after{content:"";position:absolute;
 .ice{display:none}
 html.winter.tg .ice{display:block;position:sticky;top:60px;height:0;z-index:29;margin:0 calc(-1*clamp(16px,3.5vw,40px)) 20px}
 html.winter.tg .filters{margin-bottom:0}
-/* ---------- DARK LUXURY LOOK ----------
-   Warm black, ivory text, one gold accent, a serif display face. The winter decorations are off
-   (the class is no longer set); this block overrides the colours of everything above. */
-:root{color-scheme:dark;
-  --bg:#0C0B0A;--surface:#161412;--surface2:#211E1A;--ink:#F4EDDE;--ink2:#D8CFBD;--muted:#A0978A;--line:#2A2621;--line2:#423B31;
-  --green:#C9A45C;--green-h:#DDBB77;--on-green:#16110A;--green-soft:#2B2417;--ochre:#D6B678;--ochre-soft:#2B2417;
-  --gold:#C9A45C;--gold-ink:#D6B678;--deep:#070606;--deep2:#1C1813;--on-deep:#F4EDDE;
+/* ---------- CREAM AND BLACK LOOK ----------
+   Pages are warm cream with dark brown text and one gold accent; the header, the home hero, the phone
+   tab bar and the footer stay warm black (they get the dark values of the same variables).
+   Serif display face. The winter decorations are off (the class is no longer set). */
+:root{color-scheme:light;
+  --bg:#F6F1E7;--surface:#FFFDF8;--surface2:#EFE8DA;--ink:#1F1A14;--ink2:#3B3329;--muted:#7A6F60;--line:#E4DAC8;--line2:#CFC2AB;
+  --green:#B8924A;--green-h:#A9812F;--on-green:#16110A;--green-soft:#F1E6CC;--ochre:#8A6A2A;--ochre-soft:#F1E6CC;
+  --gold:#B08A3E;--gold-ink:#8A6A2A;--deep:#070606;--deep2:#1C1813;--on-deep:#F4EDDE;
   --f-display:"Prata",Georgia,"Times New Roman",serif;--rule:transparent}
+.top,.heroband,.tabbar,footer{--bg:#0C0B0A;--surface:#161412;--surface2:#211E1A;--ink:#F4EDDE;--ink2:#D8CFBD;--muted:#A0978A;--line:#2A2621;--line2:#423B31;--gold:#C9A45C;--gold-ink:#D6B678;--green:#C9A45C;--green-soft:#2B2417;color:var(--ink2)}
 body{background:var(--bg)}
 h1,h2,h3{font-weight:400;letter-spacing:0}
 .brand b{font:400 23px/1 var(--f-display)}
@@ -652,9 +654,10 @@ h1,h2,h3{font-weight:400;letter-spacing:0}
 .card .price{color:var(--gold-ink);font-weight:600}
 .shead>div::after{width:64px;height:1px;border:0;background:var(--gold);margin-top:20px}
 .steps li{border-top-color:var(--line2)}
-.top,.tabbar,.editbar{background:rgba(12,11,10,.94);border-color:var(--line)}
+.top,.tabbar{background:rgba(12,11,10,.95);border-color:var(--line)}
+.editbar{background:var(--surface);border-color:var(--line)}
 @media (max-width:979px){.top,.tabbar{background:#0C0B0A}}
-.heroband{background:radial-gradient(110% 120% at 80% 20%,#231D14 0%,#0A0908 62%);border-bottom:1px solid var(--line)}
+.heroband{background:radial-gradient(110% 120% at 80% 20%,#231D14 0%,#0A0908 62%);border-bottom:0}
 .intro h1{font-weight:400}
 .hero-plan{color:rgba(201,164,92,.75)}
 .btn{border-radius:999px;letter-spacing:.01em}
@@ -662,36 +665,33 @@ h1,h2,h3{font-weight:400;letter-spacing:0}
 .btn-green:hover,.btn-gold:hover{background:linear-gradient(180deg,#E4C482,#CBA65E)}
 .btn-line{background:transparent;border-color:var(--line2);color:var(--ink)}
 .btn-line:hover{border-color:var(--gold);color:var(--gold-ink)}
-.lang button[aria-pressed="true"],.nav-mob a.on,.nav-desk>a.on,.chip[aria-pressed="true"],.seg button[aria-pressed="true"],.filters button[aria-pressed="true"],.vtotal button,.wk-3d,.tabs .count,.pc .tick,.okbox .okmark,.tabs button[aria-selected="true"]>span:first-child::before{background:var(--gold);border-color:var(--gold);color:#16110A}
+.lang button[aria-pressed="true"],.nav-mob a.on,.nav-desk>a.on,.chip[aria-pressed="true"],.seg button[aria-pressed="true"],.filters button[aria-pressed="true"],.vtotal button,.wk-3d,.tabs .count,.pc .tick,.okbox .okmark,.tabs button[aria-selected="true"]>span:first-child::before{background:#C9A45C;border-color:#C9A45C;color:#16110A}
 .filters button,.wk-chips a,.nav-desk>a,.ddbtn,.nav-mob a,.seg button{background:transparent;border-color:var(--line2);color:var(--ink2)}
 .filters button:hover,.nav-desk>a:hover,.nav-mob a:hover{border-color:var(--gold);color:var(--gold-ink)}
-.chip,.vtotal,.vhint,.pdhint{background:rgba(22,20,18,.92);color:var(--ink);border-color:var(--line2)}
-.toast,#gToast{background:var(--gold);color:#16110A}
-.viewport,.loading{background:linear-gradient(180deg,#1A1714,#100E0C)}
+.chip,.vtotal,.vhint,.pdhint{background:rgba(255,253,248,.94);color:var(--ink);border-color:var(--line2)}
+.toast,#gToast{background:#1F1A14;color:#F4EDDE}
+.viewport,.loading{background:linear-gradient(180deg,#EFE8DA,#E4DAC8)}
 .wpadd,.sw.pat.addpat{background:var(--green-soft)}
-.wpadd:hover{background:#372D1B}
-.sw{border-color:rgba(244,237,222,.22)}
-.sw[aria-pressed="true"],.sw.pat[aria-pressed="true"]{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--gold)}
-.card .sws .sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--gold)}
-.field input,.field textarea,.cline a,.cline button,.x,.okbox,.dimf input,.sharelink{background:var(--surface2);color:var(--ink);border-color:var(--line2)}
+.wpadd:hover{background:#EBDCB8}
+.sw{border-color:rgba(31,26,20,.2)}
+.sw[aria-pressed="true"],.sw.pat[aria-pressed="true"]{box-shadow:0 0 0 3px var(--surface),0 0 0 5px #B8924A}
+.card .sws .sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px #B8924A}
+.field input,.field textarea,.cline a,.cline button,.x,.okbox,.dimf input,.sharelink{background:var(--surface);color:var(--ink);border-color:var(--line2)}
 .field input::placeholder,.field textarea::placeholder{color:var(--muted)}
-.err{color:#F0A08C}
-.dimwarn{color:#F3C9BC;background:#33190F;border-left-color:#D9623A}
-.card,.studio{background:var(--surface);border-color:var(--line);box-shadow:none}
-.card:hover{border-color:rgba(201,164,92,.55)}
-.card .img,.pc .img,.pd .img{background:radial-gradient(85% 80% at 50% 38%,#3A342C 0%,#1B1815 70%,#151311 100%)}
-.pd3d{background:#1C1916}
-.pd .img{background:#1C1916}
-.card .badge{background:rgba(7,6,6,.78);color:var(--gold);border:1px solid rgba(201,164,92,.5)}
-.card .img .real{border-color:rgba(244,237,222,.9)}
-.card .img .real em,.wk-pic em{background:rgba(7,6,6,.8);color:var(--gold-ink)}
-dialog{background:var(--surface);color:var(--ink2);border:1px solid var(--line2)}
-dialog::backdrop{background:rgba(0,0,0,.7)}
+.card,.studio{background:var(--surface);border-color:var(--line);box-shadow:0 18px 40px -34px rgba(60,44,20,.55)}
+.card:hover{border-color:#C9A45C}
+.card .img,.pc .img,.pd .img,.pd3d{background:#ECE5D8}
+.card .badge{background:rgba(12,11,10,.82);color:#D6B678;border:0}
+.card .img .real{border-color:#FFFDF8}
+.card .img .real em,.wk-pic em{background:rgba(12,11,10,.8);color:#E3C88F}
+dialog{background:var(--surface);color:var(--ink2);border:1px solid var(--line)}
+dialog::backdrop{background:rgba(20,16,10,.55)}
+#wlb{color:#F4EDDE}
 .pd td{border-top-color:var(--line)}
-.pd input[type=radio]{accent-color:#C9A45C!important}
-footer{background:#070606;border-top:1px solid var(--line2)}
+.pd input[type=radio]{accent-color:#B8924A!important}
+footer{background:#0C0B0A;border-top:0}
 @media (max-width:979px){html.v-room .studio{background:var(--surface)}}
-html.tg .filters{background:rgba(12,11,10,.96);border-color:var(--line)}
+html.tg .filters{background:rgba(246,241,231,.96);border-color:var(--line)}
 /* ---------- SIMPLE LOOK: fewer words and buttons on every screen ---------- */
 .nav-desk{gap:30px}
 .nav-desk>a,.nav-mob a{border:0;background:none;border-radius:0;padding:10px 0;font:500 15.5px/1 var(--f-body);letter-spacing:.02em;color:var(--ink2)}
@@ -1955,9 +1955,9 @@ const TW=coarse?640:720,TH=coarse?480:540;let thumbIdle=0;
 /* Catalog images are drawn by the room's own 3D engine into an off-screen buffer.
    A second 3D engine would double the memory and make phones reload the page. */
 const SRGB=new Uint8Array(256);for(let i=0;i<256;i++){const v=i/255;SRGB[i]=Math.round(255*(v<=.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055));}
-function initThumbs(){if(!R)return;const W2=TW*2,H2=TH*2;const s=new THREE.Scene();s.environment=R.scene.environment;s.background=new THREE.Color(.014,.012,.01);
+function initThumbs(){if(!R)return;const W2=TW*2,H2=TH*2;const s=new THREE.Scene();s.environment=R.scene.environment;s.background=new THREE.Color(.84,.79,.70);
   const key=new THREE.DirectionalLight('#FFF4E6',1.25);key.position.set(3,6,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.5,far:20});s.add(key);s.add(new THREE.HemisphereLight('#ffffff','#b8a894',.25));
-  const gr=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.45}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;s.add(gr);
+  const gr=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.22}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;s.add(gr);
   const cam=new THREE.PerspectiveCamera(28,4/3,.05,50);const rt=new THREE.WebGLRenderTarget(W2,H2);
   const big=document.createElement('canvas');big.width=W2;big.height=H2;const out=document.createElement('canvas');out.width=TW;out.height=TH;
   TR={s,cam,rt,W2,H2,buf:new Uint8Array(W2*H2*4),big,out,key,gr};}
@@ -2247,10 +2247,10 @@ function renderCatalog(){
 function putInRoom(p,st){const prev=S.items[p.cat];S.items[p.cat]={...defCfg(p),finish:st&&st.finish||p.finishes[0],fabric:st&&st.fabric||(p.fabrics&&p.fabrics[0])||null,place:prev?prev.place:'both'};if(st&&st.size!=null)S.items[p.cat].size=st.size;S.picked=true;save();curCat=p.cat;showView('room');setTab('f');renderFurniture();renderOrder();setTimeout(()=>{placeCat(p.cat,{fresh:true});renderFurniture();setTimeout(()=>p.cat==='bed'?goView('all'):focusCat(p.cat),400);toast(`${L(p.name)}: ${t('placed')}`);},reduce?0:650);}
 /* 3D product viewer: the one WebGL canvas moves into the product window while it is open */
 let PV=null;
-function initPV(){const s=new THREE.Scene();s.environment=R.scene.environment;s.background=new THREE.Color('#1C1916');
+function initPV(){const s=new THREE.Scene();s.environment=R.scene.environment;s.background=new THREE.Color('#ECE5D8');
   const key=new THREE.DirectionalLight('#FFF4E6',1.3);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.normalBias=.02;s.add(key);s.add(key.target);
   s.add(new THREE.HemisphereLight('#ffffff','#b8a894',.3));const fill=new THREE.DirectionalLight('#ffffff',.25);fill.position.set(-3,2,-2);s.add(fill);
-  const floor=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.ShadowMaterial({opacity:.55}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;s.add(floor);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.ShadowMaterial({opacity:.28}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;s.add(floor);
   const cam=new THREE.PerspectiveCamera(32,4/3,.05,60);const ctl=new THREE.OrbitControls(cam,R.canvas);ctl.enabled=false;ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.enablePan=false;ctl.minPolarAngle=.15;ctl.maxPolarAngle=1.48;ctl.autoRotateSpeed=1.4;ctl.rotateSpeed=.8;
   ctl.addEventListener('start',()=>{ctl.autoRotate=false;const h=$('pdHint');if(h)h.style.opacity=0;});
   PV={s,cam,ctl,key,floor,obj:null,ro:null};R_setTouch();}
