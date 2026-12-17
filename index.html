@@ -618,6 +618,18 @@ html.winter .snowbtn[aria-pressed="false"]::after{left:7px;top:50%;margin-top:-1
 .tabs button[aria-selected="true"]>span:first-child::before{background:var(--green);color:#fff}
 .tabhint{flex:none;margin:0;padding:11px 18px;font-size:14.5px;line-height:1.4;color:var(--ink2);background:var(--surface2);border-bottom:1px solid var(--line)}
 @media (max-width:420px){.tabs button>span:first-child::before{width:19px;height:19px;margin-right:5px;font-size:11.5px}}
+/* inside Telegram the site is a catalog only: no menu, no room, no order form */
+html.tg .nav-desk,html.tg .nav-mob,html.tg #hdrOrder,html.tg .tabbar{display:none!important}
+html.tg body{padding-bottom:0}
+html.tg .top{position:relative;top:auto}
+html.tg #catalog{padding-top:20px}
+html.tg .shead{margin-bottom:12px}
+html.tg .filters{position:sticky;top:0;z-index:30;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:7px;margin:0 calc(-1*clamp(16px,3.5vw,40px)) 14px;padding:10px clamp(16px,3.5vw,40px);background:rgba(248,251,252,.97);border-block:1px solid var(--line)}
+html.tg .filters::-webkit-scrollbar{display:none}
+html.tg .filters button{flex:none;white-space:nowrap;padding:10px 14px;font-size:14.5px}
+html.tg .filters button i{font:500 12px/1 var(--f-mono);font-style:normal;opacity:.6;margin-left:7px}
+html.tg .card{cursor:pointer;transition:transform .15s}
+html.tg .card:active{transform:scale(.985)}
 </style>
 <script>document.documentElement.classList.add('winter')</script>
 
@@ -1150,6 +1162,7 @@ const T = {
  cat_eyebrow:{uz:'Katalog',ru:'Каталог',en:'Catalog'},
  cat_h2:{uz:'Mebellarimiz 3D da',ru:'Наша мебель в 3D',en:'Our furniture in 3D'},
  cat_p:{uz:'Har bir model ustaxonamizdagi haqiqiy mebel asosida 3D da chizilgan. Rangini tanlang, aylantirib ko‘ring yoki xonaga qo‘ying.',ru:'Каждая модель нарисована в 3D по настоящей мебели из нашего цеха. Выберите цвет, покрутите или поставьте в комнату.',en:'Each model is drawn in 3D from real furniture made in our workshop. Pick a colour, spin it, or place it in the room.'},
+ cat_p_tg:{uz:'Har bir model ustaxonamizdagi haqiqiy mebel asosida 3D da chizilgan. Ustiga bosing: rangini tanlang, aylantirib ko‘ring, asl suratini oching.',ru:'Каждая модель нарисована в 3D по настоящей мебели из нашего цеха. Нажмите: выберите цвет, покрутите, откройте настоящее фото.',en:'Every model is drawn in 3D from real furniture made in our workshop. Tap one: pick a colour, turn it around, open the real photo.'},
  all:{uz:'Hammasi',ru:'Все',en:'All'},
  pd_hint:{uz:'Sichqoncha bilan aylantiring · g‘ildirak bilan yaqinlashtiring',ru:'Вращайте мышью · колёсиком приближайте',en:'Drag to turn · scroll to zoom'}, pd_hint_touch:{uz:'Barmoq bilan aylantiring · ikki barmoq bilan yaqinlashtiring',ru:'Вращайте пальцем · двумя пальцами приближайте',en:'Swipe to turn · pinch to zoom'},
  in_room:{uz:'Xonada ko‘rish',ru:'В комнате',en:'See in room'}, details:{uz:'Batafsil',ru:'Подробнее',en:'Details'},
@@ -1177,6 +1190,10 @@ const T = {
 /* Telegram mini app: TG is Telegram's WebApp object when the site runs inside Telegram, TGU the person who opened it (name and @username, as Telegram reports them) */
 const TG=(()=>{try{const w=window.Telegram&&window.Telegram.WebApp;return w&&w.platform&&w.platform!=='unknown'?w:null;}catch(e){return null;}})();
 const TGU=(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user)||null;
+/* inside Telegram only the catalog is shown; the back button closes an open product or photo */
+const tgTap=()=>{try{TG&&TG.HapticFeedback&&TG.HapticFeedback.selectionChanged();}catch(e){}};
+const tgBack=()=>{try{if(TG&&TG.BackButton)TG.BackButton[(document.getElementById('pd').open||document.getElementById('wlb').open)?'show':'hide']();}catch(e){}};
+if(TG){const e=document.querySelector('[data-i="cat_p"]');if(e)e.dataset.i='cat_p_tg';}
 const tgName=()=>TGU?[TGU.first_name,TGU.last_name].filter(Boolean).join(' ').slice(0,80)+(TGU.username?` (@${TGU.username})`:''):'';
 let LANG = (()=>{const s=ls.get('bm-lang');if(['uz','ru','en'].includes(s))return s;if(TGU&&['uz','ru','en'].includes(TGU.language_code))return TGU.language_code;const n=(navigator.language||'').slice(0,2);return n==='ru'?'ru':n==='en'?'en':'uz';})();
 const t = k => (T[k]&&(T[k][LANG]||T[k].uz))||k;
@@ -1893,11 +1910,11 @@ function scrollUnderRoom(el){const y=el.getBoundingClientRect().top+window.scrol
 let curView='home';
 const VIEW_OF={photos:'photos','studio-app':'room',studio:'room',room:'room',catalog:'catalog',contact:'contact',how:'home',home:'home','p-o':'room'};
 const SEC_OF={home:'home',room:'studio',catalog:'catalog',photos:'photos',contact:'contact'};
-function showView(v,push=true){if(!['home','room','catalog','photos','contact'].includes(v))v='home';const changed=v!==curView;curView=v;
+function showView(v,push=true){if(!['home','room','catalog','photos','contact'].includes(v))v='home';if(TG)v='catalog';const changed=v!==curView;curView=v;
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.dataset.view!==v);
   document.documentElement.classList.toggle('v-room',v==='room'&&isPhone());
   if(R){R.editing=v==='room'&&isPhone();R_setTouch();if(v==='room'&&R.fit)requestAnimationFrame(()=>R.fit(true));R.invalidate&&R.invalidate(20);}
-  activeSec=SEC_OF[v];markNav();closeDD();try{if(TG&&TG.BackButton)TG.BackButton[v==='home'?'hide':'show']();}catch(e){}
+  activeSec=SEC_OF[v];markNav();closeDD();
   if(changed){window.scrollTo({top:0,behavior:'auto'});if(push){try{history.pushState({v},'','#'+v);}catch(e){}}}}
 addEventListener('popstate',e=>{const v=(e.state&&e.state.v)||(location.hash||'').slice(1)||'home';showView(VIEW_OF[v]||v,false);});
 function goSection(id){const v=VIEW_OF[id]||'home';showView(v);if(id==='how'){const el=$('how');if(el)setTimeout(()=>window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-hhTotal()-8,behavior:reduce?'auto':'smooth'}),30);}}
@@ -2125,23 +2142,23 @@ function renderWorks(){
   $('works').querySelectorAll('.wk-pic').forEach(b=>b.onclick=()=>{WLB={c:+b.dataset.c,i:+b.dataset.k,p:0};wlbShow();const d=$('wlb');if(d.showModal)d.showModal();else d.setAttribute('open','');});
  }
 /* the real photo beside a 3D drawing opens full size in the photo viewer (capture phase: the card under it must not open) */
-function openReal(ref){let f=null;WORKS.forEach((c,ci)=>c.items.forEach((it,ii)=>{const pi=it.img.indexOf(ref);if(pi>=0&&!f)f={c:ci,i:ii,p:pi};}));if(!f)return;WLB=f;wlbShow();const d=$('wlb');if(d.open)return;if(d.showModal)d.showModal();else d.setAttribute('open','');}
+function openReal(ref){let f=null;WORKS.forEach((c,ci)=>c.items.forEach((it,ii)=>{const pi=it.img.indexOf(ref);if(pi>=0&&!f)f={c:ci,i:ii,p:pi};}));if(!f)return;WLB=f;wlbShow();const d=$('wlb');if(d.open)return;if(d.showModal)d.showModal();else d.setAttribute('open','');tgBack();}
 ['click','keydown'].forEach(ev=>document.addEventListener(ev,e=>{const r=e.target.closest&&e.target.closest('[data-real]');if(!r)return;if(ev==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();e.stopPropagation();openReal(r.dataset.real);},true));
 function wlbShow(){const c=WORKS[WLB.c],it=c.items[WLB.i];$('wlbImg').src=`img/${it.img[WLB.p]}.jpg`;$('wlbImg').alt=it.n[LANG];$('wlbCap').textContent=`${c.t[LANG]} · ${it.n[LANG]}`;}
 function wlbStep(d){const a=[];WORKS.forEach((c,ci)=>c.items.forEach((it,ii)=>it.img.forEach((x,pi)=>a.push([ci,ii,pi]))));let k=a.findIndex(x=>x[0]===WLB.c&&x[1]===WLB.i&&x[2]===WLB.p);k=(k+d+a.length)%a.length;WLB={c:a[k][0],i:a[k][1],p:a[k][2]};wlbShow();}
 (()=>{const d=$('wlb');$('wlbX').onclick=()=>d.close();$('wlbP').onclick=()=>wlbStep(-1);$('wlbN').onclick=()=>wlbStep(1);d.addEventListener('click',e=>{if(e.target===d||e.target.classList.contains('wlb-in'))d.close();});d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')wlbStep(1);if(e.key==='ArrowLeft')wlbStep(-1);});let x0=0;d.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)wlbStep(dx<0?1:-1);});})();
 function renderCatalog(){
   renderWorks();
-  const fl=$('filters');fl.innerHTML='';[['all',t('all')],...FILTERS().map(c=>[c,t('cp_'+c)])].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',k===catFilter);b.onclick=()=>{catFilter=k;renderCatalog();};fl.append(b);});
+  const fl=$('filters');fl.innerHTML='';[['all',t('all')],...FILTERS().map(c=>[c,t('cp_'+c)])].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(TG){const n=document.createElement('i');n.textContent=LIVE().filter(p=>inFilter(p,k)).length;b.append(n);}b.setAttribute('aria-pressed',k===catFilter);b.onclick=()=>{catFilter=k;tgTap();renderCatalog();};fl.append(b);});
   const grid=$('grid');grid.innerHTML='';
   LIVE().filter(p=>inFilter(p,catFilter)).forEach(p=>{
     const st=cardFin[p.id]||(cardFin[p.id]={finish:p.finishes[0],fabric:p.fabrics&&p.fabrics[0]||null});
     const card=document.createElement('article');card.className='card';
     const sizes=p.sizes.map(s=>sizeLabel(p,s)).join(' · ')+' '+cm();
-    card.innerHTML=`<div class="img" role="button" tabindex="0" aria-label="${esc(L(p.name))}">${p.badge?`<span class="badge">${esc(L(p.badge))}</span>`:''}<img alt="${esc(L(p.name))}">${p.ref?`<span class="real" data-real="${p.ref}" role="button" tabindex="0" aria-label="${esc(t('real_photo'))}"><img src="img/thumb/${p.ref}.webp" alt="" loading="lazy" width="600" height="800"><em>${esc(t('real_short'))}</em></span>`:''}</div><div class="body"><div><span class="kind">${t('c_'+p.cat)}</span><h3>${esc(L(p.name))}</h3></div><span class="sizes">${esc(sizes)}</span><span class="price">${fromPrice(p.sizes[0].price)}</span><div class="sws"></div><div class="foot"><button class="btn btn-line" type="button" data-d>${t('details')}</button><button class="btn btn-green" type="button" data-r>${t('in_room')}</button></div></div>`;
+    card.innerHTML=`<div class="img" role="button" tabindex="0" aria-label="${esc(L(p.name))}">${p.badge?`<span class="badge">${esc(L(p.badge))}</span>`:''}<img alt="${esc(L(p.name))}">${p.ref?`<span class="real" data-real="${p.ref}" role="button" tabindex="0" aria-label="${esc(t('real_photo'))}"><img src="img/thumb/${p.ref}.webp" alt="" loading="lazy" width="600" height="800"><em>${esc(t('real_short'))}</em></span>`:''}</div><div class="body"><div><span class="kind">${t('c_'+p.cat)}</span><h3>${esc(L(p.name))}</h3></div><span class="sizes">${esc(sizes)}</span><span class="price">${fromPrice(p.sizes[0].price)}</span><div class="sws"></div>${TG?'':`<div class="foot"><button class="btn btn-line" type="button" data-d>${t('details')}</button><button class="btn btn-green" type="button" data-r>${t('in_room')}</button></div>`}</div>`;
     const img=card.querySelector('img');const draw=()=>thumbFor(p,{...defCfg(p),size:0,finish:st.finish,fabric:st.fabric}).then(u=>{if(u&&img.getAttribute('src')!==u){img.style.opacity=.35;img.onload=()=>img.style.opacity=1;img.onerror=img.onload;img.src=u;}});if(lazyIO){card._draw=draw;lazyIO.observe(card);}else draw();
-    const sws=card.querySelector('.sws');const list=p.fabrics&&p.fabrics.length?p.fabrics.map(f=>['fabric',f,FABRICS[f]]):p.finishes.map(f=>['finish',f,FINISHES[f]]);list.forEach(([kind,id,def])=>sws.append(sw(def.hex,L(def.name),st[kind]===id,e=>{st[kind]=id;sws.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===e.currentTarget));draw();})));
-    const open=()=>openProduct(p);card.querySelector('.img').onclick=open;card.querySelector('.img').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};card.querySelector('[data-d]').onclick=open;card.querySelector('[data-r]').onclick=()=>putInRoom(p,st);
+    const sws=card.querySelector('.sws');const list=p.fabrics&&p.fabrics.length?p.fabrics.map(f=>['fabric',f,FABRICS[f]]):p.finishes.map(f=>['finish',f,FINISHES[f]]);list.forEach(([kind,id,def])=>sws.append(sw(def.hex,L(def.name),st[kind]===id,e=>{st[kind]=id;sws.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===e.currentTarget));tgTap();draw();})));
+    const open=()=>openProduct(p);card.querySelector('.img').onclick=open;card.querySelector('.img').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};if(TG){card.onclick=e=>{if(!e.target.closest('.sws,.img'))open();};}else{card.querySelector('[data-d]').onclick=open;card.querySelector('[data-r]').onclick=()=>putInRoom(p,st);}
     grid.append(card);});
   markNav();
 }
@@ -2168,7 +2185,7 @@ function pvSetModel(p,c,keepView){if(!PV)return;if(PV.obj){PV.s.remove(PV.obj);d
 function pvOpen(host,p,c){if(!R||!HAS3D)return false;try{if(!PV)initPV();R.mode='product';R.renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.5));host.prepend(R.canvas);R.controls.enabled=false;PV.ctl.enabled=true;PV.ctl.autoRotate=!reduce;R.canvas.style.touchAction='none';R.canvas.style.cursor='';pvResize(host);PV.ro=new ResizeObserver(()=>pvResize(host));PV.ro.observe(host);pvSetModel(p,c,false);return true;}catch(e){console.warn(e);pvClose();return false;}}
 function pvClose(){if(!PV||!R||R.mode!=='product'||$('pd').open)return;if(PV.ro)PV.ro.disconnect();PV.ctl.enabled=false;R.mode=null;R.renderer.setPixelRatio(R_DPR);R.vp.prepend(R.canvas);R.controls.enabled=true;R_setTouch();R.fit&&R.fit(true);if(PV.obj){PV.s.remove(PV.obj);disposeObj(PV.obj);PV.obj=null;}R.invalidate&&R.invalidate(5);}
 function pvDoors(btn){const g=PV&&PV.obj;if(!g||!g.userData.doors)return;const open=!g.userData.open;g.userData.open=open;g.userData.doors.forEach((d,i)=>{const from=d.kind==='rot'?d.o.rotation.y:d.o.position.x,to=d.kind==='rot'?(open?d.open:0):(open?d.base+d.open:d.base);tween(900,k=>{if(d.kind==='rot')d.o.rotation.y=from+(to-from)*k;else d.o.position.x=from+(to-from)*k;},easeIO,i*90);});if(btn)btn.textContent=open?t('doors_close'):t('doors_open');}
-$('pd').addEventListener('close',pvClose);
+$('pd').addEventListener('close',pvClose);$('pd').addEventListener('close',tgBack);$('wlb').addEventListener('close',tgBack);
 function openProduct(p){
   const st={...(cardFin[p.id]||{finish:p.finishes[0],fabric:p.fabrics&&p.fabrics[0]||null}),size:0};const dlg=$('pd');const img=$('pdImg');
   let is3d=false;const cfg=()=>({...defCfg(p),size:st.size,finish:st.finish,fabric:st.fabric,opts:[]});
@@ -2178,9 +2195,9 @@ function openProduct(p){
     const fg=document.createElement('div');fg.className='sws';p.finishes.forEach(f=>fg.append(sw(FINISHES[f].hex,L(FINISHES[f].name),f===st.finish,()=>{st.finish=f;render();redraw();})));info.append(group(t('finish'),L(FINISHES[st.finish].name),fg));
     if(p.fabrics&&p.fabrics.length){const fb=document.createElement('div');fb.className='sws';p.fabrics.forEach(f=>fb.append(sw(FABRICS[f].hex,L(FABRICS[f].name),f===st.fabric,()=>{st.fabric=f;render();redraw();})));info.append(group(t('fabric'),L(FABRICS[st.fabric].name),fb));}
     if(p.options&&p.options.length){const ol=document.createElement('p');ol.className='desc';ol.textContent=p.options.map(o=>`${L(o.name)}: +${money(o.price)}`).join(' · ');info.append(group(t('options'),'',ol));}
-    const btns=document.createElement('div');btns.className='btns';btns.innerHTML=`<button class="btn btn-green" type="button">${t('in_room')}</button>`;btns.querySelector('button').onclick=()=>{dlg.close();putInRoom(p,st);};if(is3d&&p.cat==='wardrobe'){const db=document.createElement('button');db.type='button';db.className='btn btn-line';db.textContent=PV&&PV.obj&&PV.obj.userData.open?t('doors_close'):t('doors_open');db.onclick=()=>pvDoors(db);btns.append(db);}info.append(btns);
+    const btns=document.createElement('div');btns.className='btns';if(!TG){btns.innerHTML=`<button class="btn btn-green" type="button">${t('in_room')}</button>`;btns.querySelector('button').onclick=()=>{dlg.close();putInRoom(p,st);};}if(is3d&&p.cat==='wardrobe'){const db=document.createElement('button');db.type='button';db.className='btn btn-line';db.textContent=PV&&PV.obj&&PV.obj.userData.open?t('doors_close'):t('doors_open');db.onclick=()=>pvDoors(db);btns.append(db);}if(btns.children.length)info.append(btns);
     info.querySelectorAll('input[name="pdsize"]').forEach(r=>r.onchange=()=>{st.size=+r.value;redraw();});};
-  const stage=$('pdStage');img.removeAttribute('src');img.alt=L(p.name);stage.hidden=false;img.hidden=true;dlg.showModal();
+  const stage=$('pdStage');img.removeAttribute('src');img.alt=L(p.name);stage.hidden=false;img.hidden=true;dlg.showModal();tgBack();
   is3d=pvOpen(stage,p,cfg());if(!is3d){stage.hidden=true;img.hidden=false;redraw();}else{const h=$('pdHint');h.textContent=t(coarse?'pd_hint_touch':'pd_hint');h.style.opacity=1;}
   render();
 }
@@ -2194,7 +2211,7 @@ function initContact(){$('cPhone').textContent=BRAND.phone;$('footPhone').textCo
 
 /* ---------- boot ---------- */
 initContact();
-if(TG){document.documentElement.classList.add('tg');try{TG.ready();TG.expand();if(TG.setHeaderColor)TG.setHeaderColor('#12301F');if(TG.BackButton)TG.BackButton.onClick(()=>history.back());}catch(e){}if(TGU&&TGU.first_name&&!$('cName').value)$('cName').value=TGU.first_name;}
+if(TG){document.documentElement.classList.add('tg');try{TG.ready();TG.expand();if(TG.setHeaderColor)TG.setHeaderColor('#12301F');if(TG.BackButton)TG.BackButton.onClick(()=>{const w=$('wlb'),d=$('pd');if(w.open)w.close();else if(d.open)d.close();});}catch(e){}if(TGU&&TGU.first_name&&!$('cName').value)$('cName').value=TGU.first_name;}
 {const h=(location.hash||'').slice(1).toLowerCase();const map={room:'room',xona:'room',catalog:'catalog',katalog:'catalog',contact:'contact',aloqa:'contact'};curView='__';showView(SHARED?'room':(map[h]||'home'),false);try{history.replaceState({v:curView},'',(SHARED?location.pathname:'')+'#'+curView);}catch(e){}if(SHARED)setTimeout(()=>gToast(t('share_open')),900);}
 function fail3D(){R=null;TR=null;const l=$('loading');l.classList.remove('done');l.innerHTML=`<div style="max-width:36ch">${esc(t('nogl'))}</div>`;applyLang();}
 if(HAS3D){
