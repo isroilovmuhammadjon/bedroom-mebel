@@ -752,6 +752,17 @@ html.tg .filters{background:rgba(246,241,231,.96);border-color:var(--line)}
   .card{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s}
   .card:hover{transform:translateY(-4px);box-shadow:0 26px 46px -30px rgba(60,44,20,.6)}
 }
+/* favourites: a heart on each card and in the product window, a "my picks" filter with one send button */
+.fav{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,253,248,.94);display:grid;place-items:center;cursor:pointer;z-index:2;padding:0;box-shadow:0 4px 12px -6px rgba(31,26,20,.5);transition:transform .15s}
+.fav svg{width:20px;height:20px;fill:none;stroke:#3B3329;stroke-width:1.8;stroke-linejoin:round;transition:fill .2s,stroke .2s}
+.fav[aria-pressed="true"] svg{fill:#B8924A;stroke:#B8924A}
+.fav:active{transform:scale(.85)}
+.pd .btns .fav{position:static;flex:none;width:50px;height:50px;border:1.5px solid var(--line2);background:transparent;box-shadow:none}
+.favbar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 16px;border:1px solid var(--line2);border-radius:16px;background:var(--green-soft)}
+.favbar p{margin:0;font-size:15px;color:var(--ink2)}
+.filters button i{font:500 12px/1 var(--f-mono);font-style:normal;opacity:.6;margin-left:7px}
+@media (max-width:760px){.fav{top:7px;right:7px;width:34px;height:34px}.fav svg{width:18px;height:18px}.favbar .btn{flex:1}}
+@media (prefers-reduced-motion:no-preference){.fav[aria-pressed="true"] svg{animation:pop .35s ease}}
 </style>
 
 <header class="top" id="top">
@@ -1170,6 +1181,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const $ = id => document.getElementById(id);
 const ls = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
+/* favourites: product ids kept on this device only */
+let FAV=[];try{FAV=JSON.parse(ls.get('bm-fav')||'[]').filter(x=>typeof x==='string');}catch(e){FAV=[];}
+const isFav=id=>FAV.includes(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------------- texts (uz / ru / en) ---------------- */
@@ -1285,6 +1299,7 @@ const T = {
  cat_p:{uz:'Har bir model ustaxonamizdagi haqiqiy mebel asosida 3D da chizilgan. Rangini tanlang, aylantirib ko‘ring yoki xonaga qo‘ying.',ru:'Каждая модель нарисована в 3D по настоящей мебели из нашего цеха. Выберите цвет, покрутите или поставьте в комнату.',en:'Each model is drawn in 3D from real furniture made in our workshop. Pick a colour, spin it, or place it in the room.'},
  cat_p_tg:{uz:'Har bir model ustaxonamizdagi haqiqiy mebel asosida 3D da chizilgan. Ustiga bosing: rangini tanlang, aylantirib ko‘ring, asl suratini oching.',ru:'Каждая модель нарисована в 3D по настоящей мебели из нашего цеха. Нажмите: выберите цвет, покрутите, откройте настоящее фото.',en:'Every model is drawn in 3D from real furniture made in our workshop. Tap one: pick a colour, turn it around, open the real photo.'},
  all:{uz:'Hammasi',ru:'Все',en:'All'},
+ fav_on:{uz:'Tanlaganlarga qo‘shish',ru:'Добавить в избранное',en:'Add to my picks'}, fav_off:{uz:'Tanlaganlardan olib tashlash',ru:'Убрать из избранного',en:'Remove from my picks'}, fav_list:{uz:'Tanlaganlarim',ru:'Избранное',en:'My picks'}, fav_ask:{uz:'Assalomu alaykum! Menga shu mebellar yoqdi',ru:'Здравствуйте! Мне понравилась эта мебель',en:'Hello! I like these pieces'}, fav_send:{uz:'Telegramda yuborish',ru:'Отправить в Telegram',en:'Send on Telegram'}, fav_note:{uz:'Tanlaganlaringizni bitta xabar bilan bizga yuboring.',ru:'Отправьте нам избранное одним сообщением.',en:'Send us your picks in one message.'},
  pd_hint:{uz:'Sichqoncha bilan aylantiring · g‘ildirak bilan yaqinlashtiring',ru:'Вращайте мышью · колёсиком приближайте',en:'Drag to turn · scroll to zoom'}, pd_hint_touch:{uz:'Barmoq bilan aylantiring · ikki barmoq bilan yaqinlashtiring',ru:'Вращайте пальцем · двумя пальцами приближайте',en:'Swipe to turn · pinch to zoom'},
  tg_write:{uz:'Telegramda yozish',ru:'Написать в Telegram',en:'Write on Telegram'}, tg_ask:{uz:'Assalomu alaykum! Shu mebel haqida so‘ramoqchiman',ru:'Здравствуйте! Хочу спросить про эту мебель',en:'Hello! I would like to ask about this piece'}, p_share:{uz:'Ulashish',ru:'Поделиться',en:'Share'},
  in_room:{uz:'Xonada ko‘rish',ru:'В комнате',en:'See in room'}, details:{uz:'Batafsil',ru:'Подробнее',en:'Details'},
@@ -1328,7 +1343,7 @@ const CATS=['bed','nightstand','bench','wardrobe','dresser','desk'];
 const LIVE=()=>PRODUCTS.filter(p=>!p.demo);
 const ACTIVE_CATS=()=>CATS.filter(c=>LIVE().some(p=>p.cat===c));
 const FILTERS=()=>{const a=[];ACTIVE_CATS().forEach(c=>{if(c==='bed'){if(LIVE().some(p=>p.cat==='bed'&&p.single))a.push('bed1');if(LIVE().some(p=>p.cat==='bed'&&!p.single))a.push('bed2');}else a.push(c);});return a;};
-const inFilter=(p,f)=>f==='all'||(f==='bed1'?p.cat==='bed'&&p.single:f==='bed2'?p.cat==='bed'&&!p.single:p.cat===f);
+const inFilter=(p,f)=>f==='all'||(f==='fav'?isFav(p.id):f==='bed1'?p.cat==='bed'&&p.single:f==='bed2'?p.cat==='bed'&&!p.single:p.cat===f);
 const byId = Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
 const CM={uz:'sm',ru:'см',en:'cm'};const cm=()=>CM[LANG];
 const sizeLabel=(p,s)=> p.cat==='bed' ? `${s.w}×${s.l}` : `${s.w}×${s.d}×${s.h}`;
@@ -2267,15 +2282,26 @@ function openReal(ref){let f=null;WORKS.forEach((c,ci)=>c.items.forEach((it,ii)=
 function wlbShow(){const c=WORKS[WLB.c],it=c.items[WLB.i];$('wlbImg').src=`img/${it.img[WLB.p]}.jpg`;$('wlbImg').alt=it.n[LANG];$('wlbCap').textContent=`${c.t[LANG]} · ${it.n[LANG]}`;}
 function wlbStep(d){const a=[];WORKS.forEach((c,ci)=>c.items.forEach((it,ii)=>it.img.forEach((x,pi)=>a.push([ci,ii,pi]))));let k=a.findIndex(x=>x[0]===WLB.c&&x[1]===WLB.i&&x[2]===WLB.p);k=(k+d+a.length)%a.length;WLB={c:a[k][0],i:a[k][1],p:a[k][2]};wlbShow();}
 (()=>{const d=$('wlb');$('wlbX').onclick=()=>d.close();$('wlbP').onclick=()=>wlbStep(-1);$('wlbN').onclick=()=>wlbStep(1);d.addEventListener('click',e=>{if(e.target===d||e.target.classList.contains('wlb-in'))d.close();});d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')wlbStep(1);if(e.key==='ArrowLeft')wlbStep(-1);});let x0=0;d.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)wlbStep(dx<0?1:-1);});})();
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>';
+const favCount=()=>LIVE().filter(p=>isFav(p.id)).length;
+function favBtn(p){const b=document.createElement('button');b.type='button';b.className='fav';b.innerHTML=HEART;const set=()=>{b.setAttribute('aria-pressed',isFav(p.id));b.setAttribute('aria-label',t(isFav(p.id)?'fav_off':'fav_on'));};set();
+  b.onclick=e=>{e.stopPropagation();FAV=isFav(p.id)?FAV.filter(x=>x!==p.id):[...FAV,p.id];ls.set('bm-fav',JSON.stringify(FAV));tgTap();set();if(catFilter==='fav')renderCatalog();else{renderFilters();document.querySelectorAll('#grid .card').forEach(c=>{if(c.dataset.id===p.id){const h=c.querySelector('.fav');if(h)h.setAttribute('aria-pressed',isFav(p.id));}});}};return b;}
+function favSend(){const items=LIVE().filter(p=>isFav(p.id));if(!items.length)return;const txt=t('fav_ask')+':\n'+items.map((p,i)=>`${i+1}. ${L(p.name)}`).join('\n');const u='https://t.me/'+BRAND.orders+'?text='+encodeURIComponent(txt);if(TG&&TG.openTelegramLink){try{TG.openTelegramLink(u);return;}catch(e){}}window.open(u,'_blank','noopener');}
+function renderFilters(){
+  const fl=$('filters');fl.innerHTML='';const fc=favCount();[['all',t('all')],...FILTERS().map(c=>[c,t('cp_'+c)]),...(fc?[['fav','\u2665 '+t('fav_list')]]:[])].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(TG||k==='fav'){const n=document.createElement('i');n.textContent=LIVE().filter(p=>inFilter(p,k)).length;b.append(n);}b.setAttribute('aria-pressed',k===catFilter);b.onclick=()=>{const sl=fl.scrollLeft;catFilter=k;tgTap();renderCatalog();if(TG){const on=fl.querySelector('[aria-pressed="true"]');fl.scrollLeft=on?on.offsetLeft-(fl.clientWidth-on.offsetWidth)/2:sl;const y=scrollY+$('grid').getBoundingClientRect().top-fl.offsetHeight-14;if(scrollY>y)scrollTo(0,y);}};fl.append(b);});
+}
 function renderCatalog(){
   renderWorks();
-  const fl=$('filters');fl.innerHTML='';[['all',t('all')],...FILTERS().map(c=>[c,t('cp_'+c)])].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(TG){const n=document.createElement('i');n.textContent=LIVE().filter(p=>inFilter(p,k)).length;b.append(n);}b.setAttribute('aria-pressed',k===catFilter);b.onclick=()=>{const sl=fl.scrollLeft;catFilter=k;tgTap();renderCatalog();if(TG){const on=fl.querySelector('[aria-pressed="true"]');fl.scrollLeft=on?on.offsetLeft-(fl.clientWidth-on.offsetWidth)/2:sl;const y=scrollY+$('grid').getBoundingClientRect().top-fl.offsetHeight-14;if(scrollY>y)scrollTo(0,y);}};fl.append(b);});
+  if(catFilter==='fav'&&!favCount())catFilter='all';
+  renderFilters();
   const grid=$('grid');grid.innerHTML='';
+  if(catFilter==='fav'){const fb=document.createElement('div');fb.className='favbar';fb.innerHTML=`<p>${esc(t('fav_note'))}</p><button class="btn btn-green" type="button">${esc(t('fav_send'))}</button>`;fb.querySelector('button').onclick=favSend;grid.append(fb);}
   LIVE().filter(p=>inFilter(p,catFilter)).forEach((p,ci)=>{
     const st=cardFin[p.id]||(cardFin[p.id]={finish:p.finishes[0],fabric:p.fabrics&&p.fabrics[0]||null});
-    const card=document.createElement('article');card.className='card';card.style.setProperty('--i',Math.min(ci,9));
+    const card=document.createElement('article');card.className='card';card.style.setProperty('--i',Math.min(ci,9));card.dataset.id=p.id;
     const sizes=p.sizes.map(s=>sizeLabel(p,s)).join(' · ')+' '+cm();
     card.innerHTML=`<div class="img" role="button" tabindex="0" aria-label="${esc(L(p.name))}">${p.badge?`<span class="badge">${esc(L(p.badge))}</span>`:''}<img alt="${esc(L(p.name))}">${p.ref?`<span class="real" data-real="${p.ref}" role="button" tabindex="0" aria-label="${esc(t('real_photo'))}"><img src="img/thumb/${p.ref}.webp" alt="" loading="lazy" width="600" height="800"><em>${esc(t('real_short'))}</em></span>`:''}</div><div class="body"><div><span class="kind">${t('c_'+p.cat)}</span><h3>${esc(L(p.name))}</h3></div><span class="sizes">${esc(sizes)}</span>${p.sizes[0].price?`<span class="price">${fromPrice(p.sizes[0].price)}</span>`:''}<div class="sws"></div></div>`;
+    card.querySelector('.img').append(favBtn(p));
     const img=card.querySelector('img');const draw=()=>thumbFor(p,{...defCfg(p),size:0,finish:st.finish,fabric:st.fabric}).then(u=>{if(u&&img.getAttribute('src')!==u){img.style.opacity=.35;img.onload=()=>img.style.opacity=1;img.onerror=img.onload;img.src=u;}});if(lazyIO){card._draw=draw;lazyIO.observe(card);}else draw();
     const sws=card.querySelector('.sws');const list=p.fabrics&&p.fabrics.length?p.fabrics.map(f=>['fabric',f,FABRICS[f]]):p.finishes.map(f=>['finish',f,FINISHES[f]]);list.forEach(([kind,id,def])=>sws.append(sw(def.hex,L(def.name),st[kind]===id,e=>{st[kind]=id;sws.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===e.currentTarget));tgTap();draw();})));
     const open=()=>openProduct(p);card.querySelector('.img').onclick=open;card.querySelector('.img').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};card.onclick=e=>{if(!e.target.closest('.sws,.img'))open();};
@@ -2317,6 +2343,7 @@ function openProduct(p){
     if(p.options&&p.options.length){const ol=document.createElement('p');ol.className='desc';ol.textContent=p.options.map(o=>`${L(o.name)}: +${money(o.price)}`).join(' · ');info.append(group(t('options'),'',ol));}
     const btns=document.createElement('div');btns.className='btns';if(!TG){btns.innerHTML=`<button class="btn btn-green" type="button">${t('in_room')}</button>`;btns.querySelector('button').onclick=()=>{dlg.close();putInRoom(p,st);};}if(is3d&&p.cat==='wardrobe'){const db=document.createElement('button');db.type='button';db.className='btn btn-line';db.textContent=PV&&PV.obj&&PV.obj.userData.open?t('doors_close'):t('doors_open');db.onclick=()=>pvDoors(db);btns.append(db);}if(TG){const wb=document.createElement('button');wb.type='button';wb.className='btn btn-green';wb.textContent=t('tg_write');wb.onclick=()=>{const txt=`${t('tg_ask')}: ${L(p.name)}, ${sizeLabel(p,p.sizes[st.size])} ${cm()}, ${L(FINISHES[st.finish].name)}`;const u='https://t.me/'+BRAND.orders+'?text='+encodeURIComponent(txt);try{TG.openTelegramLink(u);}catch(e){location.href=u;}};btns.prepend(wb);}
     {const sb=document.createElement('button');sb.type='button';sb.className='btn btn-line';sb.textContent=t('p_share');sb.onclick=()=>{const u=productUrl(p),nm=L(p.name);if(TG&&TG.openTelegramLink){TG.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(nm));return;}if(navigator.share){navigator.share({title:nm,url:u}).catch(()=>{});return;}try{navigator.clipboard.writeText(u).then(()=>gToast(t('share_copied')),()=>prompt('',u));}catch(e){prompt('',u);}};btns.append(sb);}
+    btns.append(favBtn(p));
     info.append(btns);
     info.querySelectorAll('input[name="pdsize"]').forEach(r=>r.onchange=()=>{st.size=+r.value;redraw();});};
   const stage=$('pdStage');img.removeAttribute('src');img.alt=L(p.name);stage.hidden=false;img.hidden=true;dlg.classList.add('fresh');setTimeout(()=>dlg.classList.remove('fresh'),900);dlg.showModal();tgBack();
