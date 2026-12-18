@@ -822,6 +822,47 @@ html.ny .snowbtn[aria-pressed="false"]::after{content:"";position:absolute;left:
   html.ny .nybar .nysleigh>div{animation:none}
   html.ny .heroband::before{animation:twinkle 4.2s ease-in-out infinite}
 }
+/* catalog tools: search by name and sort by price */
+.cattools{display:flex;gap:10px;margin-bottom:12px}
+.cattools input,.cattools select{font:400 15.5px/1.3 var(--f-body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line2);border-radius:999px;padding:11px 16px;min-width:0}
+.cattools input{flex:1 1 220px;max-width:420px}
+.cattools select{flex:none;cursor:pointer}
+.cattools input:focus,.cattools select:focus{outline:none;border-color:var(--gold)}
+.grid .none{grid-column:1/-1;margin:20px 0;color:var(--muted);font-size:17px}
+.grid.quiet .card{animation:none}
+/* cart: a bar at the bottom while something is in it, and a window with the list and one order form */
+.cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:43;display:flex;align-items:center;gap:14px;width:min(560px,calc(100vw - 24px));padding:9px 9px 9px 20px;border-radius:999px;background:#0C0B0A;color:#F4EDDE;box-shadow:0 14px 34px -14px rgba(0,0,0,.6)}
+.cartbar[hidden]{display:none}
+.cartbar span{display:grid;gap:3px;min-width:0;flex:1}
+.cartbar b{font:600 15px/1.2 var(--f-body)}
+.cartbar i{font:400 13.5px/1.2 var(--f-body);font-style:normal;color:#D6B678}
+.cartbar .btn{flex:none;padding:12px 18px;font-size:15px}
+html.has-cart body{padding-bottom:84px}
+html.has-cart.ny .snowbtn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html.v-room .cartbar{display:none}
+#cart{width:min(620px,100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border-radius:20px;overflow:auto}
+.cartin{padding:26px 24px 24px;display:grid;gap:16px}
+.cartin h3{font-size:28px;line-height:1.1;padding-right:48px}
+.crow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.crow:first-child{border-top:0;padding-top:0}
+.cpic{width:64px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--surface2)}
+.cpic img{width:100%;height:100%;object-fit:cover;display:block}
+.cinf{display:grid;gap:3px;min-width:0}
+.cinf b{font:600 15.5px/1.25 var(--f-body);color:var(--ink)}
+.cinf span{font-size:13.5px;line-height:1.35;color:var(--muted)}
+.cinf em{font:600 14.5px/1.2 var(--f-body);font-style:normal;color:var(--gold-ink)}
+.cqty{display:flex;align-items:center;gap:6px}
+.cqty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line2);background:transparent;color:var(--ink);font:500 18px/1 var(--f-body);cursor:pointer;display:grid;place-items:center;padding:0}
+.cqty span{min-width:20px;text-align:center;font:600 15px/1 var(--f-body);color:var(--ink)}
+.cqty .cdel{border-color:transparent;color:var(--muted);margin-left:2px}
+.carttot{border-top:1.5px solid var(--line2);padding-top:14px;display:grid;gap:6px}
+.carttot div{display:flex;justify-content:space-between;gap:12px;font:600 17px/1.2 var(--f-body);color:var(--ink)}
+.carttot p{margin:0;font-size:13.5px;color:var(--muted)}
+.cartform{display:grid;gap:12px}
+.cartform .btn{width:100%}
+@media (max-width:979px){.cartbar{bottom:calc(78px + env(safe-area-inset-bottom,0px))}html.has-cart body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}html.has-cart.ny .snowbtn{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
+  html.tg .cartbar{bottom:calc(12px + env(safe-area-inset-bottom,0px))}html.tg.has-cart body{padding-bottom:84px}html.tg.has-cart.ny .snowbtn{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:560px){.cattools{flex-wrap:wrap}.cattools input{flex:1 1 100%;max-width:none}.cattools select{flex:1}.cartin{padding:22px 16px 18px}.crow{grid-template-columns:52px minmax(0,1fr);row-gap:8px}.cpic{width:52px}.cqty{grid-column:2;justify-content:flex-start}#cart{border-radius:18px 18px 0 0;margin:auto 0 0;width:100vw;max-width:100vw}}
 </style>
 
 <!--seo:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Bedroom Mebel katalogi","numberOfItems":44,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/qadimiy.html","name":"Klassik o‘ymakor karavot","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s1.jpg"},{"@type":"ListItem","position":2,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/zarhal.html","name":"Krem-oltin klassik karavot","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s2a.jpg"},{"@type":"ListItem","position":3,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/tulqin.html","name":"Burchak karavot, ark panellar","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s3.jpg"},{"@type":"ListItem","position":4,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/kamalak.html","name":"Bolalar karavoti, kamon bilan","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s4.jpg"},{"@type":"ListItem","position":5,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/burchak.html","name":"Burchak karavot, tikuvli","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s5.jpg"},{"@type":"ListItem","position":6,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/myaxki.html","name":"Yumshoq karavot, tikuvli bosh taxta","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s6.jpg"},{"@type":"ListItem","position":7,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/kareta.html","name":"Yumshoq karavot, tugmali bosh taxta","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s7.jpg"},{"@type":"ListItem","position":8,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/hitec.html","name":"Yog‘och karavot, yumshoq qo‘shimchali","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s8.jpg"},{"@type":"ListItem","position":9,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/pianino.html","name":"Pianino: klassik yog‘och karavot","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s9.jpg"},{"@type":"ListItem","position":10,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/aval.html","name":"Yumshoq karavot, oval bosh taxta","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s10.jpg"},{"@type":"ListItem","position":11,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/arka.html","name":"Ark bosh taxtali yumshoq karavot","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s11.jpg"},{"@type":"ListItem","position":12,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/shohona.html","name":"Klassik karavot, tugmali yumshoq bosh taxta","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s12.jpg"},{"@type":"ListItem","position":13,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/yogoch.html","name":"Yog‘och karavot, tikuvli bosh taxta","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s13.jpg"},{"@type":"ListItem","position":14,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/divan.html","name":"Divan-karavot, devor bo‘ylab suyanchiqli","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/s14.jpg"},{"@type":"ListItem","position":15,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/shahzoda.html","name":"Tikuvli bosh taxtali karavot","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/d1.jpg"},{"@type":"ListItem","position":16,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/panelli.html","name":"Ko‘targichli karavot, devor panellari bilan","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/d2.jpg"},{"@type":"ListItem","position":17,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/sandiqli.html","name":"Ko‘targichli karavot, ikki bo‘limli quti","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/d3.jpg"},{"@type":"ListItem","position":18,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/yelpigich.html","name":"Yelpig‘ich bosh taxtali karavot, LED yoritgichli","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/d4.jpg"},{"@type":"ListItem","position":19,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/tikuvli2.html","name":"Ikki kishilik yumshoq karavot, sandiqli","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/d5.jpg"},{"@type":"ListItem","position":20,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/silliq2.html","name":"Ikki kishilik yumshoq karavot, silliq bosh taxta","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/d6.jpg"},{"@type":"ListItem","position":21,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/modelf.html","name":"F model: archa naqshli bosh taxtali karavot","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/d7.jpg"},{"@type":"ListItem","position":22,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/royal.html","name":"Royal Kashmir: teddi matoli karavot","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/d8.jpg"},{"@type":"ListItem","position":23,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/oltieshik.html","name":"Olti eshikli shkaf, ko‘zguli","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/w1.jpg"},{"@type":"ListItem","position":24,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/antresol4.html","name":"To‘rt eshikli shkaf, antresolli","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/w2.jpg"},{"@type":"ListItem","position":25,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/shiftgacha.html","name":"Shiftgacha shkaf, oltin tutqichlar","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/w3.jpg"},{"@type":"ListItem","position":26,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/oynali4.html","name":"To‘rt eshikli shkaf, ko‘zgu bilan","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/w4.jpg"},{"@type":"ListItem","position":27,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/kupe2.html","name":"Shkaf-kupe, ko‘zguli","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/w5.jpg"},{"@type":"ListItem","position":28,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/olti2.html","name":"Olti eshikli shkaf, uzun tutqichli","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/w6.jpg"},{"@type":"ListItem","position":29,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/tort2.html","name":"To‘rt eshikli shkaf, ikki ko‘zguli, antresolli","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/w7.jpg"},{"@type":"ListItem","position":30,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/garderob.html","name":"Garderob: ochiq kiyim javoni","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/w8.jpg"},{"@type":"ListItem","position":31,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/nishali.html","name":"Shkaf, o‘rtada tokcha va tortmalar","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/w9.jpg"},{"@type":"ListItem","position":32,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/ucheshik.html","name":"Uch eshikli shkaf, ko‘zguli","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/w10.jpg"},{"@type":"ListItem","position":33,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/qoraoyoq.html","name":"Tumba, qora oyoqlarda","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/n1.jpg"},{"@type":"ListItem","position":34,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/oltintumba.html","name":"Tumba, oltin tutqichlar","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/n2.jpg"},{"@type":"ListItem","position":35,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/tumbaoq.html","name":"Tumba, eshikli, oyoqlarda","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/n3.jpg"},{"@type":"ListItem","position":36,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/ledtrilyaj.html","name":"Trilyaj, LED oynali","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/t1.jpg"},{"@type":"ListItem","position":37,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/trilyaj.html","name":"Trilyaj, dumaloq oyna","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/t2.jpg"},{"@type":"ListItem","position":38,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/komod.html","name":"Komod, ark shaklidagi LED oyna bilan","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/t3.jpg"},{"@type":"ListItem","position":39,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/tvtumba.html","name":"Osma TV tumba","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/t4.jpg"},{"@type":"ListItem","position":40,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/stol1.html","name":"Parta, osma javon bilan","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/k1.jpg"},{"@type":"ListItem","position":41,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/stol2.html","name":"Parta","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/k2.jpg"},{"@type":"ListItem","position":42,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/stol3.html","name":"Bolalar partasi, javonlar bilan","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/k3.jpg"},{"@type":"ListItem","position":43,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/stol4.html","name":"Ikki kishilik parta, javon va shkafchalar bilan","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/k4.jpg"},{"@type":"ListItem","position":44,"url":"https://isroilovmuhammadjon.github.io/bedroom-mebel/m/stol5.html","name":"Ikki kishilik parta, ochiq javonli","image":"https://isroilovmuhammadjon.github.io/bedroom-mebel/img/k5.jpg"}]}</script>
@@ -923,6 +964,7 @@ html.ny .snowbtn[aria-pressed="false"]::after{content:"";position:absolute;left:
         <div><p class="eyebrow" data-i="cat_eyebrow"></p><h2 data-i="cat_h2"></h2></div>
         <p data-i="cat_p"></p>
       </div>
+      <div class="cattools"><input type="search" id="catQ" autocomplete="off" enterkeyhint="search"><select id="catSort"><option value="def"></option><option value="up"></option><option value="down"></option></select></div>
       <div class="filters" id="filters" role="group"></div><div class="ice" aria-hidden="true"></div>
       <div class="grid" id="grid"></div>
     </div>
@@ -981,6 +1023,23 @@ html.ny .snowbtn[aria-pressed="false"]::after{content:"";position:absolute;left:
 <footer><div class="wrap"><span id="foot"></span><span id="footPhone"></span></div></footer>
 
 <nav class="tabbar" id="tabbar" aria-label="Menu"></nav>
+
+<div class="cartbar" id="cartBar" hidden><span id="cartSum"></span><button class="btn btn-green" type="button" id="cartOpen"></button></div>
+<dialog id="cart" aria-labelledby="cartH">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <div class="cartin">
+    <h3 id="cartH" data-i="cart_h"></h3>
+    <div id="cartList"></div>
+    <div class="carttot" id="cartTot"></div>
+    <form class="cartform" id="cartForm" novalidate>
+      <label class="field"><span data-i="name"></span><input id="kName" autocomplete="name"></label>
+      <label class="field"><span data-i="phone"></span><input id="kPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label>
+      <label class="field"><span data-i="comment"></span><textarea id="kNote" rows="2"></textarea></label>
+      <p class="err" id="kErr" hidden></p>
+      <a class="btn btn-green" id="kSend" href="#" data-i="send_tg"></a>
+    </form>
+  </div>
+</dialog>
 
 <dialog id="pd" aria-labelledby="pdTitle">
   <form method="dialog"><button class="x" aria-label="Close">×</button></form>
@@ -1488,6 +1547,8 @@ const T = {
  cat_p:{uz:'Har bir model ustaxonamizdagi haqiqiy mebel asosida 3D da chizilgan. Rangini tanlang, aylantirib ko‘ring yoki xonaga qo‘ying.',ru:'Каждая модель нарисована в 3D по настоящей мебели из нашего цеха. Выберите цвет, покрутите или поставьте в комнату.',en:'Each model is drawn in 3D from real furniture made in our workshop. Pick a colour, spin it, or place it in the room.'},
  cat_p_tg:{uz:'Har bir model ustaxonamizdagi haqiqiy mebel asosida 3D da chizilgan. Ustiga bosing: rangini tanlang, aylantirib ko‘ring, asl suratini oching.',ru:'Каждая модель нарисована в 3D по настоящей мебели из нашего цеха. Нажмите: выберите цвет, покрутите, откройте настоящее фото.',en:'Every model is drawn in 3D from real furniture made in our workshop. Tap one: pick a colour, turn it around, open the real photo.'},
  all:{uz:'Hammasi',ru:'Все',en:'All'},
+ cart:{uz:'Savat',ru:'Корзина',en:'Cart'}, cart_h:{uz:'Savatingiz',ru:'Ваша корзина',en:'Your cart'}, cart_add:{uz:'Savatga qo‘shish',ru:'В корзину',en:'Add to cart'}, cart_added:{uz:'Savatga qo‘shildi',ru:'Добавлено в корзину',en:'Added to cart'}, cart_open:{uz:'Savatni ochish',ru:'Открыть корзину',en:'Open cart'}, cart_pcs:{uz:'ta',ru:'шт.',en:'pcs'}, cart_del:{uz:'O‘chirish',ru:'Убрать',en:'Remove'}, cart_less:{uz:'Kamaytirish',ru:'Меньше',en:'Fewer'}, cart_more:{uz:'Ko‘paytirish',ru:'Больше',en:'More'}, cart_ask:{uz:'Narxi yozilmagan mebellar narxini usta aytadi.',ru:'Цену позиций без цены сообщит мастер.',en:'Our fitter will tell you the price of items listed without one.'}, cart_hint:{uz:'Hammasi bitta buyurtma bo‘lib yuboriladi.',ru:'Всё уйдёт одним заказом.',en:'Everything is sent as one order.'},
+ sort_def:{uz:'Tartib: odatiy',ru:'Порядок: обычный',en:'Order: default'}, sort_up:{uz:'Avval arzoni',ru:'Сначала дешёвые',en:'Cheapest first'}, sort_down:{uz:'Avval qimmati',ru:'Сначала дорогие',en:'Dearest first'}, search_ph:{uz:'Mebel nomini yozing',ru:'Название мебели',en:'Search by name'}, none_found:{uz:'Bunday mebel topilmadi.',ru:'Ничего не найдено.',en:'Nothing found.'},
  ny_hi:{uz:'Yangi 2027 yil muborak!',ru:'С Новым 2027 годом!',en:'Happy New Year 2027!'},
  fav_on:{uz:'Tanlaganlarga qo‘shish',ru:'Добавить в избранное',en:'Add to my picks'}, fav_off:{uz:'Tanlaganlardan olib tashlash',ru:'Убрать из избранного',en:'Remove from my picks'}, fav_list:{uz:'Tanlaganlarim',ru:'Избранное',en:'My picks'}, fav_ask:{uz:'Assalomu alaykum! Menga shu mebellar yoqdi',ru:'Здравствуйте! Мне понравилась эта мебель',en:'Hello! I like these pieces'}, fav_send:{uz:'Telegramda yuborish',ru:'Отправить в Telegram',en:'Send on Telegram'}, fav_note:{uz:'Tanlaganlaringizni bitta xabar bilan bizga yuboring.',ru:'Отправьте нам избранное одним сообщением.',en:'Send us your picks in one message.'},
  pd_hint:{uz:'Sichqoncha bilan aylantiring · g‘ildirak bilan yaqinlashtiring',ru:'Вращайте мышью · колёсиком приближайте',en:'Drag to turn · scroll to zoom'}, pd_hint_touch:{uz:'Barmoq bilan aylantiring · ikki barmoq bilan yaqinlashtiring',ru:'Вращайте пальцем · двумя пальцами приближайте',en:'Swipe to turn · pinch to zoom'},
@@ -1519,7 +1580,7 @@ const TG=(()=>{try{const w=window.Telegram&&window.Telegram.WebApp;return w&&w.p
 const TGU=(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user)||null;
 /* inside Telegram only the catalog is shown; the back button closes an open product or photo */
 const tgTap=()=>{try{TG&&TG.HapticFeedback&&TG.HapticFeedback.selectionChanged();}catch(e){}};
-const tgBack=()=>{try{if(TG&&TG.BackButton)TG.BackButton[(document.getElementById('pd').open||document.getElementById('wlb').open)?'show':'hide']();}catch(e){}};
+const tgBack=()=>{try{if(TG&&TG.BackButton)TG.BackButton[(document.getElementById('pd').open||document.getElementById('wlb').open||document.getElementById('cart').open)?'show':'hide']();}catch(e){}};
 if(TG){const e=document.querySelector('[data-i="cat_p"]');if(e)e.dataset.i='cat_p_tg';}
 const tgName=()=>TGU?[TGU.first_name,TGU.last_name].filter(Boolean).join(' ').slice(0,80)+(TGU.username?` (@${TGU.username})`:''):'';
 let LANG = (()=>{const s=ls.get('bm-lang');if(['uz','ru','en'].includes(s))return s;if(TGU&&['uz','ru','en'].includes(TGU.language_code))return TGU.language_code;const n=(navigator.language||'').slice(0,2);return n==='ru'?'ru':n==='en'?'en':'uz';})();
@@ -2250,7 +2311,7 @@ const thumbFor=(p,c)=>p.photo?Promise.resolve(p.photo):thumb(p,c);
 /* ======================================================================
    UI
    ====================================================================== */
-let curCat='bed',curTab='f',catFilter='all',activeSec='studio';
+let curCat='bed',curTab='f',catFilter='all',activeSec='studio',catSort='def',catQ='';
 const SECS=['studio','catalog','how','contact'];
 const isNarrow=()=>matchMedia('(max-width:979px)').matches;
 const isPhone=()=>matchMedia('(max-width:760px)').matches;
@@ -2301,7 +2362,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD();});
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goSection(a.dataset.go);}));
 $('brandLink').addEventListener('click',e=>{e.preventDefault();showView('home');window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
-$('hdrOrder').addEventListener('click',e=>{e.preventDefault();goSection('contact');});
+$('hdrOrder').addEventListener('click',e=>{e.preventDefault();if(CART.length)openCart();else goSection('contact');});
 
 
 function applyLang(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(el.hasAttribute('data-html'))el.innerHTML=t(k);else el.textContent=t(k);});$('vhint').textContent=t(coarse?'hint_touch':'hint');document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));$('foot').textContent=`© 2026 Bedroom Mebel. ${t('foot')}`;renderNav();renderViews();renderFurniture();renderRoom();renderOrder();renderCatalog();renderTabbar();}
@@ -2449,7 +2510,7 @@ function tgSend(a,text,e){
     if(e)e.preventDefault();if(a.dataset.busy)return;a.dataset.busy='1';const label=a.textContent;a.textContent=t('sending');
     const ctl='AbortController'in window?new AbortController():null;const tm=setTimeout(()=>ctl&&ctl.abort(),15000);
     fetch(BRAND.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({m:text.slice(0,3900),l:LANG}),signal:ctl?ctl.signal:undefined}).then(r=>r.json())
-      .then(js=>{if(!js.ok)throw 0;a.textContent=label;orderDone(a);})
+      .then(js=>{if(!js.ok)throw 0;a.textContent=label;orderDone(a);if(a.id==='kSend'){CART=[];cartSave();$('cartList').hidden=true;$('cartTot').hidden=true;}})
       .catch(()=>{a.href=link;a.dataset.manual='1';a.textContent=t('send_tg');gToast(t('bot_fail'));})
       .finally(()=>{clearTimeout(tm);delete a.dataset.busy;});
     return;}
@@ -2529,6 +2590,32 @@ function openReal(ref){let f=null;WORKS.forEach((c,ci)=>c.items.forEach((it,ii)=
 function wlbShow(){const c=WORKS[WLB.c],it=c.items[WLB.i];$('wlbImg').src=`img/${it.img[WLB.p]}.jpg`;$('wlbImg').alt=it.n[LANG];$('wlbCap').textContent=`${c.t[LANG]} · ${it.n[LANG]}`;}
 function wlbStep(d){const a=[];WORKS.forEach((c,ci)=>c.items.forEach((it,ii)=>it.img.forEach((x,pi)=>a.push([ci,ii,pi]))));let k=a.findIndex(x=>x[0]===WLB.c&&x[1]===WLB.i&&x[2]===WLB.p);k=(k+d+a.length)%a.length;WLB={c:a[k][0],i:a[k][1],p:a[k][2]};wlbShow();}
 (()=>{const d=$('wlb');$('wlbX').onclick=()=>d.close();$('wlbP').onclick=()=>wlbStep(-1);$('wlbN').onclick=()=>wlbStep(1);d.addEventListener('click',e=>{if(e.target===d||e.target.classList.contains('wlb-in'))d.close();});d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')wlbStep(1);if(e.key==='ArrowLeft')wlbStep(-1);});let x0=0;d.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)wlbStep(dx<0?1:-1);});})();
+/* cart: pieces picked in the catalog (with size and colour), kept on this device, sent as one order */
+let CART=[];try{CART=JSON.parse(ls.get('bm-cart')||'[]').filter(x=>{const p=x&&byId[x.id];return p&&!p.demo&&p.sizes[x.size]&&FINISHES[x.finish];}).map(x=>({id:x.id,size:x.size,finish:x.finish,fabric:x.fabric&&FABRICS[x.fabric]?x.fabric:null,q:Math.max(1,Math.min(20,x.q|0))}));}catch(e){CART=[];}
+const cartKey=x=>[x.id,x.size,x.finish,x.fabric||''].join('|');
+const cartPrice=x=>byId[x.id].sizes[x.size].price||0;
+const cartCount=()=>CART.reduce((n,x)=>n+x.q,0);
+const cartTotal=()=>CART.reduce((n,x)=>n+cartPrice(x)*x.q,0);
+const cartDetail=x=>{const p=byId[x.id];let d=`${sizeLabel(p,p.sizes[x.size])} ${cm()}, ${L(FINISHES[x.finish].name)}`;if(x.fabric)d+=`, ${L(FABRICS[x.fabric].name)}`;return d;};
+function cartSave(){ls.set('bm-cart',JSON.stringify(CART));renderCartBar();}
+function cartAdd(p,st){const it={id:p.id,size:st.size||0,finish:st.finish,fabric:st.fabric||null,q:1};const ex=CART.find(x=>cartKey(x)===cartKey(it));if(ex)ex.q=Math.min(20,ex.q+1);else CART.push(it);cartSave();tgTap();gToast(t('cart_added'));}
+function renderCartBar(){const b=$('cartBar'),n=cartCount();b.hidden=!n;document.documentElement.classList.toggle('has-cart',!!n);if(!n)return;const tot=cartTotal();
+  $('cartSum').innerHTML=`<b>${esc(t('cart'))}: ${n} ${esc(t('cart_pcs'))}</b>${tot?`<i>${esc(money(tot))}${CART.some(x=>!cartPrice(x))?' +':''}</i>`:''}`;$('cartOpen').textContent=t('cart_open');}
+function renderCart(){const box=$('cartList');box.innerHTML='';
+  CART.forEach(x=>{const p=byId[x.id],pr=cartPrice(x),row=document.createElement('div');row.className='crow';
+    row.innerHTML=`<div class="cpic">${p.ref?`<img src="img/thumb/${p.ref}.webp" alt="" loading="lazy" width="600" height="800">`:''}</div><div class="cinf"><b>${esc(L(p.name))}</b><span>${esc(cartDetail(x))}</span><em>${pr?esc(money(pr*x.q)):esc(t('price_ask'))}</em></div><div class="cqty"><button type="button" data-a="-" aria-label="${esc(t('cart_less'))}">−</button><span>${x.q}</span><button type="button" data-a="+" aria-label="${esc(t('cart_more'))}">+</button><button type="button" data-a="x" class="cdel" aria-label="${esc(t('cart_del'))}">×</button></div>`;
+    row.querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='+')x.q=Math.min(20,x.q+1);else if(a==='-')x.q=Math.max(1,x.q-1);else CART=CART.filter(y=>y!==x);cartSave();tgTap();if(!CART.length){$('cart').close();return;}renderCart();});box.append(row);});
+  const tot=cartTotal(),ask=CART.some(x=>!cartPrice(x));
+  $('cartTot').innerHTML=`<div><span>${esc(t('o_total'))}</span><b>${tot?esc(money(tot)):esc(t('price_ask'))}</b></div><p>${esc(ask?t('cart_ask'):t('cart_hint'))}</p>`;}
+function cartMessage(name,phone,note){const lines=[t('msg_hi'),`${t('name')}: ${name}`,`${t('phone')}: ${phone}`];if(TGU)lines.push(`Telegram: ${tgName()}`);lines.push('',`${t('cart')}:`);
+  CART.forEach((x,i)=>{const pr=cartPrice(x);lines.push(`${i+1}. ${L(byId[x.id].name)}: ${cartDetail(x)}${x.q>1?` × ${x.q}`:''} — ${pr?money(pr*x.q):t('price_ask')}`);});
+  const tot=cartTotal();lines.push(`${t('o_total')}: ${tot?money(tot)+(CART.some(x=>!cartPrice(x))?' + '+t('price_ask'):''):t('price_ask')}`);if(note)lines.push('',note);return lines.join('\n');}
+function openCart(){if(!CART.length)return;const d=$('cart'),f=$('cartForm'),a=$('kSend');f.querySelectorAll(':scope > *').forEach(el=>{if(!el.classList.contains('okbox')&&el.id!=='kErr')el.hidden=false;});const ok=f.querySelector('.okbox');if(ok)ok.hidden=true;$('cartList').hidden=false;$('cartTot').hidden=false;
+  delete a.dataset.busy;delete a.dataset.manual;a.setAttribute('href','#');a.removeAttribute('target');a.textContent=t('send_tg');$('kErr').hidden=true;if(TGU&&TGU.first_name&&!$('kName').value)$('kName').value=TGU.first_name;renderCart();if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','');}tgBack();}
+(()=>{const d=$('cart');$('cartOpen').onclick=openCart;d.addEventListener('click',e=>{if(e.target===d)d.close();});d.addEventListener('close',tgBack);
+  const go=e=>{const n=$('kName').value.trim(),ph=$('kPhone').value.trim();if(!CART.length){e&&e.preventDefault();return;}if(!n||ph.replace(/\D/g,'').length<9){e&&e.preventDefault();$('kErr').hidden=false;$('kErr').textContent=t('err_form');(!n?$('kName'):$('kPhone')).focus();return;}$('kErr').hidden=true;tgSend($('kSend'),cartMessage(n,ph,$('kNote').value.trim()),e);};
+  $('kSend').onclick=go;$('cartForm').onsubmit=e=>{e.preventDefault();$('kSend').click();};
+  $('catQ').oninput=e=>{catQ=e.target.value;renderCatalog();};$('catSort').onchange=e=>{catSort=e.target.value;tgTap();renderCatalog();};})();
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>';
 const favCount=()=>LIVE().filter(p=>isFav(p.id)).length;
 function favBtn(p){const b=document.createElement('button');b.type='button';b.className='fav';b.innerHTML=HEART;const set=()=>{b.setAttribute('aria-pressed',isFav(p.id));b.setAttribute('aria-label',t(isFav(p.id)?'fav_off':'fav_on'));};set();
@@ -2538,12 +2625,18 @@ function renderFilters(){
   const fl=$('filters');fl.innerHTML='';const fc=favCount();[['all',t('all')],...FILTERS().map(c=>[c,t('cp_'+c)]),...(fc?[['fav','\u2665 '+t('fav_list')]]:[])].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(TG||k==='fav'){const n=document.createElement('i');n.textContent=LIVE().filter(p=>inFilter(p,k)).length;b.append(n);}b.setAttribute('aria-pressed',k===catFilter);b.onclick=()=>{const sl=fl.scrollLeft;catFilter=k;tgTap();renderCatalog();if(TG){const on=fl.querySelector('[aria-pressed="true"]');fl.scrollLeft=on?on.offsetLeft-(fl.clientWidth-on.offsetWidth)/2:sl;const y=scrollY+$('grid').getBoundingClientRect().top-fl.offsetHeight-14;if(scrollY>y)scrollTo(0,y);}};fl.append(b);});
 }
 function renderCatalog(){
-  renderWorks();
+  renderWorks();renderCartBar();
   if(catFilter==='fav'&&!favCount())catFilter='all';
   renderFilters();
   const grid=$('grid');grid.innerHTML='';
   if(catFilter==='fav'){const fb=document.createElement('div');fb.className='favbar';fb.innerHTML=`<p>${esc(t('fav_note'))}</p><button class="btn btn-green" type="button">${esc(t('fav_send'))}</button>`;fb.querySelector('button').onclick=favSend;grid.append(fb);}
-  LIVE().filter(p=>inFilter(p,catFilter)).forEach((p,ci)=>{
+  {const qi=$('catQ'),so=$('catSort');qi.placeholder=t('search_ph');qi.setAttribute('aria-label',t('search_ph'));so.setAttribute('aria-label',t('sort_def'));['sort_def','sort_up','sort_down'].forEach((k,i)=>so.options[i].textContent=t(k));}
+  const norm=x=>x.toLowerCase().replace(/[‘’ʻʼ`']/g,"'");let list=LIVE().filter(p=>inFilter(p,catFilter));const q=norm(catQ.trim());
+  if(q)list=list.filter(p=>norm(L(p.name)+' '+t('c_'+p.cat)+' '+(p.kind?L(p.kind):'')).includes(q));
+  if(catSort!=='def')list=[...list].sort((a,b)=>{const x=minP(a),y=minP(b);if(!x!==!y)return x?-1:1;return catSort==='up'?x-y:y-x;});
+  grid.classList.toggle('quiet',!!q);
+  if(!list.length){const e=document.createElement('p');e.className='none';e.textContent=t('none_found');grid.append(e);}
+  list.forEach((p,ci)=>{
     const st=cardFin[p.id]||(cardFin[p.id]={finish:p.finishes[0],fabric:p.fabrics&&p.fabrics[0]||null});
     const card=document.createElement('article');card.className='card';card.style.setProperty('--i',Math.min(ci,9));card.dataset.id=p.id;
     const sizes=p.sizes.map(s=>sizeLabel(p,s)).join(' · ')+' '+cm();
@@ -2588,7 +2681,7 @@ function openProduct(p){
     const fg=document.createElement('div');fg.className='sws';p.finishes.forEach(f=>fg.append(sw(FINISHES[f].hex,L(FINISHES[f].name),f===st.finish,()=>{st.finish=f;render();redraw();})));info.append(group(t('finish'),L(FINISHES[st.finish].name),fg));
     if(p.fabrics&&p.fabrics.length){const fb=document.createElement('div');fb.className='sws';p.fabrics.forEach(f=>fb.append(sw(FABRICS[f].hex,L(FABRICS[f].name),f===st.fabric,()=>{st.fabric=f;render();redraw();})));info.append(group(t('fabric'),L(FABRICS[st.fabric].name),fb));}
     if(p.options&&p.options.length){const ol=document.createElement('p');ol.className='desc';ol.textContent=p.options.map(o=>`${L(o.name)}: +${money(o.price)}`).join(' · ');info.append(group(t('options'),'',ol));}
-    const btns=document.createElement('div');btns.className='btns';if(!TG){btns.innerHTML=`<button class="btn btn-green" type="button">${t('in_room')}</button>`;btns.querySelector('button').onclick=()=>{dlg.close();putInRoom(p,st);};}if(is3d&&p.cat==='wardrobe'){const db=document.createElement('button');db.type='button';db.className='btn btn-line';db.textContent=PV&&PV.obj&&PV.obj.userData.open?t('doors_close'):t('doors_open');db.onclick=()=>pvDoors(db);btns.append(db);}if(TG){const wb=document.createElement('button');wb.type='button';wb.className='btn btn-green';wb.textContent=t('tg_write');wb.onclick=()=>{const txt=`${t('tg_ask')}: ${L(p.name)}, ${sizeLabel(p,p.sizes[st.size])} ${cm()}, ${L(FINISHES[st.finish].name)}`;const u='https://t.me/'+BRAND.orders+'?text='+encodeURIComponent(txt);try{TG.openTelegramLink(u);}catch(e){location.href=u;}};btns.prepend(wb);}
+    const btns=document.createElement('div');btns.className='btns';{const cb=document.createElement('button');cb.type='button';cb.className='btn btn-green';cb.textContent=t('cart_add');cb.onclick=()=>{cartAdd(p,st);cb.textContent='✓ '+t('cart_added');clearTimeout(cb._t);cb._t=setTimeout(()=>{cb.textContent=t('cart_add');},1500);};btns.append(cb);}if(!TG){const rb=document.createElement('button');rb.type='button';rb.className='btn btn-line';rb.textContent=t('in_room');rb.onclick=()=>{dlg.close();putInRoom(p,st);};btns.append(rb);}if(is3d&&p.cat==='wardrobe'){const db=document.createElement('button');db.type='button';db.className='btn btn-line';db.textContent=PV&&PV.obj&&PV.obj.userData.open?t('doors_close'):t('doors_open');db.onclick=()=>pvDoors(db);btns.append(db);}if(TG){const wb=document.createElement('button');wb.type='button';wb.className='btn btn-line';wb.textContent=t('tg_write');wb.onclick=()=>{const txt=`${t('tg_ask')}: ${L(p.name)}, ${sizeLabel(p,p.sizes[st.size])} ${cm()}, ${L(FINISHES[st.finish].name)}`;const u='https://t.me/'+BRAND.orders+'?text='+encodeURIComponent(txt);try{TG.openTelegramLink(u);}catch(e){location.href=u;}};btns.append(wb);}
     {const sb=document.createElement('button');sb.type='button';sb.className='btn btn-line';sb.textContent=t('p_share');sb.onclick=()=>{const u=productUrl(p),nm=L(p.name);if(TG&&TG.openTelegramLink){TG.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(nm));return;}if(navigator.share){navigator.share({title:nm,url:u}).catch(()=>{});return;}try{navigator.clipboard.writeText(u).then(()=>gToast(t('share_copied')),()=>prompt('',u));}catch(e){prompt('',u);}};btns.append(sb);}
     btns.append(favBtn(p));
     info.append(btns);
@@ -2607,7 +2700,7 @@ function initContact(){$('cPhone').textContent=BRAND.phone;$('footPhone').textCo
 
 /* ---------- boot ---------- */
 initContact();
-if(TG){document.documentElement.classList.add('tg');try{TG.ready();TG.expand();if(TG.setHeaderColor)TG.setHeaderColor('#0C0B0A');if(TG.BackButton)TG.BackButton.onClick(()=>{const w=$('wlb'),d=$('pd');if(w.open)w.close();else if(d.open)d.close();});}catch(e){}if(TGU&&TGU.first_name&&!$('cName').value)$('cName').value=TGU.first_name;}
+if(TG){document.documentElement.classList.add('tg');try{TG.ready();TG.expand();if(TG.setHeaderColor)TG.setHeaderColor('#0C0B0A');if(TG.BackButton)TG.BackButton.onClick(()=>{const w=$('wlb'),d=$('pd'),k=$('cart');if(k.open)k.close();else if(w.open)w.close();else if(d.open)d.close();});}catch(e){}if(TGU&&TGU.first_name&&!$('cName').value)$('cName').value=TGU.first_name;}
 {const h=(location.hash||'').slice(1).toLowerCase();const map={room:'room',xona:'room',catalog:'catalog',katalog:'catalog',contact:'contact',aloqa:'contact'};curView='__';showView(SHARED?'room':(map[h]||'home'),false);try{history.replaceState({v:curView},'',(SHARED?location.pathname:'')+'#'+curView);}catch(e){}if(SHARED)setTimeout(()=>gToast(t('share_open')),900);
  let pid='';try{pid=new URLSearchParams(location.search).get('p')||(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param)||'';}catch(e){}
  const pp=pid&&LIVE().find(x=>x.id===pid);if(pp&&!SHARED){showView('catalog',false);try{history.replaceState({v:'catalog'},'',location.pathname+'#catalog');}catch(e){}{let n=0;const go=()=>{const rdy=!HAS3D||$('loading').classList.contains('done');if(!rdy&&++n<40){setTimeout(go,300);return;}try{openProduct(pp);}catch(e){}};setTimeout(go,500);}}}
