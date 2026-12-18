@@ -1823,8 +1823,10 @@ function artTexture(){return canvasTex(512,360,(x,w,h)=>{x.fillStyle='#EFE9DF';x
 /* ---------- materials ---------- */
 let ENV_I=1;
 function std(o){const m=new THREE.MeshStandardMaterial(o);m.envMapIntensity=ENV_I;return m;}
-function finishMat(id){const f=FINISHES[id]||FINISHES.oak;let m;if(f.kind==='wood')m=std({color:f.hex,map:TX.grain,bumpMap:TX.grain,bumpScale:.03,roughness:.55});else if(f.kind==='gloss'){m=new THREE.MeshPhysicalMaterial({color:f.hex,roughness:.16,clearcoat:1,clearcoatRoughness:.08});m.envMapIntensity=ENV_I;}else m=std({color:f.hex,roughness:.66});m.userData.role='finish';return m;}
-function fabricMat(id){const f=FABRICS[id]||FABRICS.beige;const m=new THREE.MeshPhysicalMaterial({color:f.hex,roughness:f.kind==='velvet'?.82:.95,map:f.kind==='boucle'?TX.boucle:TX.weave,bumpMap:f.kind==='boucle'?TX.boucle:TX.weave,bumpScale:f.kind==='boucle'?.12:.05,sheen:f.kind==='velvet'?.6:.2,sheenRoughness:.5,sheenColor:new THREE.Color(f.hex).lerp(new THREE.Color('#ffffff'),.18)});m.envMapIntensity=ENV_I;m.userData.role='fabric';return m;}
+/* this three.js version takes a material colour as linear light, so a swatch colour (sRGB) has to be converted or it renders several shades paler than its swatch */
+const lin=hex=>new THREE.Color(hex).convertSRGBToLinear();
+function finishMat(id){const f=FINISHES[id]||FINISHES.oak;let m;if(f.kind==='wood')m=std({color:lin(f.hex),map:TX.grain,bumpMap:TX.grain,bumpScale:.03,roughness:.55});else if(f.kind==='gloss'){m=new THREE.MeshPhysicalMaterial({color:lin(f.hex),roughness:.16,clearcoat:1,clearcoatRoughness:.08});m.envMapIntensity=ENV_I;}else m=std({color:lin(f.hex),roughness:.66});m.userData.role='finish';return m;}
+function fabricMat(id){const f=FABRICS[id]||FABRICS.beige;const m=new THREE.MeshPhysicalMaterial({color:lin(f.hex),roughness:f.kind==='velvet'?.82:.95,map:f.kind==='boucle'?TX.boucle:TX.weave,bumpMap:f.kind==='boucle'?TX.boucle:TX.weave,bumpScale:f.kind==='boucle'?.12:.05,sheen:f.kind==='velvet'?.6:.2,sheenRoughness:.5,sheenColor:lin(f.hex).lerp(new THREE.Color('#ffffff'),.18)});m.envMapIntensity=ENV_I;m.userData.role='fabric';return m;}
 const MAT={};
 function baseMats(){MAT.mattress=std({color:'#EEEBE4',roughness:.92,map:TX.weave,bumpMap:TX.weave,bumpScale:.04});MAT.linen=std({color:'#F3F0E9',roughness:.95,map:TX.weave,bumpMap:TX.weave,bumpScale:.035,side:THREE.DoubleSide});MAT.pillow=std({color:'#FAF8F3',roughness:.95,map:TX.weave,bumpMap:TX.weave,bumpScale:.03});MAT.throw=std({color:'#B9A589',roughness:.98,map:TX.boucle,bumpMap:TX.boucle,bumpScale:.1,side:THREE.DoubleSide});MAT.brass=std({color:'#B8925A',metalness:1,roughness:.32});MAT.black=std({color:'#1F2020',metalness:.55,roughness:.45});MAT.dark=std({color:'#151515',roughness:.8});MAT.mirror=std({color:'#DDE5E8',metalness:.85,roughness:.06});MAT.mirror.userData.envFixed=1.25;MAT.inside=std({color:'#E9E5DD',roughness:.8});MAT.led=new THREE.MeshBasicMaterial({color:'#FFD9A0'});MAT.glass=new THREE.MeshPhysicalMaterial({color:'#dfeaf0',roughness:.05,transparent:true,opacity:.14,metalness:0});MAT.frame=std({color:'#F4F3EF',roughness:.5});MAT.shade=std({color:'#F3E9D6',roughness:.9,emissive:'#FFD39A',emissiveIntensity:0,side:THREE.DoubleSide});MAT.leaf=std({color:'#4F7A4B',roughness:.75,side:THREE.DoubleSide});MAT.pot=std({color:'#D9D2C6',roughness:.7});MAT.book1=std({color:'#3F5B4C',roughness:.8});MAT.book2=std({color:'#C9B08A',roughness:.8});MAT.clothes=[std({color:'#4A5A6E',roughness:.9}),std({color:'#C9B7A0',roughness:.9}),std({color:'#8C4F3A',roughness:.9}),std({color:'#E7E2D8',roughness:.9})];
   MAT.ao=new THREE.MeshBasicMaterial({map:TX.aoRect,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
@@ -2023,13 +2025,13 @@ function buildDresser(p,c){
 function buildDesk(p,c){
   const f=flags(p,c),s=p.sizes[c.size],W=s.w/100,D=s.d/100,H=s.h/100,g=new THREE.Group(),fin=finishMat(c.finish);
   const T=.03,bodyH=H-T,fz=D/2+.009;
-  const acc=f.accent?std({color:f.accent,roughness:.25}):fin;
+  const acc=f.accent?std({color:lin(f.accent),roughness:.25}):fin;
   const trim=(x,y,w,h)=>{if(!f.gold)return;const z=fz+.011;M(PB(w-.05,.006,.004),MAT.brass,x,y+h/2-.025,z,g);M(PB(w-.05,.006,.004),MAT.brass,x,y-h/2+.025,z,g);M(PB(.006,h-.05,.004),MAT.brass,x-w/2+.025,y,z,g);M(PB(.006,h-.05,.004),MAT.brass,x+w/2-.025,y,z,g);};
   const hbar=(x,y,len,vert)=>{const h=M(cyl(.007,.007,len,10),MAT.brass,x,y,fz+.022,g);if(!vert)h.rotation.z=Math.PI/2;};
   const box=(x,w,h0,h1)=>M(PB(w,h1-h0,D-.02),fin,x,(h0+h1)/2,-.01,g);
   const drawers=(x,w,y0,y1,n,mat)=>{const dh=(y1-y0)/n;for(let i=0;i<n;i++){const y=y1-dh*(i+.5);M(PB(w-.012,dh-.012,.018),mat||fin,x,y,fz,g);trim(x,y,w-.012,dh-.012);hbar(x,y,Math.min(.16,w*.4));}};
   const leg=x=>M(PB(.028,bodyH,D-.03),fin,x,bodyH/2,-.005,g);
-  const wf=f.fronts?std({color:f.fronts,roughness:.5}):fin;
+  const wf=f.fronts?std({color:lin(f.fronts),roughness:.5}):fin;
   const hb=(x,y,len,vert)=>{if(f.hblack)M(PB(vert?.012:len,vert?len:.012,.014),MAT.black,x,y,fz+.018,g);else hbar(x,y,len,vert);};
   M(PB(W,T,D),fin,0,H-T/2,0,g);M(PB(W-.06,.12,.016),fin,0,H-T-.06,-D/2+.06,g);
   if(f.layout==='cab'){const cw=.62,dw=.42,x1=-W/2+cw/2,x2=-W/2+cw+dw/2;box(x1,cw,.04,bodyH);box(x2,dw,.04,bodyH);M(PB(cw+dw-.02,.04,D-.06),MAT.dark,-W/2+(cw+dw)/2,.02,-.02,g);
