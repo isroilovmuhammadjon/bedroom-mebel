@@ -799,6 +799,8 @@ html.ny .snowfx[hidden]{display:none}
 html.ny .snowbtn{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:44;height:44px;display:flex;align-items:center;gap:7px;padding:0 15px 0 11px;border-radius:24px;border:1px solid #423B31;background:rgba(12,11,10,.92);color:#D6B678;font:600 14.5px/1 var(--f-body);cursor:pointer;box-shadow:0 8px 22px -10px rgba(0,0,0,.6)}
 html.ny .snowbtn::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--flake) center/contain no-repeat;mask:var(--flake) center/contain no-repeat}
 html.ny .snowbtn[aria-pressed="false"]{color:#A0978A}
+/* the snow button is fixed in the bottom corner: the footer leaves an empty band under its text so the phone number is never covered */
+html.ny footer{padding-bottom:84px}
 html.ny .snowbtn[aria-pressed="false"]::after{content:"";position:absolute;left:8px;top:50%;margin-top:-1px;width:28px;height:2px;border-radius:2px;background:currentColor;transform:rotate(-45deg)}
 @media (max-width:979px){html.ny .snowbtn{bottom:calc(86px + env(safe-area-inset-bottom,0px));right:12px}html.ny.tg .snowbtn{bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:no-preference){
