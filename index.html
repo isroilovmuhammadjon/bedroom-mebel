@@ -1646,7 +1646,7 @@ const easeIO=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2, easeOut=k=>1-Math.pow(1-k,3
 function tween(dur,fn,ease=easeIO,delay=0){if(reduce){fn(1);return Promise.resolve();}return new Promise(res=>tweens.push({t0:performance.now()+delay,dur,fn,ease,res}));}
 function runTweens(now){for(let i=tweens.length-1;i>=0;i--){const w=tweens[i];let k=(now-w.t0)/w.dur;if(k<0)continue;if(k>=1){k=1;tweens.splice(i,1);w.fn(w.ease(1));w.res();}else w.fn(w.ease(k));}}
 
-let R=null;let R_setTouch=()=>{};let R_DPR=1;
+let R=null;let R_setTouch=()=>{};let R_DPR=1;let BOOTED=false,boot3D=()=>{};
 /* room size comes from the customer's own measurements (S.room.rw/rd/rh, centimetres); setRoomSize() re-reads them */
 const ROOM={W:5.6,D:4.8,H:2.8,T:0.14}; let X0,X1,Z0,Z1;
 const DIM={rw:[300,800],rd:[300,700],rh:[240,330]};
@@ -2649,7 +2649,7 @@ function renderCatalog(){
     const sizes=p.sizes.map(s=>sizeLabel(p,s)).join(' · ')+' '+cm();
     card.innerHTML=`<div class="img" role="button" tabindex="0" aria-label="${esc(L(p.name))}"><span class="badges">${isNew(p)?`<span class="badge new">${esc(t('new_badge'))}</span>`:''}${p.badge?`<span class="badge">${esc(L(p.badge))}</span>`:''}</span><img alt="${esc(L(p.name))}">${p.ref?`<span class="real" data-real="${p.ref}" role="button" tabindex="0" aria-label="${esc(t('real_photo'))}"><img src="img/thumb/${p.ref}.webp" alt="" loading="lazy" width="600" height="800"><em>${esc(t(p.render?'sample_short':'real_short'))}</em></span>`:''}</div><div class="body"><div><span class="kind">${t('c_'+p.cat)}</span><h3>${esc(L(p.name))}</h3></div><span class="sizes">${esc(sizes)}</span>${minP(p)?`<span class="price">${fromPrice(minP(p))}</span>`:''}<div class="sws"></div></div>`;
     card.querySelector('.img').append(favBtn(p));
-    const img=card.querySelector('img');const draw=()=>thumbFor(p,{...defCfg(p),size:0,finish:st.finish,fabric:st.fabric}).then(u=>{if(u&&img.getAttribute('src')!==u){img.style.opacity=.35;img.onload=()=>img.style.opacity=1;img.onerror=img.onload;img.src=u;}});/* the picture for the first colour is a ready file (img/t3d/<id>.webp, made once from this same 3D model), so the catalog does not wait for the 3D engine; another colour, or a missing file, is drawn live */
+    const img=card.querySelector('img');const draw=()=>(TG&&boot3D(true),thumbFor(p,{...defCfg(p),size:0,finish:st.finish,fabric:st.fabric})).then(u=>{if(u&&img.getAttribute('src')!==u){img.style.opacity=.35;img.onload=()=>img.style.opacity=1;img.onerror=img.onload;img.src=u;}});/* the picture for the first colour is a ready file (img/t3d/<id>.webp, made once from this same 3D model), so the catalog does not wait for the 3D engine; another colour, or a missing file, is drawn live */
     if(st.finish===p.finishes[0]&&st.fabric===(p.fabrics&&p.fabrics[0]||null)){img.loading='lazy';img.decoding='async';img.width=720;img.height=540;img.onerror=()=>{img.onerror=null;img.removeAttribute('src');if(lazyIO){card._draw=draw;lazyIO.observe(card);}else draw();};img.src=`img/t3d/${p.id}.webp`;}
     else if(lazyIO){card._draw=draw;lazyIO.observe(card);}else draw();
     const sws=card.querySelector('.sws');const list=p.fabrics&&p.fabrics.length?p.fabrics.map(f=>['fabric',f,FABRICS[f]]):p.finishes.map(f=>['finish',f,FINISHES[f]]);list.forEach(([kind,id,def])=>sws.append(sw(def.hex,L(def.name),st[kind]===id,e=>{st[kind]=id;sws.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===e.currentTarget));tgTap();draw();})));
@@ -2677,14 +2677,14 @@ function pvSetModel(p,c,keepView){if(!PV)return;if(PV.obj){PV.s.remove(PV.obj);d
   PV.ctl.target.set(ctr.x,ctr.y*.92,ctr.z);PV.cam.position.copy(PV.ctl.target).add(dir.multiplyScalar(d));
   PV.ctl.minDistance=rad*1.05;PV.ctl.maxDistance=rad*4;PV.floor.scale.setScalar(Math.max(1,rad*.8));
   PV.key.position.set(ctr.x+rad*1.5,rad*3,ctr.z+rad*2);PV.key.target.position.copy(ctr);Object.assign(PV.key.shadow.camera,{left:-rad*1.5,right:rad*1.5,top:rad*1.5,bottom:-rad*1.5,near:.1,far:rad*8});PV.key.shadow.camera.updateProjectionMatrix();PV.ctl.update();}
-function pvOpen(host,p,c){if(!R||!HAS3D)return false;try{if(!PV)initPV();R.mode='product';R.renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.5));host.prepend(R.canvas);R.controls.enabled=false;PV.ctl.enabled=true;PV.ctl.autoRotate=!reduce;R.canvas.style.touchAction='none';R.canvas.style.cursor='';pvResize(host);PV.ro=new ResizeObserver(()=>pvResize(host));PV.ro.observe(host);pvSetModel(p,c,false);return true;}catch(e){console.warn(e);pvClose();return false;}}
+function pvOpen(host,p,c){if(TG)boot3D(true);if(!R||!HAS3D)return false;try{if(!PV)initPV();R.mode='product';R.renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.5));host.prepend(R.canvas);R.controls.enabled=false;PV.ctl.enabled=true;PV.ctl.autoRotate=!reduce;R.canvas.style.touchAction='none';R.canvas.style.cursor='';pvResize(host);PV.ro=new ResizeObserver(()=>pvResize(host));PV.ro.observe(host);pvSetModel(p,c,false);return true;}catch(e){console.warn(e);pvClose();return false;}}
 function pvClose(){if(!PV||!R||R.mode!=='product'||$('pd').open)return;if(PV.ro)PV.ro.disconnect();PV.ctl.enabled=false;R.mode=null;R.renderer.setPixelRatio(R_DPR);R.vp.prepend(R.canvas);R.controls.enabled=true;R_setTouch();R.fit&&R.fit(true);if(PV.obj){PV.s.remove(PV.obj);disposeObj(PV.obj);PV.obj=null;}R.invalidate&&R.invalidate(5);}
 function pvDoors(btn){const g=PV&&PV.obj;if(!g||!g.userData.doors)return;const open=!g.userData.open;g.userData.open=open;g.userData.doors.forEach((d,i)=>{const from=d.kind==='rot'?d.o.rotation.y:d.o.position.x,to=d.kind==='rot'?(open?d.open:0):(open?d.base+d.open:d.base);tween(900,k=>{if(d.kind==='rot')d.o.rotation.y=from+(to-from)*k;else d.o.position.x=from+(to-from)*k;},easeIO,i*90);});if(btn)btn.textContent=open?t('doors_close'):t('doors_open');}
 $('pd').addEventListener('close',pvClose);$('pd').addEventListener('close',tgBack);$('wlb').addEventListener('close',tgBack);
 function openProduct(p){
   const st={...(cardFin[p.id]||{finish:p.finishes[0],fabric:p.fabrics&&p.fabrics[0]||null}),size:0};const dlg=$('pd');const img=$('pdImg');
   let is3d=false;const cfg=()=>({...defCfg(p),size:st.size,finish:st.finish,fabric:st.fabric,opts:[]});
-  const redraw=(keep=true)=>{if(is3d){pvSetModel(p,cfg(),keep);return;}thumbFor(p,cfg()).then(u=>{if(u)img.src=u;});};
+  const redraw=(keep=true)=>{if(is3d){pvSetModel(p,cfg(),keep);return;}thumbFor(p,cfg()).then(u=>{img.src=u||`img/t3d/${p.id}.webp`;});};
   const info=$('pdInfo');const hasP=p.sizes.some(x=>x.price);
   const render=()=>{info.innerHTML=`<div><span class="eyebrow">${p.kind?esc(L(p.kind)):t('c_'+p.cat)}</span><h3 id="pdTitle" style="margin-top:10px">${esc(L(p.name))}</h3></div><p class="desc">${esc(L(p.desc))}</p>${p.ref?`<figure class="pdreal" data-real="${p.ref}" role="button" tabindex="0"><img src="img/thumb/${p.ref}.webp" alt="${esc(L(p.name))}" loading="lazy" width="600" height="800"><figcaption><b>${esc(t(p.render?'sample_photo':'real_photo'))}</b><u>${esc(t('real_zoom'))}</u></figcaption></figure>`:''}<table><thead><tr><th>${t('sizes')}, ${cm()}</th><th>${hasP?t('price'):t('price_ask')}</th></tr></thead><tbody>${p.sizes.map((s,i)=>`<tr><td><label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="radio" name="pdsize" value="${i}" ${i===st.size?'checked':''} style="accent-color:#1E5B3E;width:18px;height:18px"> <span>${sizeLabel(p,s)}</span></label></td><td>${hasP?money(s.price):''}</td></tr>`).join('')}</tbody></table>`;
     const fg=document.createElement('div');fg.className='sws';p.finishes.forEach(f=>fg.append(sw(FINISHES[f].hex,L(FINISHES[f].name),f===st.finish,()=>{st.finish=f;render();redraw();})));info.append(group(t('finish'),L(FINISHES[st.finish].name),fg));
@@ -2712,20 +2712,23 @@ initContact();
 if(TG){document.documentElement.classList.add('tg');try{TG.ready();TG.expand();if(TG.setHeaderColor)TG.setHeaderColor('#0C0B0A');if(TG.BackButton)TG.BackButton.onClick(()=>{const w=$('wlb'),d=$('pd'),k=$('cart');if(k.open)k.close();else if(w.open)w.close();else if(d.open)d.close();});}catch(e){}if(TGU&&TGU.first_name&&!$('cName').value)$('cName').value=TGU.first_name;}
 {const h=(location.hash||'').slice(1).toLowerCase();const map={room:'room',xona:'room',catalog:'catalog',katalog:'catalog',contact:'contact',aloqa:'contact'};curView='__';showView(SHARED?'room':(map[h]||'home'),false);try{history.replaceState({v:curView},'',(SHARED?location.pathname:'')+'#'+curView);}catch(e){}if(SHARED)setTimeout(()=>gToast(t('share_open')),900);
  let pid='';try{pid=new URLSearchParams(location.search).get('p')||(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param)||'';}catch(e){}
- const pp=pid&&LIVE().find(x=>x.id===pid);if(pp&&!SHARED){showView('catalog',false);try{history.replaceState({v:'catalog'},'',location.pathname+'#catalog');}catch(e){}{let n=0;const go=()=>{const rdy=!HAS3D||$('loading').classList.contains('done');if(!rdy&&++n<40){setTimeout(go,300);return;}try{openProduct(pp);}catch(e){}};setTimeout(go,500);}}}
+ const pp=pid&&LIVE().find(x=>x.id===pid);if(pp&&!SHARED){showView('catalog',false);try{history.replaceState({v:'catalog'},'',location.pathname+'#catalog');}catch(e){}{let n=0;const go=()=>{if(TG)boot3D(true);const rdy=!HAS3D||$('loading').classList.contains('done');if(!rdy&&++n<40){setTimeout(go,300);return;}try{openProduct(pp);}catch(e){}};setTimeout(go,500);}}}
 function fail3D(){R=null;TR=null;const l=$('loading');l.classList.remove('done');l.innerHTML=`<div style="max-width:36ch">${esc(t('nogl'))}</div>`;applyLang();}
-if(HAS3D){
+/* The 3D engine (textures, materials, the room) starts at once on the site. Inside Telegram only the catalog is shown and its
+   pictures are ready files, so there the engine starts on first need: opening a product or picking another colour. */
+boot3D=late=>{
+  if(BOOTED||!HAS3D)return;BOOTED=true;
   try{
     makeBaseTextures();baseMats();initStudio();
     buildRoomAll();
-    applyLang();
-    showView(curView,false);
+    if(!late){applyLang();showView(curView,false);}
     const loading=$('loading');
-    if(reduce){goView('all',1);loading.classList.add('done');}
+    if(reduce||late){goView('all',1);loading.classList.add('done');}
     else setTimeout(()=>{loading.classList.add('done');goView('all',2200);},250);
     setTimeout(()=>{$('vhint').style.opacity=0;},10000);
   }catch(err){console.error(err);fail3D();}
-}else fail3D();
+};
+if(!HAS3D)fail3D();else if(TG)applyLang();else boot3D(false);
 })();
 </script>
 <script>
