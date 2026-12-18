@@ -806,8 +806,8 @@ html.ny .snowbtn[aria-pressed="false"]::after{content:"";position:absolute;left:
 @media (prefers-reduced-motion:no-preference){
   @keyframes bulbs{0%,100%{opacity:1}50%{opacity:.72}}
   @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
-  @keyframes glow{0%,100%{opacity:.25}50%{opacity:1}}
-  @keyframes lit{0%,100%{opacity:.78}50%{opacity:1}}
+  @keyframes glow{0%,100%{opacity:.82}50%{opacity:1}}
+  @keyframes lit{0%,100%{opacity:.96}50%{opacity:1}}
   @keyframes shine{from{background-position:130% 0}to{background-position:-130% 0}}
   @keyframes fly{0%{transform:translateX(-240px);opacity:0}2%{opacity:.92}40%{opacity:.92}44%{transform:translateX(calc(100vw + 40px));opacity:0}100%{transform:translateX(calc(100vw + 40px));opacity:0}}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-26px) rotate(-10deg)}}
@@ -2877,11 +2877,11 @@ if(!HAS3D)fail3D();else if(TG)applyLang();else boot3D(false);
   const svg=deco.querySelector('svg');
   const COL=[['#FFF1BF','#F4B93A','#B0700D'],['#FFB3A6','#DC3B2E','#84150F'],['#B4F0C8','#2FA060','#155934'],['#FFFBEA','#F6E6B0','#C9A45C']];
   function build(){const W=top.clientWidth;if(!W)return;const SW=W<520?150:176,h=SW/2,TOP=5,LOW=24,n=Math.ceil(W/SW)+1;
-    let defs='<defs>'+COL.map((c,k)=>`<radialGradient id="nb${k}" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient><radialGradient id="ng${k}"><stop offset="0" stop-color="${c[1]}" stop-opacity=".55"/><stop offset=".5" stop-color="${c[1]}" stop-opacity=".18"/><stop offset="1" stop-color="${c[1]}" stop-opacity="0"/></radialGradient>`).join('')+'</defs>';
+    let defs='<defs>'+COL.map((c,k)=>`<radialGradient id="nb${k}" cx="42%" cy="42%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="${c[0]}"/><stop offset=".72" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient><radialGradient id="ng${k}"><stop offset="0" stop-color="${c[0]}" stop-opacity=".95"/><stop offset=".32" stop-color="${c[1]}" stop-opacity=".6"/><stop offset=".62" stop-color="${c[1]}" stop-opacity=".2"/><stop offset="1" stop-color="${c[1]}" stop-opacity="0"/></radialGradient>`).join('')+'</defs>';
     const bz=(a,b,c,e,u)=>a*(1-u)**3+3*b*(1-u)**2*u+3*c*(1-u)*u*u+e*u**3;
     let d=`M${-h} ${LOW}`,hh='',q=0;
     const bulb=(x,y)=>{const k=q%4,dl=((q*7%10)/10*3.2).toFixed(2),du=(2.6+(q*5%7)/5).toFixed(2);q++;
-      hh+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="gl" r="13" cy="12.5" fill="url(#ng${k})" style="animation-delay:-${dl}s;animation-duration:${du}s"/><rect x="-2.7" y="-.4" width="5.4" height="5.8" rx="1.2" fill="#2F281D"/><rect x="-2.7" y="1.5" width="5.4" height="1" fill="#7A6947"/><path class="gs" style="animation-delay:-${dl}s;animation-duration:${du}s" d="M-3 5.2C-6.6 8.6-6.1 15.2 0 19.8C6.1 15.2 6.6 8.6 3 5.2Z" fill="url(#nb${k})"/><ellipse cx="-2" cy="9.6" rx="1.15" ry="2.7" fill="#fff" opacity=".75" transform="rotate(18 -2 9.6)"/></g>`;};
+      hh+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="gl" r="19" cy="12.5" fill="url(#ng${k})" style="animation-delay:-${dl}s;animation-duration:${du}s"/><rect x="-2.7" y="-.4" width="5.4" height="5.8" rx="1.2" fill="#2F281D"/><rect x="-2.7" y="1.5" width="5.4" height="1" fill="#7A6947"/><path class="gs" style="animation-delay:-${dl}s;animation-duration:${du}s" d="M-3 5.2C-6.6 8.6-6.1 15.2 0 19.8C6.1 15.2 6.6 8.6 3 5.2Z" fill="url(#nb${k})"/><ellipse cx="-2" cy="9.6" rx="1.15" ry="2.7" fill="#fff" opacity=".75" transform="rotate(18 -2 9.6)"/></g>`;};
     for(let i=-1;i<n;i++){const x0=i*SW+h;/* rise from a low point to a pin on the header edge, then down to the next low point */
       d+=`C${x0-h/2} ${LOW} ${x0-h/2} ${TOP} ${x0} ${TOP}C${x0+h/2} ${TOP} ${x0+h/2} ${LOW} ${x0+h} ${LOW}`;
       bulb(bz(x0,x0+h/2,x0+h/2,x0+h,.52),bz(TOP,TOP,LOW,LOW,.52)-1);bulb(x0+h,LOW-1);bulb(bz(x0+h,x0+h+h/2,x0+h+h/2,x0+SW,.48),bz(LOW,LOW,TOP,TOP,.48)-1);}
