@@ -833,6 +833,10 @@ html.ny .snowbtn[aria-pressed="false"]::after{content:"";position:absolute;left:
 /* cart: a bar at the bottom while something is in it, and a window with the list and one order form */
 .cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:43;display:flex;align-items:center;gap:14px;width:min(560px,calc(100vw - 24px));padding:9px 9px 9px 20px;border-radius:999px;background:#0C0B0A;color:#F4EDDE;box-shadow:0 14px 34px -14px rgba(0,0,0,.6)}
 .cartbar[hidden]{display:none}
+.flycart{position:fixed;z-index:9;object-fit:cover;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.28);pointer-events:none;will-change:transform,opacity}
+.cartbar.bump{animation:cartbump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cartbump{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.07)}100%{transform:translateX(-50%) scale(1)}}
+.card.spin .img>img{opacity:1!important;transition:none!important}
 .cartbar span{display:grid;gap:3px;min-width:0;flex:1}
 .cartbar b{font:600 15px/1.2 var(--f-body)}
 .cartbar i{font:400 13.5px/1.2 var(--f-body);font-style:normal;color:#D6B678}
@@ -2429,12 +2433,19 @@ function initThumbs(){if(!R)return;const W2=TW*2,H2=TH*2;const s=new THREE.Scene
   TR={s,cam,rt,W2,H2,buf:new Uint8Array(W2*H2*4),big,out,key,gr};}
 function releaseThumbs(){if(!TR||tbusy||tq.length)return;try{TR.rt.dispose();TR.key.shadow.map&&TR.key.shadow.map.dispose();}catch(e){}TR=null;}
 function thumb(p,c){const key=`${p.id}|${c.size}|${c.finish}|${c.fabric}|${c.opts.join(',')}`;if(thumbCache.has(key))return Promise.resolve(thumbCache.get(key));if(!HAS3D||!MAT.ao||!R)return Promise.resolve('');return new Promise(res=>{tq.push({key,p,c,res});pump();});}
-function pump(){if(tbusy)return;if(!tq.length){clearTimeout(thumbIdle);thumbIdle=setTimeout(releaseThumbs,coarse?1500:8000);return;}tbusy=true;clearTimeout(thumbIdle);const j=tq.shift();setTimeout(()=>{let url='';try{if(!TR)initThumbs();if(TR){const r=R.renderer;const g=buildProduct(j.p,j.c);TR.s.add(g);const box=new THREE.Box3().setFromObject(g),ctr=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());const rad=sz.length()/2;const dir=new THREE.Vector3(.78,.52,1).normalize();const dist=rad/Math.sin(THREE.MathUtils.degToRad(TR.cam.fov/2))*.92;TR.cam.position.copy(ctr).add(dir.multiplyScalar(dist));TR.cam.lookAt(ctr.x,ctr.y-sz.y*.04,ctr.z);g.traverse(o=>{if(o.isMesh&&o.material&&'envMapIntensity'in o.material)o.material.envMapIntensity=.55;});
-      const exp=r.toneMappingExposure;r.toneMappingExposure=.62;r.setRenderTarget(TR.rt);r.render(TR.s,TR.cam);r.readRenderTargetPixels(TR.rt,0,0,TR.W2,TR.H2,TR.buf);r.setRenderTarget(null);r.toneMappingExposure=exp;
-      const W2=TR.W2,H2=TR.H2,ctx=TR.big.getContext('2d'),img=ctx.createImageData(W2,H2),d=img.data,b=TR.buf;
-      for(let y=0;y<H2;y++){const src=(H2-1-y)*W2*4,dst=y*W2*4;for(let x=0;x<W2*4;x+=4){d[dst+x]=SRGB[b[src+x]];d[dst+x+1]=SRGB[b[src+x+1]];d[dst+x+2]=SRGB[b[src+x+2]];d[dst+x+3]=255;}}
-      ctx.putImageData(img,0,0);const o=TR.out.getContext('2d');o.imageSmoothingEnabled=true;o.imageSmoothingQuality='high';o.drawImage(TR.big,0,0,TW,TH);url=TR.out.toDataURL('image/jpeg',.86);
-      TR.s.remove(g);disposeObj(g);if(R.invalidate)R.invalidate(2);}}catch(e){console.warn(e);}thumbCache.set(j.key,url);j.res(url);tbusy=false;pump();},coarse?40:16);}
+/* draws object g (already in the thumbnail scene) seen from the usual corner turned by ang around it; returns a JPEG data URL */
+function shot(g,ang){const r=R.renderer;const box=new THREE.Box3().setFromObject(g),ctr=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());const rad=sz.length()/2;const dir=new THREE.Vector3(.78,.52,1).normalize();if(ang)dir.applyAxisAngle(new THREE.Vector3(0,1,0),ang);const dist=rad/Math.sin(THREE.MathUtils.degToRad(TR.cam.fov/2))*.92;TR.cam.position.copy(ctr).add(dir.multiplyScalar(dist));TR.cam.lookAt(ctr.x,ctr.y-sz.y*.04,ctr.z);
+  const exp=r.toneMappingExposure;r.toneMappingExposure=.62;r.setRenderTarget(TR.rt);r.render(TR.s,TR.cam);r.readRenderTargetPixels(TR.rt,0,0,TR.W2,TR.H2,TR.buf);r.setRenderTarget(null);r.toneMappingExposure=exp;
+  const W2=TR.W2,H2=TR.H2,ctx=TR.big.getContext('2d'),img=ctx.createImageData(W2,H2),d=img.data,b=TR.buf;
+  for(let y=0;y<H2;y++){const src=(H2-1-y)*W2*4,dst=y*W2*4;for(let x=0;x<W2*4;x+=4){d[dst+x]=SRGB[b[src+x]];d[dst+x+1]=SRGB[b[src+x+1]];d[dst+x+2]=SRGB[b[src+x+2]];d[dst+x+3]=255;}}
+  ctx.putImageData(img,0,0);const o=TR.out.getContext('2d');o.imageSmoothingEnabled=true;o.imageSmoothingQuality='high';o.drawImage(TR.big,0,0,TW,TH);return TR.out.toDataURL('image/jpeg',ang===undefined?.86:.8);}
+function stage(p,c){const g=buildProduct(p,c);TR.s.add(g);g.traverse(o=>{if(o.isMesh&&o.material&&'envMapIntensity'in o.material)o.material.envMapIntensity=.55;});return g;}
+function pump(){if(tbusy)return;if(!tq.length){clearTimeout(thumbIdle);thumbIdle=setTimeout(releaseThumbs,coarse?1500:8000);return;}tbusy=true;clearTimeout(thumbIdle);const j=tq.shift();
+  if(j.spin){/* a full turn in j.spin frames, handed over one by one; j.stop ends it early */
+    let g=null,i=0;const end=()=>{try{if(g){TR.s.remove(g);disposeObj(g);}if(R&&R.invalidate)R.invalidate(2);}catch(e){}tbusy=false;pump();};
+    const step=()=>{if(j.stop||!R){end();return;}try{if(!TR)initThumbs();if(!g)g=stage(j.p,j.c);j.on(i,shot(g,i/j.spin*Math.PI*2));}catch(e){console.warn(e);end();return;}if(++i<j.spin)setTimeout(step,12);else{j.done&&j.done();end();}};setTimeout(step,16);return;}
+  setTimeout(()=>{let url='';try{if(!TR)initThumbs();if(TR){const g=stage(j.p,j.c);url=shot(g);TR.s.remove(g);disposeObj(g);if(R.invalidate)R.invalidate(2);}}catch(e){console.warn(e);}thumbCache.set(j.key,url);j.res(url);tbusy=false;pump();},coarse?40:16);}
+function spinFrames(p,c,n,on,done){if(!HAS3D||!MAT.ao||!R)return null;const j={spin:n,p,c,on,done,stop:false};tq.unshift(j);pump();return j;}
 const thumbFor=(p,c)=>p.photo?Promise.resolve(p.photo):thumb(p,c);
 
 /* ======================================================================
@@ -2648,6 +2659,7 @@ function copy(text,btn,el){const orig=btn.textContent;const ok=()=>{btn.textCont
 
 /* ---------- catalog ---------- */
 const cardFin={};
+const SPIN={key:'',fr:[]};
 const lazyIO='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lazyIO.unobserve(e.target);const f=e.target._draw;if(f)f();}}),{rootMargin:'300px 0px'}):null;
 const WORKS=[
  {id:'single',t:{uz:'Bir kishilik karavotlar',ru:'Односпальные кровати',en:'Single beds'},items:[
@@ -2742,6 +2754,10 @@ const cartCount=()=>CART.reduce((n,x)=>n+x.q,0);
 const cartTotal=()=>CART.reduce((n,x)=>n+cartPrice(x)*x.q,0);
 const cartDetail=x=>{const p=byId[x.id];let d=`${sizeLabel(p,p.sizes[x.size])} ${cm()}, ${L(FINISHES[x.finish].name)}`;if(x.fabric)d+=`, ${L(FABRICS[x.fabric].name)}`;return d;};
 function cartSave(){ls.set('bm-cart',JSON.stringify(CART));renderCartBar();}
+function flyToCart(dlg,p,btn){const bar=$('cartBar');if(bar){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump');}
+  if(reduce||!dlg||!dlg.animate)return;let from=(dlg.querySelector('#pdStage')||dlg).getBoundingClientRect();if(btn&&(from.bottom<120||from.top>innerHeight-80))from=btn.getBoundingClientRect();/* the 3D view is scrolled away: start at the button */const S=Math.min(150,Math.max(96,from.width*.5));const im=new Image();im.className='flycart';im.alt='';im.src=`img/t3d/${p.id}.webp`;im.onerror=()=>im.remove();
+  const x0=from.left+from.width/2-S/2,y0=from.top+from.height/2-S*.375,x1=innerWidth/2-S/2,y1=innerHeight-S*.5;im.style.cssText=`width:${S}px;height:${S*.75}px;left:${x0}px;top:${y0}px`;dlg.append(im);
+  const a=im.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${(x1-x0)*.5}px,${(y1-y0)*.35-40}px) scale(.8)`,opacity:1,offset:.45},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.18)`,opacity:.2}],{duration:720,easing:'cubic-bezier(.5,0,.6,1)'});a.onfinish=a.oncancel=()=>im.remove();}
 function cartAdd(p,st){const it={id:p.id,size:st.size||0,finish:st.finish,fabric:st.fabric||null,q:1};const ex=CART.find(x=>cartKey(x)===cartKey(it));if(ex)ex.q=Math.min(20,ex.q+1);else CART.push(it);cartSave();tgTap();gToast(t('cart_added'));}
 function renderCartBar(){const b=$('cartBar'),n=cartCount();b.hidden=!n;document.documentElement.classList.toggle('has-cart',!!n);if(!n)return;const tot=cartTotal();
   $('cartSum').innerHTML=`<b>${esc(t('cart'))}: ${n} ${esc(t('cart_pcs'))}</b>${tot?`<i>${esc(money(tot))}${CART.some(x=>!cartPrice(x))?' +':''}</i>`:''}`;$('cartOpen').textContent=t('cart_open');}
@@ -2790,6 +2806,14 @@ function renderCatalog(){
     if(st.finish===p.finishes[0]&&st.fabric===(p.fabrics&&p.fabrics[0]||null)){img.loading='lazy';img.decoding='async';img.width=720;img.height=540;img.onerror=()=>{img.onerror=null;img.removeAttribute('src');if(lazyIO){card._draw=draw;lazyIO.observe(card);}else draw();};img.src=`img/t3d/${p.id}.webp`;}
     else if(lazyIO){card._draw=draw;lazyIO.observe(card);}else draw();
     const sws=card.querySelector('.sws');const list=p.fabrics&&p.fabrics.length?p.fabrics.map(f=>['fabric',f,FABRICS[f]]):p.finishes.map(f=>['finish',f,FINISHES[f]]);list.forEach(([kind,id,def])=>sws.append(sw(def.hex,L(def.name),st[kind]===id,e=>{st[kind]=id;sws.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===e.currentTarget));tgTap();draw();})));
+    if(!coarse&&!reduce&&HAS3D){/* turning preview: frames are drawn once per piece and colour, kept only for the last piece hovered */
+      const box=card.querySelector('.img');let tm=0,job=null,iv=0,still='';const N=24;
+      const stopSpin=()=>{clearTimeout(tm);clearInterval(iv);iv=0;if(job){job.stop=true;job=null;}if(still){img.src=still;still='';}card.classList.remove('spin');};
+      box.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(!R||document.querySelector('dialog[open]'))return;const key=p.id+'|'+st.finish+'|'+st.fabric;still=img.getAttribute('src')||'';card.classList.add('spin');
+        const loop=fr=>{let k=0;clearInterval(iv);iv=setInterval(()=>{k=(k+1)%fr.length;img.src=fr[k];},85);};
+        if(SPIN.key===key&&SPIN.fr.length===N){loop(SPIN.fr);return;}
+        const fr=[];SPIN.key=key;SPIN.fr=fr;job=spinFrames(p,{...defCfg(p),size:0,finish:st.finish,fabric:st.fabric},N,(i,u)=>{fr[i]=u;if(i)img.src=u;},()=>{job=null;if(card.classList.contains('spin'))loop(fr);});},320);});
+      box.addEventListener('mouseleave',stopSpin);box.addEventListener('click',stopSpin,true);}
     const open=()=>openProduct(p);card.querySelector('.img').onclick=open;card.querySelector('.img').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};card.onclick=e=>{if(!e.target.closest('.sws,.img'))open();};
     grid.append(card);});
   markNav();
@@ -2827,7 +2851,7 @@ function openProduct(p){
     const fg=document.createElement('div');fg.className='sws';p.finishes.forEach(f=>fg.append(sw(FINISHES[f].hex,L(FINISHES[f].name),f===st.finish,()=>{st.finish=f;render();redraw();})));info.append(group(t('finish'),L(FINISHES[st.finish].name),fg));
     if(p.fabrics&&p.fabrics.length){const fb=document.createElement('div');fb.className='sws';p.fabrics.forEach(f=>fb.append(sw(FABRICS[f].hex,L(FABRICS[f].name),f===st.fabric,()=>{st.fabric=f;render();redraw();})));info.append(group(t('fabric'),L(FABRICS[st.fabric].name),fb));}
     if(p.options&&p.options.length){const ol=document.createElement('p');ol.className='desc';ol.textContent=p.options.map(o=>`${L(o.name)}: +${money(o.price)}`).join(' · ');info.append(group(t('options'),'',ol));}
-    const btns=document.createElement('div');btns.className='btns';{const cb=document.createElement('button');cb.type='button';cb.className='btn btn-green';cb.textContent=t('cart_add');cb.onclick=()=>{cartAdd(p,st);cb.textContent='✓ '+t('cart_added');clearTimeout(cb._t);cb._t=setTimeout(()=>{cb.textContent=t('cart_add');},1500);};btns.append(cb);}if(!TG){const rb=document.createElement('button');rb.type='button';rb.className='btn btn-line';rb.textContent=t('in_room');rb.onclick=()=>{dlg.close();putInRoom(p,st);};btns.append(rb);}if(is3d&&p.cat==='wardrobe'){const db=document.createElement('button');db.type='button';db.className='btn btn-line';db.textContent=PV&&PV.obj&&PV.obj.userData.open?t('doors_close'):t('doors_open');db.onclick=()=>pvDoors(db);btns.append(db);}if(TG){const wb=document.createElement('button');wb.type='button';wb.className='btn btn-line';wb.textContent=t('tg_write');wb.onclick=()=>{const txt=`${t('tg_ask')}: ${L(p.name)}, ${sizeLabel(p,p.sizes[st.size])} ${cm()}, ${L(FINISHES[st.finish].name)}`;const u='https://t.me/'+BRAND.orders+'?text='+encodeURIComponent(txt);try{TG.openTelegramLink(u);}catch(e){location.href=u;}};btns.append(wb);}
+    const btns=document.createElement('div');btns.className='btns';{const cb=document.createElement('button');cb.type='button';cb.className='btn btn-green';cb.textContent=t('cart_add');cb.onclick=()=>{cartAdd(p,st);flyToCart(dlg,p,cb);cb.textContent='✓ '+t('cart_added');clearTimeout(cb._t);cb._t=setTimeout(()=>{cb.textContent=t('cart_add');},1500);};btns.append(cb);}if(!TG){const rb=document.createElement('button');rb.type='button';rb.className='btn btn-line';rb.textContent=t('in_room');rb.onclick=()=>{dlg.close();putInRoom(p,st);};btns.append(rb);}if(is3d&&p.cat==='wardrobe'){const db=document.createElement('button');db.type='button';db.className='btn btn-line';db.textContent=PV&&PV.obj&&PV.obj.userData.open?t('doors_close'):t('doors_open');db.onclick=()=>pvDoors(db);btns.append(db);}if(TG){const wb=document.createElement('button');wb.type='button';wb.className='btn btn-line';wb.textContent=t('tg_write');wb.onclick=()=>{const txt=`${t('tg_ask')}: ${L(p.name)}, ${sizeLabel(p,p.sizes[st.size])} ${cm()}, ${L(FINISHES[st.finish].name)}`;const u='https://t.me/'+BRAND.orders+'?text='+encodeURIComponent(txt);try{TG.openTelegramLink(u);}catch(e){location.href=u;}};btns.append(wb);}
     {const sb=document.createElement('button');sb.type='button';sb.className='btn btn-line';sb.textContent=t('p_share');sb.onclick=()=>{const u=productUrl(p),nm=L(p.name);if(TG&&TG.openTelegramLink){TG.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(nm));return;}if(navigator.share){navigator.share({title:nm,url:u}).catch(()=>{});return;}try{navigator.clipboard.writeText(u).then(()=>gToast(t('share_copied')),()=>prompt('',u));}catch(e){prompt('',u);}};btns.append(sb);}
     btns.append(favBtn(p));
     info.append(btns);
